@@ -1,50 +1,50 @@
-# Cloud Platforms
+# 云平台
 
-Cloud-based platforms for large-scale geospatial data analysis, visualization, and application development.
+基于云的大规模地理空间数据分析、可视化和应用开发平台。
 
-> **Quick Picks**
-> - :trophy: **SOTA**: [Google Earth Engine](https://earthengine.google.com) --- petabyte-scale satellite imagery analysis with no infrastructure management
-> - :moneybag: **Free Best**: [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com) --- free STAC catalog, free JupyterHub, excellent for environmental science
-> - :zap: **Fastest Setup**: [Fused.io](https://fused.io) --- serverless geo UDFs; write Python, get a tile endpoint in minutes
+> **快速推荐**
+> - :trophy: **最先进**：[Google Earth Engine](https://earthengine.google.com) --- PB 级卫星影像分析，无需基础设施管理
+> - :moneybag: **最佳免费选择**：[Microsoft Planetary Computer](https://planetarycomputer.microsoft.com) --- 免费 STAC 目录、免费 JupyterHub，非常适合环境科学
+> - :zap: **最快上手**：[Fused.io](https://fused.io) --- 无服务器地理 UDF；编写 Python，几分钟内获得瓦片端点
 
-## Comparison Table
+## 对比表
 
-| Platform | Free Tier | Latest Updates | API | Pricing Model |
-|----------|-----------|---------------|-----|---------------|
-| Google Earth Engine | Free for research/education/nonprofits | Dynamic World land cover, Sentinel-1 ARD, expanded commercial access | Python, JavaScript | Free (non-commercial), paid (commercial) |
-| Microsoft Planetary Computer | Free (public datasets + compute hub) | Expanded STAC catalog, Sentinel-2 L2A global, ALOS World 3D | Python, STAC API | Free (compute hub), Azure pricing |
-| AWS Earth Search v1 | Free public datasets; AWS free tier | Earth Search v1 STAC API, Overture Maps, Sentinel-2 COGs | REST, Boto3 | Pay-as-you-go |
-| Wherobots | Free community tier | Managed Apache Sedona, Spatial SQL, notebook environment | Python, SQL | Freemium, usage-based |
-| Fused.io | Free tier available | Serverless UDFs, tile server, integrations with DuckDB and QGIS | Python, HTTP | Freemium, usage-based |
-| Mapbox | Free tier (50k map loads/mo) | MapLibre fork ecosystem, Mapbox Standard style, 3D terrain | REST, JS SDK | Freemium, usage-based |
-| CARTO | Free tier (limited) | CARTO + BigQuery/Snowflake/Databricks integration, H3 analytics | REST, SQL API | Freemium, enterprise |
+| 平台 | 免费层级 | 最新更新 | API | 定价模式 |
+|------|---------|---------|-----|---------|
+| Google Earth Engine | 科研/教育/非营利免费 | Dynamic World 土地覆盖、Sentinel-1 ARD、扩展商业访问 | Python、JavaScript | 免费（非商业）、付费（商业） |
+| Microsoft Planetary Computer | 免费（公共数据集 + 计算中心） | 扩展 STAC 目录、Sentinel-2 L2A 全球、ALOS World 3D | Python、STAC API | 免费（计算中心）、Azure 定价 |
+| AWS Earth Search v1 | 免费公共数据集；AWS 免费层级 | Earth Search v1 STAC API、Overture Maps、Sentinel-2 COGs | REST、Boto3 | 按量付费 |
+| Wherobots | 免费社区层级 | 托管 Apache Sedona、Spatial SQL、Notebook 环境 | Python、SQL | 免费增值、按用量计费 |
+| Fused.io | 有免费层级 | 无服务器 UDF、瓦片服务器、与 DuckDB 和 QGIS 集成 | Python、HTTP | 免费增值、按用量计费 |
+| Mapbox | 免费层级（每月 5 万次地图加载） | MapLibre 分支生态、Mapbox Standard 样式、3D 地形 | REST、JS SDK | 免费增值、按用量计费 |
+| CARTO | 免费层级（有限制） | CARTO + BigQuery/Snowflake/Databricks 集成、H3 分析 | REST、SQL API | 免费增值、企业版 |
 
 ## Google Earth Engine
 
-Google's cloud computing platform for geospatial analysis with a multi-petabyte data catalog. GEE continues to expand its data catalog and has opened commercial access for enterprise users.
+Google 的地理空间分析云计算平台，拥有 PB 级的数据目录。GEE 持续扩展其数据目录，并已为企业用户开放商业访问。
 
-- **Links**: [earthengine.google.com](https://earthengine.google.com) | [GEE Data Catalog](https://developers.google.com/earth-engine/datasets)
+- **链接**：[earthengine.google.com](https://earthengine.google.com) | [GEE 数据目录](https://developers.google.com/earth-engine/datasets)
 
-### Key Features
+### 主要特性
 
-- Petabyte-scale satellite imagery archive (Landsat, Sentinel, MODIS, VIIRS, and 900+ datasets)
-- Server-side computation -- no need to download data
-- JavaScript (Code Editor) and Python API (`earthengine-api`, `geemap`)
-- Community datasets and user asset uploads
-- Export to Google Drive, Cloud Storage, or Earth Engine Assets
-- Dynamic World: near-real-time global land cover classification
-- Sentinel-1 SAR Analysis-Ready Data
+- PB 级卫星影像档案（Landsat、Sentinel、MODIS、VIIRS 及 900+ 数据集）
+- 服务端计算 -- 无需下载数据
+- JavaScript（代码编辑器）和 Python API（`earthengine-api`、`geemap`）
+- 社区数据集和用户资产上传
+- 导出到 Google Drive、Cloud Storage 或 Earth Engine Assets
+- Dynamic World：近实时全球土地覆盖分类
+- Sentinel-1 SAR 分析就绪数据
 
-### Access
+### 访问方式
 
-- Free for research, education, and nonprofit use
-- Commercial use requires Google Earth Engine for Commercial (contact Google)
-- Sign up at [earthengine.google.com](https://earthengine.google.com)
+- 科研、教育和非营利用途免费
+- 商业使用需要 Google Earth Engine for Commercial（联系 Google）
+- 在 [earthengine.google.com](https://earthengine.google.com) 注册
 
-### Quick Start (JavaScript Code Editor)
+### 快速入门（JavaScript 代码编辑器）
 
 ```javascript
-// Load Sentinel-2 surface reflectance, filter and composite
+// 加载 Sentinel-2 地表反射率，过滤并合成
 var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
   .filterDate('2024-01-01', '2024-12-31')
   .filterBounds(roi)
@@ -53,12 +53,12 @@ var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
 
 Map.addLayer(s2, {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000}, 'Sentinel-2 RGB');
 
-// Compute NDVI
+// 计算 NDVI
 var ndvi = s2.normalizedDifference(['B8', 'B4']).rename('NDVI');
 Map.addLayer(ndvi, {min: -0.2, max: 0.8, palette: ['red', 'yellow', 'green']}, 'NDVI');
 ```
 
-### Quick Start (Python with geemap)
+### 快速入门（Python + geemap）
 
 ```python
 import ee
@@ -82,38 +82,38 @@ Map
 
 ## Microsoft Planetary Computer
 
-Microsoft's platform providing access to environmental datasets with integrated compute through a JupyterHub environment. One of the best free resources for environmental data science.
+Microsoft 的平台，通过集成的 JupyterHub 计算环境提供环境数据集访问。是环境数据科学最好的免费资源之一。
 
-- **Links**: [planetarycomputer.microsoft.com](https://planetarycomputer.microsoft.com) | [STAC API](https://planetarycomputer.microsoft.com/api/stac/v1)
+- **链接**：[planetarycomputer.microsoft.com](https://planetarycomputer.microsoft.com) | [STAC API](https://planetarycomputer.microsoft.com/api/stac/v1)
 
-### Key Features
+### 主要特性
 
-- STAC-compliant data catalog with Landsat, Sentinel, NAIP, Copernicus DEM, ALOS, and environmental datasets
-- Free JupyterHub environment (Planetary Computer Hub) with pre-installed geospatial stack
-- Integrates with the PySTAC, xarray, Dask, and stackstac ecosystem
-- Hosted on Azure with optional scaling to Azure compute
-- Datasets include: Sentinel-2 L2A, Landsat Collection 2, NAIP, Copernicus DEM, Daymet, TerraClimate, ALOS World 3D
+- 符合 STAC 标准的数据目录，包含 Landsat、Sentinel、NAIP、Copernicus DEM、ALOS 和环境数据集
+- 免费 JupyterHub 环境（Planetary Computer Hub），预装地理空间工具栈
+- 与 PySTAC、xarray、Dask 和 stackstac 生态系统集成
+- 托管在 Azure 上，可选扩展到 Azure 计算
+- 数据集包括：Sentinel-2 L2A、Landsat Collection 2、NAIP、Copernicus DEM、Daymet、TerraClimate、ALOS World 3D
 
-### Access
+### 访问方式
 
-- Public STAC API is freely accessible (no account needed for metadata)
-- Compute Hub requires free Microsoft account and approval
+- 公开 STAC API 可自由访问（元数据查询无需账号）
+- 计算中心需要免费 Microsoft 账号和审批
 - [planetarycomputer.microsoft.com](https://planetarycomputer.microsoft.com)
 
-### Quick Start
+### 快速入门
 
 ```python
 import pystac_client
 import planetary_computer
 import stackstac
 
-# Connect to the STAC API
+# 连接 STAC API
 catalog = pystac_client.Client.open(
     "https://planetarycomputer.microsoft.com/api/stac/v1",
     modifier=planetary_computer.sign_inplace,
 )
 
-# Search for Sentinel-2 imagery
+# 搜索 Sentinel-2 影像
 search = catalog.search(
     collections=["sentinel-2-l2a"],
     bbox=[116.0, 39.5, 117.0, 40.5],
@@ -122,48 +122,48 @@ search = catalog.search(
 )
 
 items = search.item_collection()
-print(f"Found {len(items)} scenes")
+print(f"找到 {len(items)} 个场景")
 
-# Load into xarray via stackstac (lazy -- no data downloaded until compute)
+# 通过 stackstac 加载到 xarray（惰性加载 -- 计算前不会下载数据）
 stack = stackstac.stack(items, assets=["B04", "B03", "B02", "B08"])
 median = stack.median(dim="time")
 ```
 
-## AWS (Earth Search, S3 COG, Open Data)
+## AWS（Earth Search、S3 COG、开放数据）
 
-Amazon Web Services infrastructure for hosting and processing geospatial data, including the AWS Open Data Program and the Element84-operated Earth Search STAC API.
+Amazon Web Services 托管和处理地理空间数据的基础设施，包括 AWS 开放数据计划和由 Element84 运营的 Earth Search STAC API。
 
-- **Links**: [Earth Search v1](https://earth-search.aws.element84.com/v1) | [AWS Open Data](https://registry.opendata.aws/)
+- **链接**：[Earth Search v1](https://earth-search.aws.element84.com/v1) | [AWS 开放数据](https://registry.opendata.aws/)
 
-### Key Features
+### 主要特性
 
-- AWS Open Data Program hosts free public datasets (Landsat, Sentinel, NAIP, Copernicus DEM, and more)
-- Cloud-Optimized GeoTIFF (COG) support for efficient range-request access
-- Earth Search v1: STAC-compliant search across major satellite collections
-- Scalable compute via Lambda, EC2, SageMaker, and AWS Batch
-- Overture Maps Foundation data published as GeoParquet on S3
+- AWS 开放数据计划托管免费公共数据集（Landsat、Sentinel、NAIP、Copernicus DEM 等）
+- 云优化 GeoTIFF（COG）支持，实现高效的范围请求访问
+- Earth Search v1：跨主要卫星数据集的 STAC 标准搜索
+- 通过 Lambda、EC2、SageMaker 和 AWS Batch 实现可扩展计算
+- Overture Maps Foundation 数据以 GeoParquet 格式发布在 S3 上
 
-### Key Datasets on AWS
+### AWS 上的关键数据集
 
-| Dataset | S3 Bucket | Format | STAC Catalog | Update Cadence |
-|---------|-----------|--------|-------------|----------------|
-| Sentinel-2 L2A (COG) | sentinel-cogs | COG | Earth Search v1 | ~5 days |
-| Landsat Collection 2 | usgs-landsat | COG | Earth Search v1 | ~16 days |
-| NAIP Imagery | naip-analytic | COG | Earth Search v1 | ~2-3 year cycle |
-| Copernicus DEM 30m | copernicus-dem-30m | COG | Earth Search v1 | Static |
-| Overture Maps | overturemaps-us-west-2 | GeoParquet | N/A | Quarterly |
-| ERA5 (Climate) | era5-pds | NetCDF | N/A | Monthly |
-| NOAA GOES-16/17 | noaa-goes16 | NetCDF | N/A | Real-time |
+| 数据集 | S3 存储桶 | 格式 | STAC 目录 | 更新频率 |
+|--------|----------|------|-----------|---------|
+| Sentinel-2 L2A（COG） | sentinel-cogs | COG | Earth Search v1 | ~5 天 |
+| Landsat Collection 2 | usgs-landsat | COG | Earth Search v1 | ~16 天 |
+| NAIP 影像 | naip-analytic | COG | Earth Search v1 | ~2-3 年周期 |
+| Copernicus DEM 30m | copernicus-dem-30m | COG | Earth Search v1 | 静态 |
+| Overture Maps | overturemaps-us-west-2 | GeoParquet | 无 | 季度 |
+| ERA5（气候） | era5-pds | NetCDF | 无 | 月度 |
+| NOAA GOES-16/17 | noaa-goes16 | NetCDF | 无 | 实时 |
 
-### Quick Start
+### 快速入门
 
 ```python
 from pystac_client import Client
 
-# Connect to Earth Search v1
+# 连接 Earth Search v1
 catalog = Client.open("https://earth-search.aws.element84.com/v1")
 
-# Search for Sentinel-2 data
+# 搜索 Sentinel-2 数据
 results = catalog.search(
     collections=["sentinel-2-l2a"],
     bbox=[116.0, 39.5, 117.0, 40.5],
@@ -177,28 +177,28 @@ for item in results.items():
 
 ## Wherobots
 
-Managed cloud platform for Apache Sedona, providing scalable spatial SQL analytics with a notebook-based interface. Think "Databricks for geospatial."
+Apache Sedona 的托管云平台，提供可扩展的空间 SQL 分析和基于 Notebook 的界面。可以理解为"地理空间领域的 Databricks"。
 
-- **Links**: [wherobots.com](https://www.wherobots.com) | [Apache Sedona](https://sedona.apache.org)
+- **链接**：[wherobots.com](https://www.wherobots.com) | [Apache Sedona](https://sedona.apache.org)
 
-### Key Features
+### 主要特性
 
-- Managed Apache Sedona (distributed spatial SQL engine)
-- SQL, Python, and Scala interfaces
-- Reads GeoParquet, Shapefile, GeoJSON, COG, and more
-- Distributed spatial joins, KNN, and raster processing
-- Built-in notebook environment with visualization
-- Integrates with Spark ecosystem (Delta Lake, Iceberg)
-- WherobotsDB: fully managed spatial data warehouse
+- 托管 Apache Sedona（分布式空间 SQL 引擎）
+- SQL、Python 和 Scala 接口
+- 读取 GeoParquet、Shapefile、GeoJSON、COG 等
+- 分布式空间连接、KNN 和栅格处理
+- 内置 Notebook 环境和可视化
+- 与 Spark 生态系统集成（Delta Lake、Iceberg）
+- WherobotsDB：完全托管的空间数据仓库
 
-### Use Cases
+### 应用场景
 
-- Large-scale spatial joins (billions of records)
-- Building footprint analysis across countries
-- Mobility data processing (GPS traces, trajectories)
-- Raster analytics at scale
+- 大规模空间连接（数十亿条记录）
+- 跨国建筑物轮廓分析
+- 出行数据处理（GPS 轨迹、行程）
+- 大规模栅格分析
 
-### Quick Start
+### 快速入门
 
 ```python
 # Wherobots / Apache Sedona Python
@@ -206,10 +206,10 @@ from sedona.spark import SedonaContext
 
 sedona = SedonaContext.builder().getOrCreate()
 
-# Read GeoParquet
+# 读取 GeoParquet
 df = sedona.read.format("geoparquet").load("s3://my-bucket/buildings.parquet")
 
-# Spatial SQL
+# 空间 SQL
 df.createOrReplaceTempView("buildings")
 result = sedona.sql("""
     SELECT district_name, COUNT(*) as building_count, SUM(ST_Area(geometry)) as total_area
@@ -222,30 +222,30 @@ result.show()
 
 ## Fused.io
 
-Serverless geospatial platform that lets you write Python UDFs (User Defined Functions) and instantly get tile endpoints, HTTP APIs, or batch outputs. Bridges the gap between data science notebooks and production tile servers.
+无服务器地理空间平台，让你编写 Python UDF（用户自定义函数）并即时获取瓦片端点、HTTP API 或批处理输出。弥合了数据科学 Notebook 和生产级瓦片服务器之间的差距。
 
-- **Links**: [fused.io](https://www.fused.io) | [Fused Docs](https://docs.fused.io)
+- **链接**：[fused.io](https://www.fused.io) | [Fused 文档](https://docs.fused.io)
 
-### Key Features
+### 主要特性
 
-- Write Python UDFs; get a live tile server URL instantly
-- Serverless execution -- no infrastructure to manage
-- Reads from S3, GCS, HTTP (GeoParquet, COG, FlatGeobuf, etc.)
-- Integrates with DuckDB, QGIS, Leaflet, MapLibre, Deck.gl
-- Community UDF catalog with pre-built geospatial functions
-- Low-latency tile serving for web applications
+- 编写 Python UDF；即时获取实时瓦片服务器 URL
+- 无服务器执行 -- 无需管理基础设施
+- 从 S3、GCS、HTTP 读取（GeoParquet、COG、FlatGeobuf 等）
+- 与 DuckDB、QGIS、Leaflet、MapLibre、Deck.gl 集成
+- 社区 UDF 目录，包含预构建的地理空间函数
+- 低延迟瓦片服务，适用于 Web 应用
 
-### Use Cases
+### 应用场景
 
-- Rapid prototyping of spatial analytics as live map tiles
-- Serving derived data products (NDVI, building counts, H3 aggregations)
-- Connecting Jupyter notebooks to live map interfaces
-- Building spatial APIs without backend infrastructure
+- 将空间分析快速原型化为实时地图瓦片
+- 提供衍生数据产品（NDVI、建筑物计数、H3 聚合）
+- 将 Jupyter Notebook 连接到实时地图界面
+- 无需后端基础设施构建空间 API
 
-### Quick Start
+### 快速入门
 
 ```python
-# Fused UDF example
+# Fused UDF 示例
 import fused
 
 @fused.udf
@@ -253,7 +253,7 @@ def udf(bbox: fused.types.Bbox):
     import geopandas as gpd
     import duckdb
 
-    # Query Overture Maps buildings within the current viewport
+    # 查询当前视口内的 Overture Maps 建筑物
     con = duckdb.connect()
     con.sql("INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;")
 
@@ -270,55 +270,55 @@ def udf(bbox: fused.types.Bbox):
 
 ## Mapbox
 
-Platform for custom map design, geocoding, navigation, and spatial data visualization. The Mapbox GL ecosystem (and its open-source fork MapLibre GL) powers a large share of web mapping.
+自定义地图设计、地理编码、导航和空间数据可视化平台。Mapbox GL 生态系统（及其开源分支 MapLibre GL）驱动了大量 Web 地图。
 
-- **Links**: [mapbox.com](https://www.mapbox.com) | [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/)
+- **链接**：[mapbox.com](https://www.mapbox.com) | [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/)
 
-### Key Features
+### 主要特性
 
-- Custom map styling with Mapbox Studio
-- Vector tile hosting and serving (tileset API)
-- Geocoding, routing, isochrone, and matrix APIs
-- Mapbox GL JS for high-performance web maps (WebGL-based)
-- Mapbox Standard: 3D terrain, atmosphere, and building extrusions
-- Satellite imagery basemap
+- 通过 Mapbox Studio 自定义地图样式
+- 矢量瓦片托管和服务（tileset API）
+- 地理编码、路径规划、等时圈和矩阵 API
+- Mapbox GL JS 用于高性能 Web 地图（基于 WebGL）
+- Mapbox Standard：3D 地形、大气和建筑物挤出
+- 卫星影像底图
 
-### Free Tier
+### 免费层级
 
-- 50,000 map loads per month
-- 100,000 geocoding requests per month
-- 100,000 routing requests per month
+- 每月 50,000 次地图加载
+- 每月 100,000 次地理编码请求
+- 每月 100,000 次路径规划请求
 - [mapbox.com/pricing](https://www.mapbox.com/pricing)
 
 ## CARTO
 
-Cloud-native spatial analytics platform for business intelligence and data science. CARTO operates as a layer on top of your existing cloud data warehouse (BigQuery, Snowflake, Redshift, Databricks).
+云原生空间分析平台，用于商业智能和数据科学。CARTO 作为现有云数据仓库（BigQuery、Snowflake、Redshift、Databricks）之上的一层运行。
 
-- **Links**: [carto.com](https://carto.com) | [CARTO Analytics Toolbox](https://docs.carto.com/analytics-toolbox-bigquery/overview/)
+- **链接**：[carto.com](https://carto.com) | [CARTO Analytics Toolbox](https://docs.carto.com/analytics-toolbox-bigquery/overview/)
 
-### Key Features
+### 主要特性
 
-- SQL-based spatial analytics (CARTO Analytics Toolbox) deployed inside your data warehouse
-- Native integration with BigQuery, Snowflake, Redshift, Databricks, and PostgreSQL
-- Builder for no-code spatial visualization and dashboards
-- Spatial data enrichment from Data Observatory (demographics, POIs, boundaries)
-- H3 spatial indexing and aggregation built into the Analytics Toolbox
-- Geocoding, routing, and isoline analysis
+- 基于 SQL 的空间分析（CARTO Analytics Toolbox），部署在你的数据仓库内部
+- 原生集成 BigQuery、Snowflake、Redshift、Databricks 和 PostgreSQL
+- 无代码空间可视化和仪表盘 Builder
+- 来自 Data Observatory 的空间数据增强（人口统计、POI、边界）
+- Analytics Toolbox 内置 H3 空间索引和聚合
+- 地理编码、路径规划和等值线分析
 
-### Free Tier
+### 免费层级
 
-- CARTO Free plan with limited data and map views
-- Student and research programs available
+- CARTO 免费计划，数据和地图视图有限制
+- 学生和研究项目可用
 - [carto.com/pricing](https://carto.com/pricing)
 
-## Platform Selection Guide
+## 平台选择指南
 
-| Use Case | Recommended Platform |
-|----------|---------------------|
-| Satellite imagery time-series analysis | Google Earth Engine |
-| Environmental / climate data science | Microsoft Planetary Computer |
-| Custom web maps with design control | Mapbox |
-| Spatial analytics on data warehouse | CARTO |
-| Distributed spatial SQL at scale | Wherobots (Apache Sedona) |
-| Serverless spatial APIs / tile serving | Fused.io |
-| General cloud infrastructure + COG hosting | AWS (S3 + Earth Search) |
+| 使用场景 | 推荐平台 |
+|---------|---------|
+| 卫星影像时间序列分析 | Google Earth Engine |
+| 环境/气候数据科学 | Microsoft Planetary Computer |
+| 设计可控的自定义 Web 地图 | Mapbox |
+| 数据仓库上的空间分析 | CARTO |
+| 大规模分布式空间 SQL | Wherobots（Apache Sedona） |
+| 无服务器空间 API / 瓦片服务 | Fused.io |
+| 通用云基础设施 + COG 托管 | AWS（S3 + Earth Search） |

@@ -1,71 +1,71 @@
-# 3D Mapping & Globe
+# 3D 地图与地球
 
-> JavaScript libraries for 3D geospatial visualization, globe rendering, and immersive mapping experiences.
+> 用于 3D 地理空间可视化、地球渲染和沉浸式地图体验的 JavaScript 库。
 
-> **Quick Picks**
-> - **SOTA**: [CesiumJS](https://cesium.com) -- 3D Tiles 1.1, Google Photorealistic Tiles, full globe with time-dynamic data
-> - **Free Best**: [deck.gl](https://deck.gl) -- GPU-accelerated layers for millions of points, open source
-> - **Fastest Setup**: [Globe.gl](https://globe.gl) -- three lines of code to an interactive 3D globe
+> **快速推荐**
+> - **最先进**: [CesiumJS](https://cesium.com) -- 3D Tiles 1.1、Google 真实感 3D 瓦片、支持时态数据的完整地球
+> - **最佳免费**: [deck.gl](https://deck.gl) -- GPU 加速图层，支持数百万点，开源
+> - **最快上手**: [Globe.gl](https://globe.gl) -- 三行代码创建交互式 3D 地球
 
 ## CesiumJS
 
-The leading open-source library for 3D globes and maps, with native support for 3D Tiles, terrain, and geospatial data formats.
+领先的开源 3D 地球和地图库，原生支持 3D Tiles、地形和地理空间数据格式。
 
-- **Website:** [cesium.com](https://cesium.com)
-- **Key Strengths:** True 3D globe, 3D Tiles 1.1, terrain rendering, time-dynamic data
-- **Best For:** Digital twins, flight simulation, urban planning, satellite imagery
+- **官网：** [cesium.com](https://cesium.com)
+- **核心优势：** 真实 3D 地球、3D Tiles 1.1、地形渲染、时态动态数据
+- **最适合：** 数字孪生、飞行模拟、城市规划、卫星影像
 
-### Install
+### 安装
 
 ```bash
 npm install cesium
 ```
 
-### Quick Start
+### 快速上手
 
 ```javascript
 import { Viewer, Ion, createWorldTerrainAsync } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 
-// Set your Cesium Ion access token
+// 设置 Cesium Ion 访问令牌
 Ion.defaultAccessToken = 'YOUR_CESIUM_ION_TOKEN';
 
 const viewer = new Viewer('cesiumContainer', {
   terrain: await createWorldTerrainAsync()
 });
 
-// Fly to a location
+// 飞到指定位置
 viewer.camera.flyTo({
   destination: Cesium.Cartesian3.fromDegrees(116.4, 39.9, 15000)
 });
 ```
 
-### Cesium Ion & 3D Tiles 1.1
+### Cesium Ion 与 3D Tiles 1.1
 
-[Cesium Ion](https://ion.cesium.com/) is the cloud platform for hosting, tiling, and streaming 3D content:
+[Cesium Ion](https://ion.cesium.com/) 是用于托管、切片和流式传输 3D 内容的云平台：
 
-- **3D Tiles Next (1.1):** Adds glTF content (replaces b3dm/i3dm), metadata per-feature/per-vertex, implicit tiling for faster traversal, and S2 globe tiling
-- **Asset Pipeline:** Upload CityGML, LAS/LAZ, GeoTIFF, KML and Ion converts to optimized 3D Tiles
-- **Curated Content:** Cesium World Terrain, Cesium OSM Buildings, Bing Maps imagery
+- **3D Tiles Next (1.1)：** 新增 glTF 内容（替代 b3dm/i3dm）、逐要素/逐顶点元数据、隐式切片以加速遍历，以及 S2 地球切片
+- **资产管线：** 上传 CityGML、LAS/LAZ、GeoTIFF、KML，Ion 自动转换为优化的 3D Tiles
+- **精选内容：** Cesium World Terrain、Cesium OSM Buildings、Bing Maps 影像
 
 ```javascript
 import { Cesium3DTileset } from 'cesium';
 
-// Load 3D Tiles from Cesium Ion
+// 从 Cesium Ion 加载 3D Tiles
 const tileset = await Cesium3DTileset.fromIonAssetId(96188); // OSM Buildings
 viewer.scene.primitives.add(tileset);
 ```
 
-### Google Photorealistic 3D Tiles via Cesium
+### 通过 Cesium 使用 Google 真实感 3D 瓦片
 
 ```javascript
-// Google Photorealistic 3D Tiles (requires Google Maps API key)
+// Google 真实感 3D 瓦片（需要 Google Maps API 密钥）
 const googleTileset = await Cesium3DTileset.fromUrl(
   `https://tile.googleapis.com/v1/3dtiles/root.json?key=YOUR_GOOGLE_KEY`
 );
 viewer.scene.primitives.add(googleTileset);
 
-// Or via Cesium Ion (asset ID 2275207)
+// 或通过 Cesium Ion（资产 ID 2275207）
 const googleViaIon = await Cesium3DTileset.fromIonAssetId(2275207);
 viewer.scene.primitives.add(googleViaIon);
 ```
@@ -74,19 +74,19 @@ viewer.scene.primitives.add(googleViaIon);
 
 ## deck.gl
 
-A WebGL/WebGPU-powered framework for visual exploratory data analysis of large datasets, built by Vis.gl (OpenJS Foundation).
+基于 WebGL/WebGPU 的大数据集可视化探索性分析框架，由 Vis.gl（OpenJS Foundation）构建。
 
-- **Website:** [deck.gl](https://deck.gl)
-- **Key Strengths:** GPU-accelerated rendering, millions of data points, layer-based architecture
-- **Best For:** Large-scale data visualization, trip/trajectory analysis, scientific data
+- **官网：** [deck.gl](https://deck.gl)
+- **核心优势：** GPU 加速渲染、数百万数据点、基于图层的架构
+- **最适合：** 大规模数据可视化、轨迹/行程分析、科学数据
 
-### Install
+### 安装
 
 ```bash
 npm install deck.gl
 ```
 
-### Quick Start
+### 快速上手
 
 ```javascript
 import { Deck } from '@deck.gl/core';
@@ -111,19 +111,19 @@ const deck = new Deck({
 });
 ```
 
-### deck.gl 9.x Features
+### deck.gl 9.x 新特性
 
-- **WebGPU support:** Opt-in WebGPU backend for next-gen GPU performance
-- **Globe view:** Built-in globe projection (no Cesium required for simple globe use cases)
-- **Arrow/Parquet support:** Load large datasets directly from Apache Arrow and GeoParquet files
-- **Improved TypeScript:** Full type coverage across all layers
-- **MapLibre integration:** `@deck.gl/maplibre` module for seamless overlay
+- **WebGPU 支持：** 可选 WebGPU 后端，提供下一代 GPU 性能
+- **地球视图：** 内置地球投影（简单地球场景无需 Cesium）
+- **Arrow/Parquet 支持：** 直接从 Apache Arrow 和 GeoParquet 文件加载大数据集
+- **改进的 TypeScript：** 所有图层的完整类型覆盖
+- **MapLibre 集成：** `@deck.gl/maplibre` 模块实现无缝叠加
 
 ```javascript
 import { COORDINATE_SYSTEM } from '@deck.gl/core';
 import { _GlobeView as GlobeView } from '@deck.gl/core';
 
-// deck.gl 9.x globe view
+// deck.gl 9.x 地球视图
 const deckInstance = new Deck({
   views: new GlobeView(),
   initialViewState: { longitude: 0, latitude: 20, zoom: 1 },
@@ -133,17 +133,17 @@ const deckInstance = new Deck({
 
 ---
 
-## Three.js + Geo
+## Three.js + 地理数据
 
-Using Three.js with geographic data for custom 3D visualizations beyond traditional mapping.
+使用 Three.js 结合地理数据，实现超越传统地图的自定义 3D 可视化。
 
-- **Website:** [threejs.org](https://threejs.org)
-- **Key Strengths:** Full 3D rendering control, custom shaders, rich ecosystem
-- **Best For:** Custom 3D effects, artistic geo-viz, AR/VR geospatial applications
+- **官网：** [threejs.org](https://threejs.org)
+- **核心优势：** 完全 3D 渲染控制、自定义着色器、丰富生态系统
+- **最适合：** 自定义 3D 效果、艺术化地理可视化、AR/VR 地理空间应用
 
-### three-geo Example
+### three-geo 示例
 
-[three-geo](https://github.com/w3reality/three-geo) builds Three.js terrain meshes from real-world elevation data:
+[three-geo](https://github.com/w3reality/three-geo) 基于真实世界高程数据构建 Three.js 地形网格：
 
 ```bash
 npm install three three-geo
@@ -159,15 +159,15 @@ const renderer = new THREE.WebGLRenderer();
 renderer.setSize(innerWidth, innerHeight);
 document.body.appendChild(renderer.domElement);
 
-// Build terrain mesh around Mt. Fuji
+// 构建富士山周围的地形网格
 const tgeo = new ThreeGeo({
   tokenMapbox: 'YOUR_MAPBOX_TOKEN'
 });
 
 const terrain = await tgeo.getTerrainRgb(
-  [35.3606, 138.7274],  // lat, lng of Mt. Fuji
-  13.0,                   // radius in km
-  12                      // zoom level
+  [35.3606, 138.7274],  // 富士山的纬度、经度
+  13.0,                   // 半径（千米）
+  12                      // 缩放级别
 );
 scene.add(terrain);
 
@@ -186,20 +186,20 @@ animate();
 
 ## Globe.gl
 
-A lightweight, high-level wrapper around Three.js for creating interactive 3D globes with minimal code.
+基于 Three.js 的轻量级高层封装，用最少代码创建交互式 3D 地球。
 
-- **Website:** [globe.gl](https://globe.gl)
-- **Repository:** [github.com/vasturiano/globe.gl](https://github.com/vasturiano/globe.gl)
-- **Key Strengths:** Declarative API, arcs/points/polygons/hexbins built-in, Three.js underneath
-- **Best For:** Quick 3D globe prototypes, data storytelling, network/flow visualization
+- **官网：** [globe.gl](https://globe.gl)
+- **仓库：** [github.com/vasturiano/globe.gl](https://github.com/vasturiano/globe.gl)
+- **核心优势：** 声明式 API、内置弧线/点/多边形/六边形分箱、底层基于 Three.js
+- **最适合：** 快速 3D 地球原型、数据叙事、网络/流量可视化
 
-### Install
+### 安装
 
 ```bash
 npm install globe.gl
 ```
 
-### Quick Start
+### 快速上手
 
 ```javascript
 import Globe from 'globe.gl';
@@ -214,18 +214,18 @@ const globe = Globe()
   (document.getElementById('globe'));
 ```
 
-> Globe.gl is ideal when you need a 3D globe in minutes rather than hours. For complex applications, graduate to CesiumJS or deck.gl.
+> Globe.gl 适合在几分钟而非几小时内完成 3D 地球。对于复杂应用，建议升级到 CesiumJS 或 deck.gl。
 
 ---
 
-## MapLibre 3D Features
+## MapLibre 3D 功能
 
-MapLibre GL JS includes built-in 3D capabilities for terrain, building extrusions, and sky/atmosphere effects.
+MapLibre GL JS 内置 3D 功能，包括地形、建筑拉伸和天空/大气效果。
 
-- **Key Features:** Terrain exaggeration, 3D building extrusions, hillshade layers, sky layer
-- **Best For:** Adding 3D context to 2D vector maps without a full 3D engine
+- **核心功能：** 地形夸张、3D 建筑拉伸、山体阴影图层、天空图层
+- **最适合：** 在 2D 矢量地图上添加 3D 上下文，无需完整 3D 引擎
 
-### Terrain & 3D Extrusion
+### 地形与 3D 拉伸
 
 ```javascript
 import maplibregl from 'maplibre-gl';
@@ -239,7 +239,7 @@ const map = new maplibregl.Map({
 });
 
 map.on('load', () => {
-  // Enable 3D terrain
+  // 启用 3D 地形
   map.addSource('terrain', {
     type: 'raster-dem',
     url: 'https://demotiles.maplibre.org/terrain-tiles/tiles.json',
@@ -247,7 +247,7 @@ map.on('load', () => {
   });
   map.setTerrain({ source: 'terrain', exaggeration: 1.5 });
 
-  // Add sky atmosphere
+  // 添加天空大气效果
   map.addLayer({
     id: 'sky',
     type: 'sky',
@@ -258,7 +258,7 @@ map.on('load', () => {
     }
   });
 
-  // 3D building extrusions
+  // 3D 建筑拉伸
   map.addLayer({
     id: '3d-buildings',
     source: 'openmaptiles',
@@ -276,33 +276,33 @@ map.on('load', () => {
 
 ---
 
-## Comparison Table
+## 对比表
 
-| Library | 3D Tiles | Terrain | Performance | Bundle Size | Best For |
+| 库 | 3D Tiles | 地形 | 性能 | 打包体积 | 最适合 |
 |---------|----------|---------|-------------|-------------|----------|
-| CesiumJS | 1.1 Native | Native | High | ~3 MB | Digital twins, globe apps |
-| deck.gl 9.x | Via loaders | Via layers | Very High (GPU/WebGPU) | ~300 KB+ | Big data viz, analytics |
-| Three.js + geo | Manual | three-geo | High | ~150 KB | Custom 3D, creative viz |
-| Globe.gl | No | No | Medium | ~200 KB | Quick globe prototypes |
-| MapLibre 3D | No | Native | High | ~220 KB | 3D-enhanced 2D maps |
+| CesiumJS | 1.1 原生 | 原生 | 高 | ~3 MB | 数字孪生、地球应用 |
+| deck.gl 9.x | 通过加载器 | 通过图层 | 非常高（GPU/WebGPU） | ~300 KB+ | 大数据可视化、分析 |
+| Three.js + geo | 手动 | three-geo | 高 | ~150 KB | 自定义 3D、创意可视化 |
+| Globe.gl | 不支持 | 不支持 | 中等 | ~200 KB | 快速地球原型 |
+| MapLibre 3D | 不支持 | 原生 | 高 | ~220 KB | 3D 增强的 2D 地图 |
 
-## Use Case Guide
+## 使用场景指南
 
-| Use Case | Recommended Library | Reason |
+| 使用场景 | 推荐库 | 原因 |
 |----------|-------------------|--------|
-| City-scale digital twin | CesiumJS | 3D Tiles 1.1 + terrain + time support |
-| Google Photorealistic 3D | CesiumJS | Official integration via Cesium Ion |
-| Visualize millions of GPS points | deck.gl | GPU-accelerated point rendering |
-| Interactive 3D terrain map | MapLibre GL JS | Lightweight terrain with vector data |
-| Custom 3D data sculpture | Three.js | Full creative control |
-| Flight / satellite tracking | CesiumJS | True globe with time-dynamic entities |
-| Transport flow analysis | deck.gl TripsLayer | Animated trajectory rendering |
-| Quick globe prototype | Globe.gl | Three lines of code to interactive globe |
-| AR/VR geospatial | Three.js + WebXR | Access to WebXR Device API |
+| 城市级数字孪生 | CesiumJS | 3D Tiles 1.1 + 地形 + 时间支持 |
+| Google 真实感 3D | CesiumJS | 通过 Cesium Ion 官方集成 |
+| 可视化数百万 GPS 点 | deck.gl | GPU 加速点渲染 |
+| 交互式 3D 地形地图 | MapLibre GL JS | 轻量地形 + 矢量数据 |
+| 自定义 3D 数据雕塑 | Three.js | 完全创作控制 |
+| 航班/卫星追踪 | CesiumJS | 真实地球 + 时态动态实体 |
+| 交通流量分析 | deck.gl TripsLayer | 动画轨迹渲染 |
+| 快速地球原型 | Globe.gl | 三行代码创建交互式地球 |
+| AR/VR 地理空间 | Three.js + WebXR | 访问 WebXR Device API |
 
-## Integration Patterns
+## 集成模式
 
-### deck.gl on MapLibre
+### deck.gl 叠加在 MapLibre 上
 
 ```javascript
 import { MapboxOverlay } from '@deck.gl/maplibre';
@@ -322,6 +322,6 @@ const overlay = new MapboxOverlay({
 map.addControl(overlay);
 ```
 
-### CesiumJS + deck.gl (via @deck.gl/carto or custom)
+### CesiumJS + deck.gl（通过 @deck.gl/carto 或自定义方式）
 
-For combining Cesium's globe and 3D Tiles with deck.gl's analytical layers, use the `@deck.gl/carto` module or render deck.gl layers as Cesium primitives.
+要将 Cesium 的地球和 3D Tiles 与 deck.gl 的分析图层结合使用，可以使用 `@deck.gl/carto` 模块或将 deck.gl 图层渲染为 Cesium primitives。

@@ -1,79 +1,79 @@
-# Contributing to Awesome GISer
+# 贡献指南
 
-Welcome, and thank you for considering a contribution! Every addition — whether it is a single resource link or a full comparison table — helps the GIS community.
+欢迎你，感谢你考虑为本项目做出贡献！每一个新增内容 — 无论是一个资源链接还是一整个对比表格 — 都能帮助到 GIS 社区。
 
-## How to Contribute
+## 如何贡献
 
-1. **Fork** this repository.
-2. **Create a branch** for your changes:
+1. **Fork** 本仓库。
+2. **创建分支**用于你的修改：
    ```bash
    git checkout -b add/my-new-resource
    ```
-3. **Make your edits** following the content standards below.
-4. **Commit** with a clear message:
+3. 按照以下内容标准**进行编辑**。
+4. 使用清晰的信息**提交**：
    ```bash
-   git commit -m "Add <resource name> to <module>"
+   git commit -m "Add <资源名称> to <模块名>"
    ```
-5. **Push** to your fork and open a **Pull Request** against `main`.
+5. **推送**到你的 Fork 并向 `main` 分支发起 **Pull Request**。
 
-A maintainer will review your PR. Small fixes are usually merged within a few days; larger additions may go through a round of feedback.
+维护者将审查你的 PR。小的修复通常会在几天内合并；较大的新增可能需要一轮反馈。
 
 ---
 
-## Content Standards
+## 内容标准
 
-### Resource Entry Format
+### 资源条目格式
 
-Every resource entry must include the following fields:
+每个资源条目必须包含以下字段：
 
 ```markdown
-- **[Resource Name](https://link.example.com)** — One-line description of what it does.
-  - License / Cost: MIT / Free / $99 per year / etc.
-  - Pros: Fast, open-source, active community.
-  - Cons: Limited 3D support, steep learning curve.
+- **[资源名称](https://link.example.com)** — 一句话描述它的功能。
+  - 许可证 / 费用：MIT / 免费 / $99/年 / 等
+  - 优点：速度快、开源、社区活跃。
+  - 缺点：3D 支持有限、学习曲线陡峭。
 ```
 
-### Comparison Table Format
+### 对比表格格式
 
-When comparing multiple tools or datasets, use a Markdown table:
+对比多个工具或数据集时，使用 Markdown 表格：
 
 ```markdown
-| Tool | Type | Cost | Platform | Best For |
-|------|------|------|----------|----------|
-| QGIS | Desktop GIS | Free | Win/Mac/Linux | General-purpose analysis |
-| ArcGIS Pro | Desktop GIS | $100+/yr | Windows | Enterprise workflows |
+| 工具 | 类型 | 费用 | 平台 | 适用场景 |
+|------|------|------|------|----------|
+| QGIS | 桌面 GIS | 免费 | Win/Mac/Linux | 通用分析 |
+| ArcGIS Pro | 桌面 GIS | $100+/年 | Windows | 企业级工作流 |
 ```
 
-### SOTA vs Practical Labels
+### 前沿 vs 实用标签
 
-Where applicable, tag entries so readers can quickly gauge the trade-off:
+在适用的情况下，为条目添加标签，让读者快速评估取舍：
 
-- **SOTA** — State-of-the-art; best quality or performance, but may require expensive hardware, licenses, or expertise.
-- **Practical** — Good-enough quality for most use cases, often free or low-cost.
+- **前沿（SOTA）** — 最先进的方案；质量或性能最佳，但可能需要昂贵的硬件、许可证或专业知识。
+- **实用（Practical）** — 对大多数使用场景来说足够好的方案，通常免费或低成本。
 
-### General Rules
+### 通用规则
 
-- **All links must be verified.** Broken links will be rejected.
-- **Code examples must be tested.** Include the runtime version (e.g., Python 3.11, Node 20) and any dependencies.
-- **Keep descriptions concise.** One sentence is ideal; two sentences maximum.
-- **Use English.** Bilingual annotations (English + Chinese) are welcome but the primary text must be in English.
-- **No affiliate or referral links.**
-
----
-
-## Suggesting Resources or Content
-
-If you do not want to edit files directly, you can open an issue instead:
-
-- [Suggest a Resource](.github/ISSUE_TEMPLATE/resource-suggestion.md) — Recommend a tool, dataset, or library.
-- [Request Content](.github/ISSUE_TEMPLATE/content-request.md) — Ask for a new guide, comparison, or section.
+- **所有链接必须经过验证。** 失效链接将被拒绝。
+- **代码示例必须经过测试。** 请注明运行环境版本（如 Python 3.11、Node 20）及所有依赖。
+- **描述要简洁。** 一句话最佳，最多两句话。
+- **使用中文。** 欢迎中英双语注释，但主体文字使用中文。
+- **禁止推广链接或返利链接。**
 
 ---
 
-## Code of Conduct
+## 建议资源或内容
 
-This project follows the [Contributor Covenant Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). By participating, you agree to uphold a welcoming, inclusive, and harassment-free environment for everyone.
+如果你不想直接编辑文件，也可以通过提交 Issue 来参与：
+
+- [建议资源](.github/ISSUE_TEMPLATE/resource-suggestion.md) — 推荐一个工具、数据集或库。
+- [请求内容](.github/ISSUE_TEMPLATE/content-request.md) — 请求新的指南、对比或章节。
 
 ---
 
-Thank you for helping make Awesome GISer better!
+## 行为准则
+
+本项目遵循 [Contributor Covenant 行为准则](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)。参与即表示你同意维护一个友好、包容、无骚扰的环境。
+
+---
+
+感谢你帮助 Awesome GISer 变得更好！

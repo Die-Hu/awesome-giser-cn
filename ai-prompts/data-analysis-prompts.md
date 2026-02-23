@@ -1,31 +1,31 @@
-# Data Analysis Prompts
+# 数据分析提示词
 
-> Prompt templates for geospatial data cleaning, querying, statistical analysis, and format conversion. Copy the template, fill in the `[variables]`, and paste into your AI tool of choice.
+> 用于地理空间数据清洗、查询、统计分析和格式转换的提示词模板。复制模板，填写 `[变量]`，然后粘贴到你选择的 AI 工具中。
 
-> **Quick Picks**
-> - 🏆 **Most Useful**: [Fix Geometry Errors](#prompt-1--fix-geometry-errors) — every GIS analyst hits invalid geometries weekly
-> - 🚀 **Time Saver**: [GeoParquet with DuckDB](#prompt-3--geoparquet-with-duckdb) — query millions of features in seconds without loading into memory
-> - 🆕 **Cutting Edge**: [Validate Data Quality](#prompt-4--validate-data-quality) — automated QA pipeline that catches errors before they propagate
-
----
-
-## Table of Contents
-
-- [Data Cleaning & Preprocessing](#data-cleaning--preprocessing)
-- [Spatial Joins & Queries](#spatial-joins--queries)
-- [Statistical Analysis](#statistical-analysis)
-- [Data Format Conversion](#data-format-conversion)
-- [Data Quality & Validation](#data-quality--validation)
+> **快速推荐**
+> - :trophy: **最实用**：[修复几何错误](#提示词-1--修复几何错误) -- 每个 GIS 分析师每周都会遇到无效几何
+> - :rocket: **最省时**：[GeoParquet + DuckDB](#提示词-3--geoparquet--duckdb) -- 无需加载到内存，几秒内查询数百万要素
+> - :new: **最前沿**：[数据质量验证](#提示词-4--数据质量验证) -- 自动化 QA 流水线，在错误传播前捕获它们
 
 ---
 
-## Data Cleaning & Preprocessing
+## 目录
 
-### Prompt 1 — Fix Geometry Errors
+- [数据清洗与预处理](#数据清洗与预处理)
+- [空间连接与查询](#空间连接与查询)
+- [统计分析](#统计分析)
+- [数据格式转换](#数据格式转换)
+- [数据质量与验证](#数据质量与验证)
 
-**Context:** You have a shapefile or GeoJSON with invalid geometries (self-intersections, null geometries, duplicate vertices) that cause operations to fail.
+---
 
-**Template:**
+## 数据清洗与预处理
+
+### 提示词 1 -- 修复几何错误
+
+**上下文：** 你有一个 shapefile 或 GeoJSON 文件，其中包含无效几何（自相交、空几何、重复顶点），导致操作失败。
+
+**模板：**
 
 ```
 I have a [shapefile/GeoJSON/GeoPackage] containing [number] features representing [feature type, e.g., building footprints].
@@ -43,22 +43,22 @@ Write a Python script using GeoPandas (0.14+) and Shapely (2.0+) to:
 Include logging so I can see how many features were fixed vs removed.
 ```
 
-**Variables to customize:**
-- File format and path
-- Feature type and count
-- Specific geometry issues observed
-- EPSG code
-- Output format
+**需要自定义的变量：**
+- 文件格式和路径
+- 要素类型和数量
+- 观察到的具体几何问题
+- EPSG 代码
+- 输出格式
 
-**Expected output format:** A complete Python script with imports, logging, and a `main()` function.
+**预期输出格式：** 完整的 Python 脚本，包含导入、日志记录和 `main()` 函数。
 
 ---
 
-### Prompt 2 — Standardize Attribute Table
+### 提示词 2 -- 标准化属性表
 
-**Context:** You received data from multiple sources with inconsistent column names, mixed encodings, and messy string values.
+**上下文：** 你从多个来源收到的数据存在列名不一致、编码混乱和字符串值凌乱的问题。
 
-**Template:**
+**模板：**
 
 ```
 I have a GeoDataFrame with these columns: [list columns].
@@ -72,20 +72,20 @@ The data has these problems:
 Write a GeoPandas (0.14+) cleaning script that standardizes all columns, with a summary report of changes made.
 ```
 
-**Variables to customize:**
-- Column names and types
-- Specific data quality issues
-- Target standardization rules (e.g., all lowercase, ISO date format)
+**需要自定义的变量：**
+- 列名和类型
+- 具体的数据质量问题
+- 目标标准化规则（如全部小写、ISO 日期格式）
 
-**Expected output format:** Python script with a `clean_geodataframe()` function returning the cleaned GDF and a dict of change statistics.
+**预期输出格式：** Python 脚本，包含 `clean_geodataframe()` 函数，返回清洗后的 GDF 和变更统计字典。
 
 ---
 
-### Prompt 3 — Detect and Handle Outliers in Spatial Data
+### 提示词 3 -- 检测和处理空间数据中的异常值
 
-**Context:** Your point dataset may contain GPS errors, coordinate typos, or features that fall outside the expected study area.
+**上下文：** 你的点数据集可能包含 GPS 错误、坐标输入错误或落在预期研究区域之外的要素。
 
-**Template:**
+**模板：**
 
 ```
 I have a point dataset of [feature type] in [study area] with CRS [EPSG code].
@@ -101,22 +101,22 @@ Write a Python script that:
 4. Produces a summary and exports flagged vs clean datasets
 ```
 
-**Variables to customize:**
-- Feature type, study area, CRS
-- Bounding box coordinates or boundary file
-- Attribute column and expected range
+**需要自定义的变量：**
+- 要素类型、研究区域、CRS
+- 边界框坐标或边界文件
+- 属性列和预期范围
 
-**Expected output format:** Python script outputting two GeoPackage layers (clean and flagged) plus a text summary.
+**预期输出格式：** Python 脚本，输出两个 GeoPackage 图层（清洁数据和标记数据）以及文字摘要。
 
 ---
 
-## Spatial Joins & Queries
+## 空间连接与查询
 
-### Prompt 1 — Proximity-Based Spatial Join (PostGIS)
+### 提示词 1 -- 基于邻近度的空间连接（PostGIS）
 
-**Context:** You need to find features from one table that are within a specified distance of features in another table.
+**上下文：** 你需要从一个表中找到距另一个表中要素指定距离内的要素。
 
-**Template:**
+**模板：**
 
 ```
 Write a PostGIS query to find all [target features, e.g., schools] within [distance, e.g., 500 meters]
@@ -134,21 +134,21 @@ Requirements:
 - Order by distance ascending
 ```
 
-**Variables to customize:**
-- Target and source feature types
-- Distance and unit
-- Table names, geometry columns, SRIDs
-- Desired output columns
+**需要自定义的变量：**
+- 目标和源要素类型
+- 距离和单位
+- 表名、几何列、SRID
+- 期望的输出列
 
-**Expected output format:** A single optimized PostGIS SQL query with comments explaining each clause.
+**预期输出格式：** 单个优化的 PostGIS SQL 查询，带有解释每个子句的注释。
 
 ---
 
-### Prompt 2 — Point-in-Polygon Aggregation
+### 提示词 2 -- 点在多边形聚合
 
-**Context:** You want to count or summarize point features within polygon boundaries (e.g., incidents per district).
+**上下文：** 你想统计或汇总多边形边界内的点要素（如每个行政区的事件数量）。
 
-**Template:**
+**模板：**
 
 ```
 I have two GeoPandas GeoDataFrames:
@@ -166,21 +166,21 @@ Write a Python script that:
 6. Exports to [format] with a choropleth-ready column
 ```
 
-**Variables to customize:**
-- Point and polygon descriptions
-- Column names for aggregation
-- Aggregation function (count, mean, sum, etc.)
-- Output format
+**需要自定义的变量：**
+- 点和多边形描述
+- 用于聚合的列名
+- 聚合函数（计数、均值、求和等）
+- 输出格式
 
-**Expected output format:** Python script with functions for join, aggregation, and export.
+**预期输出格式：** Python 脚本，包含连接、聚合和导出函数。
 
 ---
 
-### Prompt 3 — Nearest Neighbor Lookup
+### 提示词 3 -- 最近邻查找
 
-**Context:** For each feature in dataset A, find the closest feature in dataset B and report the distance.
+**上下文：** 对于数据集 A 中的每个要素，找到数据集 B 中最近的要素并报告距离。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python script using GeoPandas (0.14+) and SciPy (1.11+) (or scikit-learn 1.3+ BallTree) to perform
@@ -194,22 +194,22 @@ a nearest-neighbor spatial join:
 If the CRS is geographic (lat/lon), use haversine distance. If projected, use Euclidean.
 ```
 
-**Variables to customize:**
-- Descriptions and sizes of both datasets
-- CRS and distance unit
-- Columns to carry over
+**需要自定义的变量：**
+- 两个数据集的描述和大小
+- CRS 和距离单位
+- 需要保留的列
 
-**Expected output format:** Python script using BallTree for efficiency, with progress reporting for large datasets.
+**预期输出格式：** Python 脚本，使用 BallTree 提高效率，对大型数据集带有进度报告。
 
 ---
 
-## Statistical Analysis
+## 统计分析
 
-### Prompt 1 — Spatial Autocorrelation Report
+### 提示词 1 -- 空间自相关报告
 
-**Context:** You want to test whether a variable exhibits spatial clustering and identify hot/cold spots.
+**上下文：** 你想测试某个变量是否表现出空间聚集性，并识别热点/冷点。
 
-**Template:**
+**模板：**
 
 ```
 I have a polygon GeoDataFrame of [geographic units, e.g., census tracts] with a numeric column
@@ -227,21 +227,21 @@ Write a Python script using PySAL (libpysal 4.9+ and esda 2.5+) to:
 Interpret the results in plain language suitable for a non-technical stakeholder.
 ```
 
-**Variables to customize:**
-- Geographic unit and variable
-- Weights type (Queen, Rook, KNN, distance-band)
-- Significance threshold
-- Number of permutations
+**需要自定义的变量：**
+- 地理单元和变量
+- 权重类型（Queen、Rook、KNN、距离带）
+- 显著性阈值
+- 置换次数
 
-**Expected output format:** Python script plus a printed interpretation paragraph.
+**预期输出格式：** Python 脚本加上打印的解释段落。
 
 ---
 
-### Prompt 2 — Recommend Appropriate Statistical Tests
+### 提示词 2 -- 推荐合适的统计检验
 
-**Context:** You are unsure which spatial statistical method to apply to your research question.
+**上下文：** 你不确定应该对研究问题应用哪种空间统计方法。
 
-**Template:**
+**模板：**
 
 ```
 I am studying [research question, e.g., "whether air pollution levels cluster near highways"].
@@ -263,22 +263,22 @@ Suggest the most appropriate spatial statistical tests or models, explaining:
 Rank the options from simplest to most rigorous.
 ```
 
-**Variables to customize:**
-- Research question
-- Data characteristics
-- Available software
+**需要自定义的变量：**
+- 研究问题
+- 数据特征
+- 可用软件
 
-**Expected output format:** A ranked list of 3-5 methods with rationale, implementation guidance, and interpretation notes.
+**预期输出格式：** 3-5 种方法的排序列表，包含理由、实现指导和解读说明。
 
 ---
 
-## Data Format Conversion
+## 数据格式转换
 
-### Prompt 1 — Batch Format Conversion
+### 提示词 1 -- 批量格式转换
 
-**Context:** You need to convert a collection of files from one geospatial format to another while preserving CRS and attributes.
+**上下文：** 你需要将一批文件从一种地理空间格式转换为另一种，同时保留 CRS 和属性。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python script to batch-convert all [source format, e.g., .shp] files in a directory
@@ -295,21 +295,21 @@ to [target format, e.g., GeoPackage] with the following requirements:
 Use [GDAL/OGR 3.8+ | GeoPandas 0.14+ with pyogrio engine | Fiona 1.9+] as the conversion engine.
 ```
 
-**Variables to customize:**
-- Source and target formats
-- Directory paths
-- Encoding
-- Preferred library
+**需要自定义的变量：**
+- 源格式和目标格式
+- 目录路径
+- 编码
+- 首选库
 
-**Expected output format:** A standalone Python script with CLI arguments, logging, and error handling.
+**预期输出格式：** 独立 Python 脚本，带有 CLI 参数、日志记录和错误处理。
 
 ---
 
-### Prompt 2 — CRS Transformation with Validation
+### 提示词 2 -- CRS 转换与验证
 
-**Context:** You need to reproject data from one CRS to another with confidence that the transformation is correct.
+**上下文：** 你需要将数据从一个 CRS 重投影到另一个，并确信转换是正确的。
 
-**Template:**
+**模板：**
 
 ```
 I need to reproject a [format] file from [source CRS, e.g., EPSG:4326] to [target CRS, e.g., EPSG:32650].
@@ -327,20 +327,20 @@ Write a Python script using pyproj (3.6+) and GeoPandas (0.14+) that:
 If the source CRS is undefined, prompt the user to specify it rather than guessing.
 ```
 
-**Variables to customize:**
-- File format
-- Source and target CRS
-- Accuracy requirements
+**需要自定义的变量：**
+- 文件格式
+- 源 CRS 和目标 CRS
+- 精度要求
 
-**Expected output format:** Python script with validation report printed to console.
+**预期输出格式：** Python 脚本，验证报告打印到控制台。
 
 ---
 
-### Prompt 3 — GeoParquet with DuckDB
+### 提示词 3 -- GeoParquet + DuckDB
 
-**Context:** You have large geospatial datasets (millions of rows) and need fast analytical queries without loading everything into memory. GeoParquet + DuckDB is the modern high-performance stack for this.
+**上下文：** 你有大型地理空间数据集（数百万行），需要快速分析查询而无需将所有数据加载到内存中。GeoParquet + DuckDB 是现代高性能技术栈。
 
-**Template:**
+**模板：**
 
 ```
 I have a [describe dataset, e.g., "building footprints dataset with 12 million polygons"] stored as
@@ -374,23 +374,23 @@ Show the equivalent GeoPandas code for query (b) and compare execution time
 on a dataset of [N] rows (use %%timeit or time.perf_counter).
 ```
 
-**Variables to customize:**
-- Dataset description and current format
-- Target queries and spatial operations
-- Category and group columns
-- Bounding box and point coordinates for spatial queries
+**需要自定义的变量：**
+- 数据集描述和当前格式
+- 目标查询和空间操作
+- 分类列和分组列
+- 空间查询的边界框和点坐标
 
-**Expected output format:** Two Python scripts (conversion + querying) with DuckDB SQL, performance comparison notes.
+**预期输出格式：** 两个 Python 脚本（转换 + 查询），包含 DuckDB SQL 和性能对比说明。
 
 ---
 
-## Data Quality & Validation
+## 数据质量与验证
 
-### Prompt 4 — Validate Data Quality
+### 提示词 4 -- 数据质量验证
 
-**Context:** You need an automated QA pipeline that checks incoming geospatial data against a specification before it enters your analytical workflow. This prevents garbage-in-garbage-out problems.
+**上下文：** 你需要一个自动化 QA 流水线，在传入的地理空间数据进入分析工作流之前，根据规范进行检查。这可以防止"垃圾进，垃圾出"的问题。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python data quality validation script using GeoPandas (0.14+), Shapely (2.0+), and
@@ -436,16 +436,16 @@ Output:
 Make the script configurable via a YAML file so validation rules can be changed without editing code.
 ```
 
-**Variables to customize:**
-- Dataset format and description
-- Expected CRS
-- Column names, types, and constraints
-- Geometry type and spatial bounds
-- Topology requirements
-- Reference datasets for cross-checks
+**需要自定义的变量：**
+- 数据集格式和描述
+- 预期 CRS
+- 列名、类型和约束
+- 几何类型和空间边界
+- 拓扑要求
+- 交叉检查的参考数据集
 
-**Expected output format:** A Python CLI script with YAML config, detailed reporting, and CI/CD-compatible exit codes.
+**预期输出格式：** Python CLI 脚本，带有 YAML 配置、详细报告和 CI/CD 兼容的退出代码。
 
 ---
 
-[Back to AI Prompts](README.md) · [Back to Main README](../README.md)
+[返回 AI 提示词](README.md) · [返回主 README](../README.md)

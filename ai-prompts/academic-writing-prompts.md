@@ -1,32 +1,32 @@
-# Academic Writing Prompts
+# 学术写作提示词
 
-> Prompt templates for literature reviews, methodology sections, results descriptions, figure captions, and responding to peer reviewers in GIS-related research.
+> 用于文献综述、方法论章节、结果描述、图注、研究区域图和回复审稿人的 GIS 相关研究提示词模板。
 
-> **Quick Picks**
-> - 🏆 **Most Useful**: [Full Methodology Draft](#prompt-1--full-methodology-draft) — produces a journal-ready methods section in one pass
-> - 🚀 **Time Saver**: [Convert Methodology Notes to Formal Section](#prompt-3--convert-methodology-notes-to-formal-section) — turns messy bullet points into polished academic prose
-> - 🆕 **Cutting Edge**: [LaTeX Table from Spatial Analysis Results](#prompt-3--latex-table-from-spatial-analysis-results) — generates publication-quality tables directly from stats output
-
----
-
-## Table of Contents
-
-- [Literature Review](#literature-review)
-- [Methodology Section](#methodology-section)
-- [Results Description](#results-description)
-- [Figure Captions](#figure-captions)
-- [Study Area Maps](#study-area-maps)
-- [Response to Reviewers](#response-to-reviewers)
+> **快速推荐**
+> - :trophy: **最实用**：[完整方法论草稿](#提示词-1--完整方法论草稿) -- 一次生成期刊级方法章节
+> - :rocket: **最省时**：[将方法论笔记转换为正式章节](#提示词-3--将方法论笔记转换为正式章节) -- 将凌乱的要点转化为精炼的学术文章
+> - :new: **最前沿**：[从空间分析结果生成 LaTeX 表格](#提示词-3--从空间分析结果生成-latex-表格) -- 直接从统计输出生成出版级表格
 
 ---
 
-## Literature Review
+## 目录
 
-### Prompt 1 — Thematic Literature Summary
+- [文献综述](#文献综述)
+- [方法论章节](#方法论章节)
+- [结果描述](#结果描述)
+- [图注](#图注)
+- [研究区域图](#研究区域图)
+- [回复审稿人](#回复审稿人)
 
-**Context:** You are writing the background section of a paper and need to summarize the state of the art in a specific GIS methodology or application area.
+---
 
-**Template:**
+## 文献综述
+
+### 提示词 1 -- 主题文献综述
+
+**上下文：** 你正在撰写论文的背景章节，需要总结特定 GIS 方法或应用领域的研究现状。
+
+**模板：**
 
 ```
 Summarize the key methodologies for [GIS topic, e.g., "urban heat island mapping using remote sensing"]
@@ -46,21 +46,21 @@ Length: approximately [N] words.
 Do NOT fabricate references — instead, indicate where citations should go with [CITE] placeholders.
 ```
 
-**Variables to customize:**
-- GIS topic
-- Date range
-- Your proposed approach
-- Target journal and word count
+**需要自定义的变量：**
+- GIS 主题
+- 日期范围
+- 你提出的方法
+- 目标期刊和字数
 
-**Expected output format:** A structured literature review draft with `[CITE]` placeholders where references should be inserted.
+**预期输出格式：** 结构化的文献综述草稿，带有 `[CITE]` 占位符标示需要插入引用的位置。
 
 ---
 
-### Prompt 2 — Compare Methods in a Table
+### 提示词 2 -- 方法对比表
 
-**Context:** You want a concise comparison table of existing methods for your literature review or methodology justification.
+**上下文：** 你想为文献综述或方法论论证制作一个简洁的现有方法对比表。
 
-**Template:**
+**模板：**
 
 ```
 Create an academic comparison table of methods for [task, e.g., "land use / land cover classification"].
@@ -80,20 +80,20 @@ Mark any uncertain entries with [VERIFY].
 Use academic tone suitable for a peer-reviewed journal.
 ```
 
-**Variables to customize:**
-- Task/application
-- Methods to compare
-- Table columns
+**需要自定义的变量：**
+- 任务/应用
+- 需要对比的方法
+- 表格列
 
-**Expected output format:** A Markdown table ready for inclusion in a manuscript (may need conversion to LaTeX).
+**预期输出格式：** 可纳入手稿的 Markdown 表格（可能需要转换为 LaTeX）。
 
 ---
 
-### Prompt 3 — Identify Research Gaps
+### 提示词 3 -- 识别研究空白
 
-**Context:** You have read a body of literature and need help articulating what is missing.
+**上下文：** 你已阅读了一批文献，需要帮助阐明哪些方面尚未被研究。
 
-**Template:**
+**模板：**
 
 ```
 Based on the following summary of existing research on [topic]:
@@ -111,22 +111,22 @@ For each gap, write 1-2 sentences in academic style that could serve as justific
 Frame them as motivations, not criticisms of prior work.
 ```
 
-**Variables to customize:**
-- Topic
-- Summary of existing research
-- Your study's focus
+**需要自定义的变量：**
+- 主题
+- 已有研究摘要
+- 你的研究重点
 
-**Expected output format:** Numbered list of gaps with academically phrased justification sentences.
+**预期输出格式：** 带编号的差距列表，配有学术措辞的论证句。
 
 ---
 
-## Methodology Section
+## 方法论章节
 
-### Prompt 1 — Full Methodology Draft
+### 提示词 1 -- 完整方法论草稿
 
-**Context:** You need to write the methodology section of a GIS research paper.
+**上下文：** 你需要撰写 GIS 研究论文的方法论章节。
 
-**Template:**
+**模板：**
 
 ```
 Write a methodology section for a study using [method, e.g., "geographically weighted regression (GWR)"]
@@ -154,21 +154,21 @@ Include the key equation(s) in LaTeX math notation.
 Use [CITE] placeholders for methodological references.
 ```
 
-**Variables to customize:**
-- Method and application
-- Study details (area, variables, software)
-- Target journal
-- Level of mathematical detail
+**需要自定义的变量：**
+- 方法和应用
+- 研究细节（区域、变量、软件）
+- 目标期刊
+- 数学细节程度
 
-**Expected output format:** Methodology section draft (1,500-2,500 words) with equations in LaTeX and `[CITE]` placeholders.
+**预期输出格式：** 方法论章节草稿（1,500-2,500 词），包含 LaTeX 公式和 `[CITE]` 占位符。
 
 ---
 
-### Prompt 2 — Describe a Processing Workflow
+### 提示词 2 -- 描述处理工作流
 
-**Context:** You need to describe a multi-step data processing pipeline clearly enough for reproducibility.
+**上下文：** 你需要足够清晰地描述一个多步骤数据处理流水线以确保可重复性。
 
-**Template:**
+**模板：**
 
 ```
 Write a clear, reproducible description of the following GIS processing workflow for the methodology section:
@@ -190,20 +190,20 @@ For each step, include:
 Write in academic past tense. Keep it concise but complete enough for replication.
 ```
 
-**Variables to customize:**
-- Workflow steps with parameters
-- Tools and versions
-- Justification details
+**需要自定义的变量：**
+- 工作流步骤及参数
+- 工具和版本
+- 论证细节
 
-**Expected output format:** A methodical workflow description suitable for a journal paper.
+**预期输出格式：** 适合期刊论文的系统化工作流描述。
 
 ---
 
-### Prompt 3 — Convert Methodology Notes to Formal Section
+### 提示词 3 -- 将方法论笔记转换为正式章节
 
-**Context:** You have rough notes, bullet points, or a stream-of-consciousness description of what you did in your analysis, and you need to convert them into a properly structured, journal-ready methodology section.
+**上下文：** 你有粗略的笔记、要点或意识流式的分析描述，需要将其转换为结构规范、可投稿的方法论章节。
 
-**Template:**
+**模板：**
 
 ```
 Convert the following rough methodology notes into a formal methods section suitable for
@@ -240,23 +240,23 @@ Transform these notes into formal academic prose following these rules:
 Do NOT fabricate specific numbers or results. If I didn't mention a value, use [?] placeholder.
 ```
 
-**Variables to customize:**
-- Your rough notes (the main input)
-- Target journal
-- Desired length
-- Level of detail to infer vs flag
+**需要自定义的变量：**
+- 你的粗略笔记（主要输入）
+- 目标期刊
+- 期望长度
+- 推断细节与标记的程度
 
-**Expected output format:** Formal methodology section with [CITE], [VERIFY], and [?] placeholders.
+**预期输出格式：** 正式的方法论章节，带有 [CITE]、[VERIFY] 和 [?] 占位符。
 
 ---
 
-## Results Description
+## 结果描述
 
-### Prompt 1 — Describe Spatial Patterns
+### 提示词 1 -- 描述空间格局
 
-**Context:** You have analysis results (maps, statistics) and need to describe the spatial patterns in academic prose.
+**上下文：** 你有分析结果（地图、统计数据），需要用学术文章描述空间格局。
 
-**Template:**
+**模板：**
 
 ```
 Describe the spatial patterns shown in [analysis results, e.g., "a LISA cluster map of median income
@@ -281,20 +281,20 @@ Tone: objective, academic, third person past tense.
 Avoid interpreting causation — save that for the Discussion section.
 ```
 
-**Variables to customize:**
-- Analysis type and results data
-- Geographic context
-- Notable patterns to highlight
+**需要自定义的变量：**
+- 分析类型和结果数据
+- 地理背景
+- 需要强调的显著格局
 
-**Expected output format:** 2-3 paragraphs of results description with `[CITE]` placeholders.
+**预期输出格式：** 2-3 段结果描述，带有 `[CITE]` 占位符。
 
 ---
 
-### Prompt 2 — Accuracy Assessment Reporting
+### 提示词 2 -- 精度评估报告
 
-**Context:** You ran a classification or model and need to report accuracy metrics properly.
+**上下文：** 你运行了分类或模型，需要规范地报告精度指标。
 
-**Template:**
+**模板：**
 
 ```
 Write the accuracy assessment subsection of a Results section based on these metrics:
@@ -323,23 +323,23 @@ Write the subsection to:
 Keep it concise — 1.5 to 2 paragraphs plus a reference to the confusion matrix table.
 ```
 
-**Variables to customize:**
-- Classification type and class count
-- Validation method
-- Metrics values
-- Confusion pairs of interest
+**需要自定义的变量：**
+- 分类类型和类别数
+- 验证方法
+- 指标值
+- 关注的混淆对
 
-**Expected output format:** Accuracy assessment paragraphs plus a suggested table caption.
+**预期输出格式：** 精度评估段落加上建议的表格标题。
 
 ---
 
-## Figure Captions
+## 图注
 
-### Prompt 1 — Map Figure Caption
+### 提示词 1 -- 地图图注
 
-**Context:** You need a descriptive caption for a map figure in a journal manuscript.
+**上下文：** 你需要为期刊手稿中的地图图片写一个描述性图注。
 
-**Template:**
+**模板：**
 
 ```
 Write a figure caption for a [map type, e.g., "choropleth map"] showing [variable, e.g., "NDVI change
@@ -364,20 +364,20 @@ Caption requirements:
 - Length: 2-4 sentences, under 75 words
 ```
 
-**Variables to customize:**
-- Map type and variable
-- Figure details
-- Journal caption format requirements
+**需要自定义的变量：**
+- 地图类型和变量
+- 图片细节
+- 期刊图注格式要求
 
-**Expected output format:** A single figure caption paragraph.
+**预期输出格式：** 单段图注。
 
 ---
 
-### Prompt 2 — Multi-Panel Figure Caption
+### 提示词 2 -- 多面板图注
 
-**Context:** You have a composite figure with multiple panels (sub-figures a, b, c, etc.).
+**上下文：** 你有一个包含多个面板（子图 a、b、c 等）的组合图。
 
-**Template:**
+**模板：**
 
 ```
 Write a caption for a multi-panel figure:
@@ -395,20 +395,20 @@ Follow [journal, e.g., ISPRS Journal] caption style:
 - Include data source
 ```
 
-**Variables to customize:**
-- Panel descriptions
-- Overall purpose
-- Journal style
+**需要自定义的变量：**
+- 各面板描述
+- 整体目的
+- 期刊样式
 
-**Expected output format:** A structured figure caption with main text and sub-panel descriptions.
+**预期输出格式：** 结构化图注，包含主文本和子面板描述。
 
 ---
 
-### Prompt 3 — LaTeX Table from Spatial Analysis Results
+### 提示词 3 -- 从空间分析结果生成 LaTeX 表格
 
-**Context:** You have spatial analysis results (accuracy metrics, regression coefficients, zonal statistics, etc.) and need to format them as a publication-quality LaTeX table for a journal manuscript.
+**上下文：** 你有空间分析结果（精度指标、回归系数、分区统计等），需要将其格式化为期刊手稿的出版级 LaTeX 表格。
 
-**Template:**
+**模板：**
 
 ```
 Generate a LaTeX table from the following spatial analysis results:
@@ -447,24 +447,24 @@ Also provide:
 For regression results, include significance stars: * p<0.05, ** p<0.01, *** p<0.001
 ```
 
-**Variables to customize:**
-- Table type and data
-- LaTeX packages available
-- Caption and label
-- Column formatting preferences
-- Significance notation (if applicable)
+**需要自定义的变量：**
+- 表格类型和数据
+- 可用 LaTeX 包
+- 标题和标签
+- 列格式偏好
+- 显著性标记（如适用）
 
-**Expected output format:** LaTeX table code, Markdown equivalent, and a pandas-to-LaTeX Python snippet.
+**预期输出格式：** LaTeX 表格代码、Markdown 等效版本和 pandas-to-LaTeX 的 Python 代码片段。
 
 ---
 
-## Study Area Maps
+## 研究区域图
 
-### Prompt 1 — Study Area Map with Cartographic Elements
+### 提示词 1 -- 带制图元素的研究区域图
 
-**Context:** You need to create a study area map (often Figure 1) for a journal paper with proper cartographic elements: overview inset, scale bar, north arrow, labels, and clean styling.
+**上下文：** 你需要为期刊论文创建一张研究区域图（通常是图 1），包含规范的制图元素：概览插图、比例尺、指北针、标注和整洁的样式。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python script to create a publication-quality study area map using
@@ -516,24 +516,24 @@ Export settings:
 The output should be camera-ready for journal submission with no manual editing needed.
 ```
 
-**Variables to customize:**
-- Boundary file path and CRS
-- Location and geographic context
-- Basemap source
-- Map elements to include
-- Export format and DPI
+**需要自定义的变量：**
+- 边界文件路径和 CRS
+- 位置和地理背景
+- 底图来源
+- 需要包含的制图元素
+- 导出格式和 DPI
 
-**Expected output format:** Python script producing a publication-ready study area map as PDF/PNG.
+**预期输出格式：** Python 脚本，生成出版级研究区域图 PDF/PNG。
 
 ---
 
-## Response to Reviewers
+## 回复审稿人
 
-### Prompt 1 — Draft Response to a Specific Comment
+### 提示词 1 -- 针对具体评审意见的回复草稿
 
-**Context:** You received a peer review and need to draft a professional response to a reviewer's comment.
+**上下文：** 你收到了同行评审意见，需要针对审稿人的具体评论撰写专业回复。
 
-**Template:**
+**模板：**
 
 ```
 Draft a response to this reviewer comment from a peer-reviewed GIS journal:
@@ -565,20 +565,20 @@ Structure:
 Length: [brief / moderate / detailed] — match the complexity of the comment.
 ```
 
-**Variables to customize:**
-- Reviewer comment text
-- Your paper topic and position
-- Planned revisions
+**需要自定义的变量：**
+- 审稿人评论文本
+- 你的论文主题和立场
+- 计划的修改
 
-**Expected output format:** A professional reviewer response paragraph.
+**预期输出格式：** 专业的审稿人回复段落。
 
 ---
 
-### Prompt 2 — Systematic Response Letter
+### 提示词 2 -- 系统性回复信
 
-**Context:** You have multiple reviewer comments and need to produce a complete response document.
+**上下文：** 你有多位审稿人的评审意见，需要生成一封完整的回复文件。
 
-**Template:**
+**模板：**
 
 ```
 I received reviews from [N] reviewers for my paper "[paper title]" submitted to [journal].
@@ -613,13 +613,13 @@ Generate a complete response letter with:
 Format: Markdown suitable for conversion to PDF (use headers, bold, italics).
 ```
 
-**Variables to customize:**
-- Reviewer comments
-- Your actions (agree/rebut) for each
-- Journal and paper title
+**需要自定义的变量：**
+- 审稿人评论
+- 你对每条的处理（同意/反驳）
+- 期刊和论文标题
 
-**Expected output format:** A complete response-to-reviewers letter in Markdown.
+**预期输出格式：** 完整的审稿回复信，Markdown 格式。
 
 ---
 
-[Back to AI Prompts](README.md) · [Back to Main README](../README.md)
+[返回 AI 提示词](README.md) · [返回主 README](../README.md)

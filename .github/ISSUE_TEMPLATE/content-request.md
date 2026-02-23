@@ -1,35 +1,35 @@
 ---
-name: "Content Request"
-about: "Request new content, guides, or comparisons"
-title: "[Content] "
+name: "内容请求"
+about: "请求新增内容、指南或对比分析"
+title: "[内容请求] "
 labels: ["content-request"]
 assignees: []
 ---
 
-### Content Title
+### 内容标题
 
 
-### Module
+### 所属模块
 
-- [ ] Data Sources
-- [ ] Tools
-- [ ] JS Bindbox
-- [ ] AI Prompts
-- [ ] Visualization
-- [ ] Data Analysis
-- [ ] Web Dev
-- [ ] Academic
+- [ ] 数据源
+- [ ] 工具
+- [ ] JS 百宝箱
+- [ ] AI 提示词
+- [ ] 可视化
+- [ ] 数据分析
+- [ ] Web 开发
+- [ ] 学术资源
 
-### Description
-<!-- What content would you like to see? -->
+### 描述
+<!-- 你希望看到什么内容？ -->
 
-### Use Case
-<!-- Who benefits and how? -->
+### 使用场景
+<!-- 谁会从中受益？如何受益？ -->
 
-### Priority
-- [ ] Nice to have
-- [ ] Important - fills a clear gap
-- [ ] Critical - blocking real workflows
+### 优先级
+- [ ] 锦上添花
+- [ ] 重要 - 填补明显空白
+- [ ] 紧急 - 影响实际工作流程
 
-### Existing Resources
-<!-- Are there any existing resources that partially cover this? -->
+### 现有资源
+<!-- 是否有部分覆盖该需求的现有资源？ -->

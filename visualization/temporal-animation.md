@@ -1,66 +1,66 @@
-# Temporal Animation
+# 时序动画
 
-> Tools and techniques for animating geospatial data over time to reveal patterns, trends, and movement.
+> 随时间动画化地理空间数据以揭示模式、趋势和移动的工具与技术。
 
-> **Quick Picks**
-> - **SOTA**: [deck.gl TripsLayer](https://deck.gl/docs/api-reference/geo-layers/trips-layer) -- GPU-accelerated trajectory animation at scale
-> - **Free Best**: [Kepler.gl](https://kepler.gl) -- drag-and-drop time playback, zero code
-> - **Fastest Setup**: [Felt](https://felt.com) -- upload data, share an animated temporal map in minutes
+> **快速推荐**
+> - **最先进**: [deck.gl TripsLayer](https://deck.gl/docs/api-reference/geo-layers/trips-layer) -- GPU 加速的大规模轨迹动画
+> - **最佳免费**: [Kepler.gl](https://kepler.gl) -- 拖拽式时间回放，零代码
+> - **最快上手**: [Felt](https://felt.com) -- 上传数据，几分钟内分享动态时序地图
 
-## Time-Series Map Animation
+## 时间序列地图动画
 
-Animating spatial data across time steps to show change, growth, or movement.
+跨时间步骤动画化空间数据，展示变化、增长或移动。
 
-### Approaches
+### 方法
 
-| Approach | Description | Best For | Example |
-|----------|-------------|----------|---------|
-| **Frame-based** | Render map at each time step, cycle through frames | Discrete snapshots (annual census, monthly satellite) | QGIS Temporal Controller |
-| **Interpolated** | Smoothly transition between time steps | Continuous movement (vehicle tracking) | deck.gl TripsLayer |
-| **Streaming** | Continuously update with real-time data | Live dashboards (IoT, traffic) | MapLibre + WebSocket |
+| 方法 | 描述 | 最佳适用 | 示例 |
+|------|------|---------|------|
+| **逐帧** | 在每个时间步骤渲染地图，循环播放帧 | 离散快照（年度普查、月度卫星） | QGIS 时间控制器 |
+| **插值** | 时间步骤间平滑过渡 | 连续移动（车辆跟踪） | deck.gl TripsLayer |
+| **流式** | 使用实时数据持续更新 | 实时仪表板（物联网、交通） | MapLibre + WebSocket |
 
-### Key Considerations
+### 关键考虑
 
-- **Temporal resolution:** Match animation speed to data frequency (seconds, hours, days, years)
-- **Playback controls:** Play, pause, speed, scrub bar, current timestamp display
-- **Legend and timestamp:** Always show the current time prominently
-- **Performance:** For large time-series, pre-aggregate or use GPU rendering (deck.gl)
+- **时间分辨率:** 将动画速度匹配到数据频率（秒、小时、天、年）
+- **播放控制:** 播放、暂停、速度、进度条、当前时间戳显示
+- **图例和时间戳:** 始终醒目地显示当前时间
+- **性能:** 对于大型时间序列，预聚合或使用 GPU 渲染（deck.gl）
 
 ---
 
-## Kepler.gl Temporal Viz
+## Kepler.gl 时序可视化
 
-Kepler.gl provides built-in time playback for any dataset with a timestamp column.
+Kepler.gl 为任何包含时间戳列的数据集提供内置时间回放。
 
-- **Features:** Time filter widget, playback speed control, time window aggregation
-- **Formats:** CSV/GeoJSON with ISO 8601 timestamps or Unix epoch
-- **Best For:** Quick exploratory temporal analysis without coding
+- **功能:** 时间过滤器组件、回放速度控制、时间窗口聚合
+- **格式:** 包含 ISO 8601 时间戳或 Unix 时间戳的 CSV/GeoJSON
+- **最佳适用:** 无需编码的快速探索性时序分析
 
-### Configuration Walkthrough
+### 配置指南
 
-1. **Upload data** with a timestamp column (e.g., `timestamp`, `date`, `datetime`)
-2. **Add a filter** -- Kepler auto-detects time columns and shows a time slider
-3. **Configure playback:**
-   - Drag slider handles to set time window width
-   - Press play to animate through the time range
-   - Adjust speed with the speed control
-4. **Time window modes:**
-   - *Moving window* -- shows a fixed-duration sliding window
-   - *Cumulative* -- shows all data up to the current time
-   - *Point* -- shows only data at the exact current timestamp
-5. **Export:** Save as HTML for self-contained sharing or export frames for video
+1. **上传数据**，包含时间戳列（如 `timestamp`、`date`、`datetime`）
+2. **添加过滤器** -- Kepler 自动检测时间列并显示时间滑块
+3. **配置回放:**
+   - 拖动滑块手柄设置时间窗口宽度
+   - 点击播放按钮在时间范围内动画
+   - 使用速度控件调整速度
+4. **时间窗口模式:**
+   - *移动窗口* -- 显示固定持续时间的滑动窗口
+   - *累积* -- 显示截至当前时间的所有数据
+   - *时间点* -- 仅显示当前时间戳的数据
+5. **导出:** 保存为 HTML 进行自包含分享，或导出帧用于制作视频
 
 ---
 
 ## deck.gl TripsLayer
 
-Animated trail rendering for trajectory and movement data.
+轨迹和移动数据的动画尾迹渲染。
 
-- **Features:** Trail length, fade effect, loop animation, timestamp-based playback
-- **Data Format:** Array of waypoints with timestamps
-- **Best For:** Vehicle tracking, transport flow, migration patterns
+- **功能:** 尾迹长度、淡出效果、循环动画、基于时间戳的回放
+- **数据格式:** 带有时间戳的路径点数组
+- **最佳适用:** 车辆跟踪、交通流量、迁移模式
 
-### Code Example
+### 代码示例
 
 ```javascript
 import { Deck } from '@deck.gl/core';
@@ -75,12 +75,12 @@ const layer = new TripsLayer({
   getTimestamps: d => d.waypoints.map(wp => wp.timestamp),
   getColor: [253, 128, 93],
   widthMinPixels: 2,
-  trailLength: 200,       // trail length in timestamp units
+  trailLength: 200,       // 时间戳单位的尾迹长度
   currentTime,
   shadowEnabled: false
 });
 
-// Animation loop
+// 动画循环
 function animate() {
   currentTime += 1;
   layer.setProps({ currentTime });
@@ -89,7 +89,7 @@ function animate() {
 animate();
 ```
 
-### Data Format Spec
+### 数据格式规范
 
 ```json
 [
@@ -106,55 +106,55 @@ animate();
 
 ---
 
-## Felt.com for Easy Temporal Viz
+## Felt.com 轻松时序可视化
 
-[Felt](https://felt.com) is a collaborative web mapping platform with built-in temporal visualization.
+[Felt](https://felt.com) 是一个协作式 Web 地图平台，内置时序可视化功能。
 
-- **Features:** Upload time-stamped data, automatic time slider, collaborative editing
-- **Best For:** Team-based temporal mapping without code
-- **Sharing:** Share via URL, embed in pages, comment and annotate
+- **功能:** 上传带时间戳的数据，自动时间滑块，协作编辑
+- **最佳适用:** 无需代码的团队协作时序制图
+- **分享:** 通过 URL 分享，嵌入页面，评论和标注
 
-> Felt is ideal for non-technical stakeholders who need to explore temporal data. For custom animation, use deck.gl or D3.
-
----
-
-## Flowmap.blue for Flow Visualization
-
-[Flowmap.blue](https://flowmap.blue) is a dedicated tool for visualizing origin-destination (flow) data over time.
-
-- **Features:** Animated flow lines, time filtering, clustering, dark/light themes
-- **Input:** Google Sheets or CSV with origin, destination, count, and optional timestamp
-- **Best For:** Commuting patterns, migration, trade flows, supply chains
-
-### Data Format
-
-Flowmap.blue expects three sheets/tables:
-
-| Table | Columns |
-|-------|---------|
-| **Locations** | id, name, lat, lon |
-| **Flows** | origin, dest, count |
-| **Properties** (optional) | title, description, mapbox_token |
+> Felt 非常适合需要探索时序数据的非技术利益相关者。如需自定义动画，请使用 deck.gl 或 D3。
 
 ---
 
-## Google Earth Engine Time Lapse
+## Flowmap.blue 流量可视化
 
-[Google Earth Engine Timelapse](https://earthengine.google.com/timelapse/) provides ready-made temporal visualizations of satellite imagery from 1984 to present.
+[Flowmap.blue](https://flowmap.blue) 是一个专用于可视化起点-终点（流量）数据随时间变化的工具。
 
-- **Coverage:** Global, annual composites from Landsat and Sentinel-2
-- **Features:** Pan, zoom, search locations, embed as iframe
-- **Best For:** Demonstrating land use change, urbanization, deforestation, glacier retreat
-- **Custom:** Use the Earth Engine JS API to build custom time-lapse animations from any image collection
+- **功能:** 动画流线、时间过滤、聚类、暗色/亮色主题
+- **输入:** Google Sheets 或 CSV，包含起点、终点、数量和可选时间戳
+- **最佳适用:** 通勤模式、迁移、贸易流、供应链
+
+### 数据格式
+
+Flowmap.blue 需要三个表/数据集：
+
+| 表 | 列 |
+|---|---|
+| **位置** | id, name, lat, lon |
+| **流量** | origin, dest, count |
+| **属性**（可选） | title, description, mapbox_token |
+
+---
+
+## Google Earth Engine 延时摄影
+
+[Google Earth Engine Timelapse](https://earthengine.google.com/timelapse/) 提供 1984 年至今卫星影像的现成时序可视化。
+
+- **覆盖范围:** 全球，来自 Landsat 和 Sentinel-2 的年度合成
+- **功能:** 平移、缩放、搜索位置、嵌入为 iframe
+- **最佳适用:** 展示土地利用变化、城市化、森林砍伐、冰川退缩
+- **自定义:** 使用 Earth Engine JS API 从任意影像集合构建自定义延时动画
 
 ```javascript
-// Earth Engine JS API: Export time-lapse frames
+// Earth Engine JS API: 导出延时帧
 var collection = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
   .filterBounds(geometry)
   .filterDate('2015-01-01', '2024-12-31')
   .filter(ee.Filter.lt('CLOUD_COVER', 20));
 
-// Create annual median composites
+// 创建年度中值合成
 var years = ee.List.sequence(2015, 2024);
 var annualComposites = years.map(function(year) {
   return collection
@@ -166,65 +166,65 @@ var annualComposites = years.map(function(year) {
 
 ---
 
-## QGIS Temporal Controller
+## QGIS 时间控制器
 
-QGIS includes a built-in temporal controller for animating map layers over time.
+QGIS 内置时间控制器，用于随时间动画化地图图层。
 
-- **Features:** Frame-by-frame export, configurable time range, multiple layer sync
-- **Data Sources:** Any layer with a date/time field
-- **Export:** Image sequence for GIF/video creation
-- **Best For:** Desktop-based temporal analysis and animation export
+- **功能:** 逐帧导出、可配置时间范围、多图层同步
+- **数据源:** 任何包含日期/时间字段的图层
+- **导出:** 图片序列用于 GIF/视频制作
+- **最佳适用:** 桌面端时序分析和动画导出
 
-### Setup Guide
+### 设置指南
 
-1. Open layer properties -> **Temporal** tab
-2. Set **Configuration:** "Single Field with Date/Time"
-3. Select the timestamp field
-4. Open **Temporal Controller** panel (View -> Panels -> Temporal Controller)
-5. Set time range, step size, and frame rate
-6. Click play to preview; use the export button to save image sequence
-7. Convert frames to video: `ffmpeg -framerate 10 -i frame_%04d.png -c:v libx264 output.mp4`
-
----
-
-## Export Formats
-
-| Format | Type | Interactivity | File Size | Best For |
-|--------|------|---------------|-----------|----------|
-| GIF | Animated image | None | Medium | Social media, simple loops |
-| MP4/WebM | Video | None | Small | Presentations, embedding |
-| Web animation | HTML/JS | Full | N/A (hosted) | Interactive exploration |
-| Lottie | Vector animation | Limited | Small | UI-embedded animations |
-
-### Export Workflow
-
-| Output | Tool Chain |
-|--------|-----------|
-| GIF | QGIS Temporal -> PNG sequence -> `ffmpeg` or ImageMagick `convert` |
-| MP4 | QGIS Temporal -> PNG sequence -> `ffmpeg -framerate 10 -i frame_%04d.png output.mp4` |
-| Web | deck.gl / Kepler.gl -> Export HTML or deploy React app |
-| Embed | Kepler.gl export HTML -> iframe embed |
+1. 打开图层属性 -> **时间** 选项卡
+2. 设置**配置:** "带日期/时间的单字段"
+3. 选择时间戳字段
+4. 打开**时间控制器**面板（视图 -> 面板 -> 时间控制器）
+5. 设置时间范围、步长和帧率
+6. 点击播放预览；使用导出按钮保存图片序列
+7. 将帧转换为视频: `ffmpeg -framerate 10 -i frame_%04d.png -c:v libx264 output.mp4`
 
 ---
 
-## Tools Comparison
+## 导出格式
 
-| Tool | Type | Interactivity | Export | Coding | Best For |
-|------|------|---------------|--------|--------|----------|
-| Kepler.gl | Web app | High | Image/Video/HTML | None | Quick exploratory analysis |
-| deck.gl TripsLayer | JS library | Full | Web | JS | Custom trip animations |
-| QGIS Temporal | Desktop | Playback | Image sequence | None | Desktop analysis, print |
-| D3.js + transitions | JS library | Full | Web/SVG | JS | Custom animated charts |
-| MapLibre + setData | JS library | Full | Web | JS | Real-time data updates |
-| Felt | Web platform | Medium | Sharing link | None | Collaborative temporal maps |
-| Flowmap.blue | Web tool | Medium | Image/embed | None | Origin-destination flows |
-| GEE Timelapse | Web platform | Pan/zoom | Embed | Optional | Satellite time-lapse |
+| 格式 | 类型 | 交互性 | 文件大小 | 最佳适用 |
+|------|------|-------|---------|---------|
+| GIF | 动画图片 | 无 | 中等 | 社交媒体、简单循环 |
+| MP4/WebM | 视频 | 无 | 较小 | 演示、嵌入 |
+| Web 动画 | HTML/JS | 完整 | 不适用（托管） | 交互式探索 |
+| Lottie | 矢量动画 | 有限 | 较小 | UI 嵌入动画 |
 
-### Performance Guidelines
+### 导出工作流
 
-| Dataset Size | Recommended Approach |
-|-------------|---------------------|
-| <10k features | Any tool works; D3 transitions are smooth |
-| 10k - 100k features | MapLibre with setData or deck.gl |
-| 100k - 1M features | deck.gl with binary data (Arrow/Parquet) |
-| >1M features | Pre-aggregate to grid/H3, then animate aggregates |
+| 输出 | 工具链 |
+|------|-------|
+| GIF | QGIS 时间控制器 -> PNG 序列 -> `ffmpeg` 或 ImageMagick `convert` |
+| MP4 | QGIS 时间控制器 -> PNG 序列 -> `ffmpeg -framerate 10 -i frame_%04d.png output.mp4` |
+| Web | deck.gl / Kepler.gl -> 导出 HTML 或部署 React 应用 |
+| 嵌入 | Kepler.gl 导出 HTML -> iframe 嵌入 |
+
+---
+
+## 工具比较
+
+| 工具 | 类型 | 交互性 | 导出 | 编码 | 最佳适用 |
+|------|------|-------|------|------|---------|
+| Kepler.gl | Web 应用 | 高 | 图片/视频/HTML | 无需 | 快速探索性分析 |
+| deck.gl TripsLayer | JS 库 | 完整 | Web | JS | 自定义行程动画 |
+| QGIS 时间控制器 | 桌面端 | 回放 | 图片序列 | 无需 | 桌面分析、打印 |
+| D3.js + transitions | JS 库 | 完整 | Web/SVG | JS | 自定义动画图表 |
+| MapLibre + setData | JS 库 | 完整 | Web | JS | 实时数据更新 |
+| Felt | Web 平台 | 中等 | 分享链接 | 无需 | 协作式时序地图 |
+| Flowmap.blue | Web 工具 | 中等 | 图片/嵌入 | 无需 | 起点-终点流量 |
+| GEE Timelapse | Web 平台 | 平移/缩放 | 嵌入 | 可选 | 卫星延时摄影 |
+
+### 性能指南
+
+| 数据集规模 | 推荐方法 |
+|-----------|---------|
+| <1 万要素 | 任何工具均可；D3 过渡效果流畅 |
+| 1 万 - 10 万要素 | MapLibre 配合 setData 或 deck.gl |
+| 10 万 - 100 万要素 | deck.gl 配合二进制数据（Arrow/Parquet） |
+| >100 万要素 | 预聚合到网格/H3，然后动画化聚合结果 |

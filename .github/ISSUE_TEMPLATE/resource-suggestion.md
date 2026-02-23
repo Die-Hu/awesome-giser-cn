@@ -1,40 +1,40 @@
 ---
-name: "Resource Suggestion"
-about: "Suggest a new tool, dataset, or resource to add"
-title: "[Resource] "
+name: "资源推荐"
+about: "推荐新的工具、数据集或资源"
+title: "[资源推荐] "
 labels: ["resource-suggestion"]
 assignees: []
 ---
 
-### Resource Name
+### 资源名称
 
 
-### URL
+### 链接地址
 
 
-### Module
+### 所属模块
 
-- [ ] Data Sources
-- [ ] Tools
-- [ ] JS Bindbox
-- [ ] AI Prompts
-- [ ] Visualization
-- [ ] Data Analysis
-- [ ] Web Dev
-- [ ] Academic
+- [ ] 数据源
+- [ ] 工具
+- [ ] JS 百宝箱
+- [ ] AI 提示词
+- [ ] 可视化
+- [ ] 数据分析
+- [ ] Web 开发
+- [ ] 学术资源
 
-### Category
-<!-- Which sub-page does this belong to? e.g. satellite-imagery, cli-tools -->
+### 分类
+<!-- 属于哪个子页面？例如：卫星影像、命令行工具 -->
 
-### Description
-<!-- One paragraph about what this resource does -->
+### 描述
+<!-- 用一段话介绍这个资源的用途 -->
 
-### License / Cost
+### 许可证 / 费用
 
 
-### Why should this be included?
-<!-- What gap does it fill? What makes it SOTA or uniquely useful? -->
+### 为什么应该收录？
+<!-- 它填补了什么空白？有什么突出优势或独特价值？ -->
 
-### Verified?
-- [ ] I have personally used this resource
-- [ ] All links are working as of today
+### 验证确认
+- [ ] 我已亲自使用过该资源
+- [ ] 截至今日所有链接均可正常访问

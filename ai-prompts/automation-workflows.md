@@ -1,33 +1,33 @@
-# Automation Workflows
+# 自动化工作流
 
-> Prompt templates for automating repetitive GIS tasks, building ETL pipelines, generating reports, running quality assurance, and setting up CI/CD for geospatial projects. Each section includes prompt chains showing how multiple prompts work together.
+> 用于自动化重复性 GIS 任务、构建 ETL 流水线、生成报告、运行质量保证和为地理空间项目设置 CI/CD 的提示词模板。每个部分包含提示词链，展示多个提示词如何协同工作。
 
-> **Quick Picks**
-> - 🏆 **Most Useful**: [Full Project Bootstrap](#prompt-3--full-gis-project-bootstrap) — set up an entire GIS project from scratch in one prompt
-> - 🚀 **Time Saver**: [Claude Code / Cursor Workflows](#ai-coding-assistant-workflows) — leverage agentic AI to automate multi-file GIS development
-> - 🆕 **Cutting Edge**: [GitHub Actions Spatial Data Validation](#prompt-3--github-actions-spatial-data-validation) — automated data quality gates in your CI pipeline
-
----
-
-## Table of Contents
-
-- [Batch Processing](#batch-processing)
-- [ETL Pipelines](#etl-pipelines)
-- [Report Generation](#report-generation)
-- [Quality Assurance](#quality-assurance)
-- [CI/CD for GIS](#cicd-for-gis)
-- [AI Coding Assistant Workflows](#ai-coding-assistant-workflows)
-- [Project Bootstrap](#project-bootstrap)
+> **快速推荐**
+> - :trophy: **最实用**：[完整 GIS 项目初始化](#提示词-3--完整-gis-项目初始化) -- 一个提示词从零搭建整个 GIS 项目
+> - :rocket: **最省时**：[Claude Code / Cursor 工作流](#ai-编码助手工作流) -- 利用 Agent AI 自动化多文件 GIS 开发
+> - :new: **最前沿**：[GitHub Actions 空间数据验证](#提示词-3--github-actions-空间数据验证) -- CI 流水线中的自动化数据质量门禁
 
 ---
 
-## Batch Processing
+## 目录
 
-### Prompt 1 — Batch Geoprocessing Script
+- [批处理](#批处理)
+- [ETL 流水线](#etl-流水线)
+- [报告生成](#报告生成)
+- [质量保证](#质量保证)
+- [GIS CI/CD](#gis-cicd)
+- [AI 编码助手工作流](#ai-编码助手工作流)
+- [项目初始化](#项目初始化)
 
-**Context:** You have hundreds of files that need the same processing steps applied. Manual processing is not feasible.
+---
 
-**Template:**
+## 批处理
+
+### 提示词 1 -- 批量地理处理脚本
+
+**上下文：** 你有数百个文件需要执行相同的处理步骤。手动处理不可行。
+
+**模板：**
 
 ```
 Write a Python script to batch-process all [file type, e.g., GeoTIFF rasters] in [input directory].
@@ -50,21 +50,21 @@ Requirements:
 Use [library: Rasterio / GDAL / GeoPandas] for processing.
 ```
 
-**Variables to customize:**
-- File type and processing steps
-- Parallelism settings
-- Library preference
-- CLI arguments
+**需要自定义的变量：**
+- 文件类型和处理步骤
+- 并行设置
+- 库偏好
+- CLI 参数
 
-**Expected output format:** A complete Python CLI script with logging, parallelism, and error handling.
+**预期输出格式：** 完整的 Python CLI 脚本，包含日志记录、并行处理和错误处理。
 
 ---
 
-### Prompt 2 — Watch Folder and Auto-Process
+### 提示词 2 -- 监控文件夹自动处理
 
-**Context:** You receive new data files regularly and want them processed automatically when they appear.
+**上下文：** 你定期收到新数据文件，希望它们出现时自动处理。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python script that watches [directory] for new [file type] files and automatically processes them.
@@ -82,45 +82,44 @@ Use the watchdog library for file system monitoring.
 Include a systemd service file (Linux) or launchd plist (macOS) for running as a daemon.
 ```
 
-**Variables to customize:**
-- Directory and file type
-- Processing steps
-- Notification method
-- Deployment platform
+**需要自定义的变量：**
+- 目录和文件类型
+- 处理步骤
+- 通知方式
+- 部署平台
 
-**Expected output format:** Python script, watchdog configuration, and service file for daemonization.
+**预期输出格式：** Python 脚本、watchdog 配置和守护进程服务文件。
 
 ---
 
-### Workflow Diagram — Batch Processing Chain
+### 工作流图 -- 批处理链
 
 ```
-Prompt Chain: Batch Processing Automation
+提示词链：批处理自动化
 
-  [Prompt 1: Scaffold]          [Prompt 2: Error Handling]        [Prompt 3: Monitoring]
-  "Write a batch script     --> "Add robust error handling    --> "Add a watch mode that
-   that processes all            with retry logic for              auto-processes new
-   shapefiles in a dir"          transient failures"               files as they arrive"
+  [提示词 1：脚手架]          [提示词 2：错误处理]        [提示词 3：监控]
+  "编写一个批处理脚     --> "添加强健的错误处理    --> "添加监控模式，当新
+   本，处理目录中的          和重试逻辑，处理临          文件到达时自动处理"
+   所有 shapefile"          时性故障"
          |                             |                                  |
          v                             v                                  v
   +----------------+          +------------------+            +--------------------+
-  | Basic Script   |          | Retry + Logging  |            | Daemon Service     |
-  | - Loop files   |          | - 3 retries      |            | - watchdog         |
-  | - Process each |          | - Exponential    |            | - systemd/launchd  |
-  | - Save output  |          |   backoff        |            | - Notification     |
-  +----------------+          | - Error dir      |            +--------------------+
-                              +------------------+
+  | 基础脚本       |          | 重试 + 日志      |            | 守护进程服务       |
+  | - 循环文件     |          | - 3 次重试       |            | - watchdog         |
+  | - 逐个处理     |          | - 指数退避       |            | - systemd/launchd  |
+  | - 保存输出     |          | - 错误目录       |            | - 通知             |
+  +----------------+          +------------------+            +--------------------+
 ```
 
 ---
 
-## ETL Pipelines
+## ETL 流水线
 
-### Prompt 1 — Spatial ETL Pipeline
+### 提示词 1 -- 空间 ETL 流水线
 
-**Context:** You need to extract data from multiple sources, transform it into a unified schema, and load it into a spatial database.
+**上下文：** 你需要从多个数据源提取数据，转换为统一模式，并加载到空间数据库中。
 
-**Template:**
+**模板：**
 
 ```
 Design a spatial ETL pipeline in Python that:
@@ -151,21 +150,21 @@ Requirements:
 - Handle source downtime gracefully (retry with backoff)
 ```
 
-**Variables to customize:**
-- Data sources with formats and update frequencies
-- Transformation rules and schema mapping
-- Target database and load mode
-- Orchestration framework
+**需要自定义的变量：**
+- 数据源及其格式和更新频率
+- 转换规则和模式映射
+- 目标数据库和加载模式
+- 编排框架
 
-**Expected output format:** Python ETL pipeline with extraction, transformation, loading, and orchestration code.
+**预期输出格式：** Python ETL 流水线，包含提取、转换、加载和编排代码。
 
 ---
 
-### Prompt 2 — Incremental Sync from API to Database
+### 提示词 2 -- API 到数据库的增量同步
 
-**Context:** You want to keep a PostGIS table in sync with an external API that provides geospatial data.
+**上下文：** 你想让 PostGIS 表与提供地理空间数据的外部 API 保持同步。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python script that incrementally syncs data from [API endpoint] to a PostGIS table.
@@ -195,45 +194,44 @@ Sync logic:
 Schedule: run as a cron job every [interval].
 ```
 
-**Variables to customize:**
-- API details and authentication
-- Database schema
-- Sync frequency
-- Error handling preferences
+**需要自定义的变量：**
+- API 细节和认证方式
+- 数据库模式
+- 同步频率
+- 错误处理偏好
 
-**Expected output format:** Python script with API client, database operations, and cron configuration.
+**预期输出格式：** Python 脚本，包含 API 客户端、数据库操作和 cron 配置。
 
 ---
 
-### Workflow Diagram — ETL Pipeline
+### 工作流图 -- ETL 流水线
 
 ```
-Prompt Chain: Spatial ETL Development
+提示词链：空间 ETL 开发
 
-  [Prompt 1: Design]            [Prompt 2: Implement]          [Prompt 3: Schedule]
-  "Design the data flow     --> "Implement the extract,    --> "Add scheduling with
-   and schema mapping"          transform, load functions"      Prefect/Airflow and
-                                                                alerting on failure"
+  [提示词 1：设计]            [提示词 2：实现]          [提示词 3：调度]
+  "设计数据流和模式     --> "实现提取、转换、       --> "添加 Prefect/Airflow
+   映射"                     加载函数"                   调度和失败告警"
          |                             |                                |
          v                             v                                v
   +------------------+        +-------------------+         +---------------------+
-  | Architecture     |        | Python ETL Code   |         | DAG / Flow          |
-  | - Source schemas |        | - extract()       |         | - Schedule (cron)   |
-  | - Target schema  |        | - transform()     |         | - Retry policy      |
-  | - Mapping rules  |        | - load()          |         | - Slack/email alert |
-  | - Data flow      |        | - validate()      |         | - Dashboard         |
+  | 架构设计         |        | Python ETL 代码   |         | DAG / Flow          |
+  | - 源模式         |        | - extract()       |         | - 调度（cron）      |
+  | - 目标模式       |        | - transform()     |         | - 重试策略          |
+  | - 映射规则       |        | - load()          |         | - Slack/邮件告警    |
+  | - 数据流         |        | - validate()      |         | - 仪表盘            |
   +------------------+        +-------------------+         +---------------------+
 ```
 
 ---
 
-## Report Generation
+## 报告生成
 
-### Prompt 1 — Automated Map Report
+### 提示词 1 -- 自动化地图报告
 
-**Context:** You regularly produce reports that include maps, statistics, and text for a recurring analysis (e.g., monthly environmental monitoring).
+**上下文：** 你定期生成包含地图、统计数据和文字的报告，用于周期性分析（如月度环境监测）。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python script that generates an automated report for [report type, e.g., "monthly vegetation
@@ -261,21 +259,21 @@ Use matplotlib or plotly for charts and maps.
 Parameterize: report date, input file paths, output path.
 ```
 
-**Variables to customize:**
-- Report type and frequency
-- Input data sources
-- Report sections and content
-- Output format and library
+**需要自定义的变量：**
+- 报告类型和频率
+- 输入数据源
+- 报告章节和内容
+- 输出格式和库
 
-**Expected output format:** Python script generating a complete report with maps, charts, tables, and narrative text.
+**预期输出格式：** Python 脚本，生成包含地图、图表、表格和叙述文字的完整报告。
 
 ---
 
-### Prompt 2 — Dashboard Data Preparation
+### 提示词 2 -- 仪表盘数据准备
 
-**Context:** You maintain a web dashboard that displays geospatial data and need to automate the data preparation.
+**上下文：** 你维护一个显示地理空间数据的 Web 仪表盘，需要自动化数据准备工作。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python script that prepares data for a [dashboard framework: Streamlit / Dash / Panel] dashboard
@@ -298,23 +296,23 @@ Also write the dashboard layout code that:
 - Auto-refreshes every [interval]
 ```
 
-**Variables to customize:**
-- Dashboard framework
-- Data source and topic
-- Aggregation levels
-- Refresh interval
+**需要自定义的变量：**
+- 仪表盘框架
+- 数据源和主题
+- 聚合级别
+- 刷新间隔
 
-**Expected output format:** Data preparation script plus dashboard layout code.
+**预期输出格式：** 数据准备脚本加上仪表盘布局代码。
 
 ---
 
-## Quality Assurance
+## 质量保证
 
-### Prompt 1 — Spatial Data Validation
+### 提示词 1 -- 空间数据验证
 
-**Context:** You receive data deliveries from external providers and need to validate them against a specification before ingestion.
+**上下文：** 你从外部供应商接收数据交付，需要在入库前根据规范进行验证。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python validation script that checks a [format, e.g., GeoPackage] against these quality rules:
@@ -353,21 +351,21 @@ Output:
 - Return exit code 0 for pass, 1 for fail (usable in CI/CD pipelines)
 ```
 
-**Variables to customize:**
-- File format and schema requirements
-- Geometry and attribute validation rules
-- Topology rules
-- Output format
+**需要自定义的变量：**
+- 文件格式和模式要求
+- 几何和属性验证规则
+- 拓扑规则
+- 输出格式
 
-**Expected output format:** Python validation script with detailed reporting and CI/CD-compatible exit codes.
+**预期输出格式：** Python 验证脚本，包含详细报告和 CI/CD 兼容的退出代码。
 
 ---
 
-### Prompt 2 — Automated Regression Testing for GIS Outputs
+### 提示词 2 -- GIS 输出的自动化回归测试
 
-**Context:** You have a GIS processing pipeline and want to ensure outputs remain consistent when you change the code.
+**上下文：** 你有一个 GIS 处理流水线，想确保修改代码后输出保持一致。
 
-**Template:**
+**模板：**
 
 ```
 Write a pytest test suite that validates the outputs of a GIS processing pipeline.
@@ -393,46 +391,46 @@ Include a conftest.py with shared test data paths.
 Generate a JUnit XML report for CI integration.
 ```
 
-**Variables to customize:**
-- Pipeline description
-- Test data and reference outputs
-- Tolerance values
-- Performance thresholds
+**需要自定义的变量：**
+- 流水线描述
+- 测试数据和参考输出
+- 容差值
+- 性能阈值
 
-**Expected output format:** pytest test suite with conftest.py and CI configuration.
+**预期输出格式：** pytest 测试套件，包含 conftest.py 和 CI 配置。
 
 ---
 
-### Workflow Diagram — QA Pipeline
+### 工作流图 -- QA 流水线
 
 ```
-Prompt Chain: Quality Assurance Automation
+提示词链：质量保证自动化
 
-  [Prompt 1: Spec]              [Prompt 2: Validator]          [Prompt 3: CI Integration]
-  "Define the data quality  --> "Write the validation       --> "Integrate the validator
-   rules as a JSON schema"      script implementing these       into a GitHub Actions
-                                rules"                          workflow"
+  [提示词 1：规范]              [提示词 2：验证器]          [提示词 3：CI 集成]
+  "将数据质量规则定义   --> "编写实现这些规则的       --> "将验证器集成到
+   为 JSON schema"           验证脚本"                     GitHub Actions
+                                                           工作流中"
          |                             |                                |
          v                             v                                v
   +------------------+        +-------------------+         +---------------------+
-  | QA Specification |        | Validation Script |         | CI/CD Pipeline      |
-  | - Schema rules   |        | - check_schema()  |         | - On PR: validate   |
-  | - Geometry rules |        | - check_geom()    |         | - On push: test     |
-  | - Attribute rules|        | - check_attr()    |         | - Report as comment |
-  | - Topology rules |        | - check_topo()    |         | - Block merge if    |
-  +------------------+        | - report()        |         |   validation fails  |
+  | QA 规范         |        | 验证脚本           |         | CI/CD 流水线        |
+  | - 模式规则      |        | - check_schema()   |         | - PR 时：验证       |
+  | - 几何规则      |        | - check_geom()     |         | - 推送时：测试      |
+  | - 属性规则      |        | - check_attr()     |         | - 作为评论报告      |
+  | - 拓扑规则      |        | - check_topo()     |         | - 验证失败则阻止    |
+  +------------------+        | - report()         |         |   合并              |
                               +-------------------+         +---------------------+
 ```
 
 ---
 
-## CI/CD for GIS
+## GIS CI/CD
 
-### Prompt 1 — GitHub Actions for Geospatial Project
+### 提示词 1 -- GitHub Actions 地理空间项目
 
-**Context:** You have a geospatial Python project on GitHub and want automated testing, linting, and deployment.
+**上下文：** 你在 GitHub 上有一个地理空间 Python 项目，需要自动化测试、代码检查和部署。
 
-**Template:**
+**模板：**
 
 ```
 Write a GitHub Actions workflow (.github/workflows/ci.yml) for a geospatial Python project.
@@ -460,21 +458,21 @@ Also write:
 - A .pre-commit-config.yaml for local development
 ```
 
-**Variables to customize:**
-- Python version and dependency management
-- Test framework and coverage threshold
-- Docker registry
-- OS matrix
+**需要自定义的变量：**
+- Python 版本和依赖管理
+- 测试框架和覆盖率阈值
+- Docker 仓库
+- 操作系统矩阵
 
-**Expected output format:** GitHub Actions YAML, Dockerfile, and pre-commit config.
+**预期输出格式：** GitHub Actions YAML、Dockerfile 和 pre-commit 配置。
 
 ---
 
-### Prompt 2 — Automated Data Pipeline Deployment
+### 提示词 2 -- 自动化数据流水线部署
 
-**Context:** You want to deploy a GIS data processing pipeline that runs on a schedule in the cloud.
+**上下文：** 你想部署一个按计划在云端运行的 GIS 数据处理流水线。
 
-**Template:**
+**模板：**
 
 ```
 Write the infrastructure and deployment configuration for a scheduled GIS data pipeline.
@@ -497,21 +495,21 @@ Create:
 Include a Makefile with targets: build, test, deploy-dev, deploy-prod, logs.
 ```
 
-**Variables to customize:**
-- Pipeline description and schedule
-- Cloud provider
-- Database configuration
-- Monitoring preferences
+**需要自定义的变量：**
+- 流水线描述和调度
+- 云服务商
+- 数据库配置
+- 监控偏好
 
-**Expected output format:** Dockerfile, docker-compose.yml, cloud deployment configs, and Makefile.
+**预期输出格式：** Dockerfile、docker-compose.yml、云部署配置和 Makefile。
 
 ---
 
-### Prompt 3 — GitHub Actions Spatial Data Validation
+### 提示词 3 -- GitHub Actions 空间数据验证
 
-**Context:** You want to add automated spatial data quality checks to your CI pipeline so that every pull request that modifies data files is validated before merge.
+**上下文：** 你想在 CI 流水线中添加自动化空间数据质量检查，使得每个修改数据文件的 PR 在合并前都经过验证。
 
-**Template:**
+**模板：**
 
 ```
 Write a GitHub Actions workflow (.github/workflows/validate-spatial-data.yml) that automatically
@@ -556,46 +554,46 @@ Also provide:
 The script should exit 0 for all-pass, 1 for any-fail, and print a summary table to stdout.
 ```
 
-**Variables to customize:**
-- Data directory and formats
-- Validation rules
-- PR comment format
-- File size thresholds
+**需要自定义的变量：**
+- 数据目录和格式
+- 验证规则
+- PR 评论格式
+- 文件大小阈值
 
-**Expected output format:** GitHub Actions YAML, validation script, rules YAML, and README badge.
+**预期输出格式：** GitHub Actions YAML、验证脚本、规则 YAML 和 README 徽章。
 
 ---
 
-### Workflow Diagram — CI/CD Pipeline
+### 工作流图 -- CI/CD 流水线
 
 ```
-Prompt Chain: Full CI/CD Setup
+提示词链：完整 CI/CD 设置
 
-  [Prompt 1: Local Dev]         [Prompt 2: CI Pipeline]        [Prompt 3: CD Pipeline]
-  "Set up pre-commit hooks, --> "Write GitHub Actions for  --> "Add automated deployment
-   Docker Compose, and          linting, testing, and           to cloud with scheduled
-   local test runner"           coverage reporting"             execution"
+  [提示词 1：本地开发]         [提示词 2：CI 流水线]        [提示词 3：CD 流水线]
+  "设置 pre-commit 钩   --> "编写 GitHub Actions      --> "添加自动化部署到
+   子、Docker Compose        用于代码检查、测试和           云端，带定时执行"
+   和本地测试运行器"          覆盖率报告"
          |                             |                                |
          v                             v                                v
   +------------------+        +-------------------+         +---------------------+
-  | Local Setup      |        | CI Workflow        |         | CD Workflow         |
-  | - pre-commit     |        | - Lint (ruff)     |         | - Build Docker      |
-  | - docker-compose |        | - Test (pytest)   |         | - Push to registry  |
-  | - Makefile       |        | - Coverage check  |         | - Deploy to cloud   |
-  | - .env.example   |        | - Type check      |         | - Schedule trigger  |
-  +------------------+        +-------------------+         | - Alert on failure  |
+  | 本地设置         |        | CI 工作流         |         | CD 工作流           |
+  | - pre-commit     |        | - Lint (ruff)     |         | - 构建 Docker       |
+  | - docker-compose |        | - Test (pytest)   |         | - 推送到仓库        |
+  | - Makefile       |        | - 覆盖率检查      |         | - 部署到云端        |
+  | - .env.example   |        | - 类型检查        |         | - 定时触发          |
+  +------------------+        +-------------------+         | - 失败告警          |
                                                             +---------------------+
 ```
 
 ---
 
-## AI Coding Assistant Workflows
+## AI 编码助手工作流
 
-### Prompt 1 — Claude Code GIS Project Workflow
+### 提示词 1 -- Claude Code GIS 项目工作流
 
-**Context:** You are using Claude Code (the CLI agent) or a similar agentic coding tool to work on a GIS project. These prompts are designed to be pasted as instructions or system prompts that guide the AI agent through multi-step spatial workflows.
+**上下文：** 你正在使用 Claude Code（CLI Agent）或类似的 Agent 编码工具处理 GIS 项目。这些提示词设计为指令或系统提示，引导 AI Agent 完成多步骤空间工作流。
 
-**Template:**
+**模板：**
 
 ```
 You are a GIS developer working on a [project type, e.g., "spatial analysis pipeline" /
@@ -635,21 +633,21 @@ Start by reading the existing code, then implement the changes incrementally.
 Run tests after each significant change.
 ```
 
-**Variables to customize:**
-- Project type and language
-- Environment details (Python version, packages)
-- GIS coding rules (adjust to your team's conventions)
-- Current task description
+**需要自定义的变量：**
+- 项目类型和语言
+- 环境详情（Python 版本、包）
+- GIS 编码规则（根据团队规范调整）
+- 当前任务描述
 
-**Expected output format:** A system prompt / instruction set for use with Claude Code, Cursor, or Windsurf.
+**预期输出格式：** 用于 Claude Code、Cursor 或 Windsurf 的系统提示/指令集。
 
 ---
 
-### Prompt 2 — Cursor / Windsurf Multi-File GIS Workflow
+### 提示词 2 -- Cursor / Windsurf 多文件 GIS 工作流
 
-**Context:** You are using Cursor or Windsurf (AI-enhanced IDE) and want to generate or refactor a multi-file GIS project using the Composer / multi-file edit feature.
+**上下文：** 你正在使用 Cursor 或 Windsurf（AI 增强 IDE），想利用 Composer / 多文件编辑功能生成或重构多文件 GIS 项目。
 
-**Template:**
+**模板：**
 
 ```
 I am working in [Cursor / Windsurf] on a GIS project. I need you to [action: create / refactor / extend]
@@ -680,23 +678,23 @@ REQUIREMENTS:
 Generate all files in one pass. I will review the diff before accepting.
 ```
 
-**Variables to customize:**
-- IDE (Cursor / Windsurf)
-- Referenced files
-- Multi-file task description
-- Coding standards and conventions
+**需要自定义的变量：**
+- IDE（Cursor / Windsurf）
+- 引用的文件
+- 多文件任务描述
+- 编码标准和规范
 
-**Expected output format:** Multi-file generation instructions for use in Cursor Composer or Windsurf Cascade.
+**预期输出格式：** 用于 Cursor Composer 或 Windsurf Cascade 的多文件生成指令。
 
 ---
 
-## Project Bootstrap
+## 项目初始化
 
-### Prompt 3 — Full GIS Project Bootstrap
+### 提示词 3 -- 完整 GIS 项目初始化
 
-**Context:** You are starting a new GIS project from scratch and want to set up the entire project structure, dependencies, configuration, and boilerplate in one shot.
+**上下文：** 你从零开始一个新 GIS 项目，想一次性设置好整个项目结构、依赖、配置和样板代码。
 
-**Template:**
+**模板：**
 
 ```
 Bootstrap a complete [project type] GIS project from scratch.
@@ -764,15 +762,15 @@ Key details:
 The goal is: after running `git init && git add . && make install && make test`, everything works.
 ```
 
-**Variables to customize:**
-- Project type, name, description
-- Python version and license
-- Target CRS for the project
-- Additional directories or files needed
-- Database requirements (PostGIS, SQLite)
+**需要自定义的变量：**
+- 项目类型、名称、描述
+- Python 版本和许可证
+- 项目的目标 CRS
+- 需要的额外目录或文件
+- 数据库需求（PostGIS、SQLite）
 
-**Expected output format:** Complete directory tree with all files containing working, non-placeholder code.
+**预期输出格式：** 完整的目录树，所有文件包含可运行的、非占位符的代码。
 
 ---
 
-[Back to AI Prompts](README.md) · [Back to Main README](../README.md)
+[返回 AI 提示词](README.md) · [返回主 README](../README.md)

@@ -1,40 +1,40 @@
 # 🌐 JS Bindbox
 
-> JavaScript libraries and frameworks for web-based geospatial development.
+> 用于 Web 端地理空间开发的 JavaScript 库和框架。
 
-## What is "Bindbox"?
+## 什么是 "Bindbox"？
 
-**Bindbox** = **Bind**ing tool**box** / sand**box** for JavaScript geospatial libraries. This module serves as your curated toolkit for discovering, comparing, and integrating the JS libraries that power modern web mapping applications. Think of it as a sandbox where every geo library is just a binding away.
+**Bindbox** = **Bind**ing tool**box** / sand**box**，即 JavaScript 地理空间库的绑定工具箱/沙盒。本模块是一个精心策划的工具集，帮助你发现、比较和集成驱动现代 Web 地图应用的 JS 库。可以把它想象成一个沙盒，每个地理库只需一次绑定即可使用。
 
-## Table of Contents
+## 目录
 
-| Page | Description |
+| 页面 | 描述 |
 |------|-------------|
-| [2D Mapping Libraries](2d-mapping.md) | Leaflet, MapLibre GL JS, OpenLayers and more |
-| [3D Mapping & Globe](3d-mapping.md) | CesiumJS, deck.gl, Three.js for 3D geospatial |
-| [Spatial Analysis in JS](spatial-analysis.md) | Turf.js, JSTS, Proj4js, spatial indexing |
-| [Charting Integration](charting-integration.md) | D3.js geo, ECharts, Plotly.js map components |
-| [Tile Servers](tile-servers.md) | Self-hosted and cloud tile serving solutions |
+| [2D 地图库](2d-mapping.md) | Leaflet、MapLibre GL JS、OpenLayers 等 |
+| [3D 地图与地球](3d-mapping.md) | CesiumJS、deck.gl、Three.js 用于 3D 地理空间 |
+| [JavaScript 空间分析](spatial-analysis.md) | Turf.js、JSTS、Proj4js、空间索引 |
+| [图表集成](charting-integration.md) | D3.js 地理模块、ECharts、Plotly.js 地图组件 |
+| [瓦片服务](tile-servers.md) | 自托管和云端瓦片服务方案 |
 
-## Key Highlight
+## 核心亮点
 
-Each sub-page provides **side-by-side comparisons** with code examples so you can evaluate libraries quickly. You will find:
+每个子页面都提供了**并排对比**和代码示例，方便你快速评估各个库。你将看到：
 
-- Feature comparison tables
-- Decision flowcharts for library selection
-- Quick-start code snippets
-- Performance and bundle-size considerations
+- 功能对比表
+- 库选择决策流程图
+- 快速上手代码片段
+- 性能和打包体积考量
 
-## How to Use This Module
+## 如何使用本模块
 
-1. Start with the comparison tables to narrow your choices.
-2. Follow the decision flowcharts for guided selection.
-3. Use the quick-start snippets to prototype.
-4. Combine libraries across pages (e.g., MapLibre + Turf.js + D3 charting).
+1. 从对比表开始，缩小你的选择范围。
+2. 参照决策流程图进行引导选择。
+3. 使用快速上手代码片段进行原型开发。
+4. 跨页面组合使用库（例如 MapLibre + Turf.js + D3 图表）。
 
-## Cross-Module Links
+## 跨模块链接
 
-- **[Visualization](../visualization/)** -- Thematic maps, temporal animation, 3D viz, dashboards, and cartographic design
-- **[Web Dev](../web-dev/)** -- Frameworks, deployment, and full-stack patterns for building geo web apps
-- **[Data Sources](../data-sources/)** -- Where to find the geospatial data these libraries consume
-- **[Data Analysis](../data-analysis/)** -- Server-side and desktop analysis pipelines that complement client-side JS
+- **[可视化](../visualization/)** -- 专题地图、时态动画、3D 可视化、仪表盘和制图设计
+- **[Web 开发](../web-dev/)** -- 框架、部署和全栈模式，用于构建地理 Web 应用
+- **[数据源](../data-sources/)** -- 在哪里找到这些库所需的地理空间数据
+- **[数据分析](../data-analysis/)** -- 服务端和桌面端分析流程，作为客户端 JS 的补充

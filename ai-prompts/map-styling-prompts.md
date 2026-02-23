@@ -1,32 +1,32 @@
-# Map Styling Prompts
+# 地图样式提示词
 
-> Prompt templates for color scheme generation, Mapbox/MapLibre style JSON, QGIS SLD/QML styles, legend design, and cartographic labeling.
+> 用于配色方案生成、Mapbox/MapLibre 样式 JSON、QGIS SLD/QML 样式、图例设计和制图标注的提示词模板。
 
-> **Quick Picks**
-> - 🏆 **Most Useful**: [Colorblind-Safe Palette](#prompt-1--colorblind-safe-palette) — accessible maps should be the default, not an afterthought
-> - 🚀 **Time Saver**: [Dark Mode Basemap](#prompt-3--dark-mode-basemap) — production-ready dark style JSON in one prompt
-> - 🆕 **Cutting Edge**: [Accessibility-Compliant Color Scheme](#prompt-4--accessibility-compliant-color-scheme) — WCAG 2.1 AA compliant maps with automated contrast checking
-
----
-
-## Table of Contents
-
-- [Color Scheme Generation](#color-scheme-generation)
-- [MapLibre / Mapbox Style JSON](#maplibre--mapbox-style-json)
-- [QGIS SLD / QML Styles](#qgis-sld--qml-styles)
-- [Legend Design](#legend-design)
-- [Label Placement](#label-placement)
-- [SVG Map Icons](#svg-map-icons)
+> **快速推荐**
+> - :trophy: **最实用**：[色盲友好配色方案](#提示词-1--色盲友好配色方案) -- 无障碍地图应该是默认选项，而非事后补救
+> - :rocket: **最省时**：[暗色底图](#提示词-3--暗色底图) -- 一个提示词生成可投入使用的暗色样式 JSON
+> - :new: **最前沿**：[无障碍合规配色方案](#提示词-4--无障碍合规配色方案) -- 符合 WCAG 2.1 AA 标准的地图，自动化对比度检查
 
 ---
 
-## Color Scheme Generation
+## 目录
 
-### Prompt 1 — Colorblind-Safe Palette
+- [配色方案生成](#配色方案生成)
+- [MapLibre / Mapbox 样式 JSON](#maplibre--mapbox-样式-json)
+- [QGIS SLD / QML 样式](#qgis-sld--qml-样式)
+- [图例设计](#图例设计)
+- [标注放置](#标注放置)
+- [SVG 地图图标](#svg-地图图标)
 
-**Context:** You need a color palette for a thematic map that is accessible to readers with color vision deficiencies.
+---
 
-**Template:**
+## 配色方案生成
+
+### 提示词 1 -- 色盲友好配色方案
+
+**上下文：** 你需要一个对色觉缺陷读者友好的专题地图配色方案。
+
+**模板：**
 
 ```
 Generate a [diverging / sequential / qualitative] color palette for a [map type, e.g., choropleth]
@@ -43,21 +43,21 @@ Requirements:
 Also suggest a background color and label color that provide sufficient contrast (WCAG AA).
 ```
 
-**Variables to customize:**
-- Palette type (diverging, sequential, qualitative)
-- Number of classes
-- Variable description and data range
-- Accessibility requirements
+**需要自定义的变量：**
+- 配色类型（发散、顺序、分类）
+- 类别数量
+- 变量描述和数据范围
+- 无障碍要求
 
-**Expected output format:** A list of hex codes with RGB values, a JSON array, and contrast recommendations.
+**预期输出格式：** hex 颜色代码列表，包含 RGB 值、JSON 数组和对比度建议。
 
 ---
 
-### Prompt 2 — Thematic Palette from Reference
+### 提示词 2 -- 基于参考的主题配色
 
-**Context:** You want a color scheme that matches a design reference (branding, existing publication, or aesthetic theme).
+**上下文：** 你想要一个与设计参考（品牌标识、已有出版物或美学主题）匹配的配色方案。
 
-**Template:**
+**模板：**
 
 ```
 I am creating a map series for [context, e.g., a municipal government report / an environmental NGO].
@@ -75,23 +75,23 @@ Return the palette as:
 3. QGIS graduated renderer XML snippet
 ```
 
-**Variables to customize:**
-- Brand colors
-- Palette type and number of classes
-- Basemap background
-- Output formats needed
+**需要自定义的变量：**
+- 品牌颜色
+- 配色类型和类别数量
+- 底图背景
+- 所需输出格式
 
-**Expected output format:** Multi-format color definitions ready for copy-paste.
+**预期输出格式：** 多格式颜色定义，可直接复制粘贴。
 
 ---
 
-## MapLibre / Mapbox Style JSON
+## MapLibre / Mapbox 样式 JSON
 
-### Prompt 1 — Custom Basemap Style
+### 提示词 1 -- 自定义底图样式
 
-**Context:** You want to create a custom basemap style for a web map application.
+**上下文：** 你想为 Web 地图应用创建自定义底图样式。
 
-**Template:**
+**模板：**
 
 ```
 Create a Mapbox GL / MapLibre style JSON for a [theme, e.g., dark mode / minimal / topographic] basemap.
@@ -115,21 +115,21 @@ Return the complete style JSON with:
 - Appropriate zoom-level transitions (minzoom/maxzoom)
 ```
 
-**Variables to customize:**
-- Theme and color mood
-- Tile source
-- Layer visibility and styling preferences
-- Label language
+**需要自定义的变量：**
+- 主题和色彩基调
+- 瓦片来源
+- 图层可见性和样式偏好
+- 标注语言
 
-**Expected output format:** A complete Mapbox/MapLibre style JSON file.
+**预期输出格式：** 完整的 Mapbox/MapLibre 样式 JSON 文件。
 
 ---
 
-### Prompt 2 — Data-Driven Layer Styling
+### 提示词 2 -- 数据驱动图层样式
 
-**Context:** You want to style a GeoJSON data layer with data-driven expressions in Mapbox/MapLibre.
+**上下文：** 你想使用 Mapbox/MapLibre 的数据驱动表达式为 GeoJSON 数据图层设置样式。
 
-**Template:**
+**模板：**
 
 ```
 Write a MapLibre GL JS layer definition for a [geometry type: point / line / polygon] layer
@@ -150,21 +150,21 @@ Return the `map.addLayer()` call with Mapbox GL expressions and a matching `map.
 event handler.
 ```
 
-**Variables to customize:**
-- Geometry type
-- Data properties and value ranges
-- Visual encodings (size, color, opacity)
-- Interaction behavior
+**需要自定义的变量：**
+- 几何类型
+- 数据属性和值范围
+- 视觉编码（大小、颜色、透明度）
+- 交互行为
 
-**Expected output format:** JavaScript code with `addLayer()` and event handlers.
+**预期输出格式：** JavaScript 代码，包含 `addLayer()` 和事件处理器。
 
 ---
 
-### Prompt 3 — Dark Mode Basemap
+### 提示词 3 -- 暗色底图
 
-**Context:** You need a dark basemap style for data visualization overlays, dashboards, or presentations where the data layers must stand out against a muted background.
+**上下文：** 你需要一个暗色底图样式，用于数据可视化叠加、仪表盘或演示，数据图层需要在低调的背景上突出显示。
 
-**Template:**
+**模板：**
 
 ```
 Create a complete MapLibre GL style JSON for a dark mode basemap optimized for data visualization overlays.
@@ -206,21 +206,21 @@ The style should be a valid, self-contained JSON file that works when loaded dir
   const map = new maplibregl.Map({ container: 'map', style: 'dark-mode.json' });
 ```
 
-**Variables to customize:**
-- Tile source and URL
-- Color palette (GitHub Dark, Dracula, custom)
-- Label language
-- Feature visibility preferences
+**需要自定义的变量：**
+- 瓦片来源和 URL
+- 配色方案（GitHub Dark、Dracula、自定义）
+- 标注语言
+- 要素可见性偏好
 
-**Expected output format:** A complete, valid MapLibre style JSON file (50-200 lines depending on complexity).
+**预期输出格式：** 完整、有效的 MapLibre 样式 JSON 文件（根据复杂度 50-200 行）。
 
 ---
 
-### Prompt 4 — Accessibility-Compliant Color Scheme
+### 提示词 4 -- 无障碍合规配色方案
 
-**Context:** You need a map color scheme that meets WCAG 2.1 AA accessibility standards, is usable for people with all types of color vision deficiencies, and works in both screen and print contexts.
+**上下文：** 你需要一个符合 WCAG 2.1 AA 无障碍标准的地图配色方案，对所有类型的色觉缺陷用户可用，且在屏幕和打印环境下都能正常工作。
 
-**Template:**
+**模板：**
 
 ```
 Design an accessibility-compliant color scheme for a [map type, e.g., choropleth / categorical / bivariate]
@@ -258,24 +258,24 @@ If the map type is bivariate (two variables), design a 3x3 or 4x4 matrix palette
 axes maintain accessibility. Provide the matrix as a 2D hex array.
 ```
 
-**Variables to customize:**
-- Map type and variables
-- Number of classes
-- Palette type
-- Specific accessibility standards to meet
-- Output format preferences
+**需要自定义的变量：**
+- 地图类型和变量
+- 类别数量
+- 配色类型
+- 需要满足的具体无障碍标准
+- 输出格式偏好
 
-**Expected output format:** Detailed color specification with hex/RGB/HSL/LAB values, accessibility validation, and multi-format output.
+**预期输出格式：** 详细的颜色规格，包含 hex/RGB/HSL/LAB 值、无障碍验证和多格式输出。
 
 ---
 
-## QGIS SLD / QML Styles
+## QGIS SLD / QML 样式
 
-### Prompt 1 — SLD for Graduated Symbology
+### 提示词 1 -- 分级符号 SLD
 
-**Context:** You want to style a WMS/WFS layer using SLD (Styled Layer Descriptor) for sharing via GeoServer or QGIS Server.
+**上下文：** 你想使用 SLD（样式图层描述符）为 WMS/WFS 图层设置分级符号样式，通过 GeoServer 或 QGIS Server 共享。
 
-**Template:**
+**模板：**
 
 ```
 Write an SLD (Styled Layer Descriptor) XML file for a [geometry type] layer with graduated symbology.
@@ -299,21 +299,21 @@ Requirements:
 The file should be directly importable into GeoServer or QGIS.
 ```
 
-**Variables to customize:**
-- Geometry type and layer name
-- Classification attribute, method, and class count
-- Color ramp
-- Stroke and opacity settings
+**需要自定义的变量：**
+- 几何类型和图层名
+- 分类属性、方法和类别数
+- 色带
+- 描边和透明度设置
 
-**Expected output format:** Complete SLD XML file.
+**预期输出格式：** 完整的 SLD XML 文件。
 
 ---
 
-### Prompt 2 — QML Style for Categorized Symbology
+### 提示词 2 -- 分类符号 QML 样式
 
-**Context:** You want to save and share a QGIS categorized style as a QML file.
+**上下文：** 你想将 QGIS 分类样式保存并共享为 QML 文件。
 
-**Template:**
+**模板：**
 
 ```
 Write a QGIS QML style file for a [geometry type] layer with categorized symbology.
@@ -334,22 +334,22 @@ Additional styling:
 The QML should include the renderer, labeling, and symbol definitions.
 ```
 
-**Variables to customize:**
-- Categories, colors, and labels
-- Stroke and opacity
-- Labeling configuration
+**需要自定义的变量：**
+- 类别、颜色和标签
+- 描边和透明度
+- 标注配置
 
-**Expected output format:** Complete QML XML file importable into QGIS.
+**预期输出格式：** 完整的 QML XML 文件，可直接导入 QGIS。
 
 ---
 
-## Legend Design
+## 图例设计
 
-### Prompt 1 — Legend Layout Recommendations
+### 提示词 1 -- 图例布局建议
 
-**Context:** You need guidance on creating a clear and effective map legend for a specific map type.
+**上下文：** 你需要为特定地图类型创建清晰有效的地图图例的指导。
 
-**Template:**
+**模板：**
 
 ```
 I am designing a legend for a [map type, e.g., bivariate choropleth / proportional symbol / dot density] map
@@ -373,20 +373,20 @@ Provide recommendations for:
 If it is a bivariate map, suggest a 3x3 or 4x4 matrix legend layout.
 ```
 
-**Variables to customize:**
-- Map type, variables, audience
-- Number of classes
-- Output medium and size
+**需要自定义的变量：**
+- 地图类型、变量、受众
+- 类别数量
+- 输出介质和尺寸
 
-**Expected output format:** Textual recommendations with rationale, optionally with a text-based legend mockup.
+**预期输出格式：** 带有理由的文字建议，可选配文字版图例草图。
 
 ---
 
-### Prompt 2 — Generate Legend as SVG
+### 提示词 2 -- 生成 SVG 图例
 
-**Context:** You want to produce a standalone legend graphic for embedding in a report or web page.
+**上下文：** 你想生成独立的图例图形，用于嵌入报告或网页。
 
-**Template:**
+**模板：**
 
 ```
 Generate an SVG legend graphic for the following map symbology:
@@ -408,22 +408,22 @@ Requirements:
 Return raw SVG code that I can embed in an HTML page or import into Inkscape.
 ```
 
-**Variables to customize:**
-- Symbology type and class definitions
-- Dimensions and orientation
-- Font and styling
+**需要自定义的变量：**
+- 符号类型和类别定义
+- 尺寸和方向
+- 字体和样式
 
-**Expected output format:** Raw SVG markup.
+**预期输出格式：** 原始 SVG 标记代码。
 
 ---
 
-## Label Placement
+## 标注放置
 
-### Prompt 1 — Cartographic Labeling Rules
+### 提示词 1 -- 制图标注规则
 
-**Context:** You are labeling features on a map and want to follow best practices for readability and aesthetics.
+**上下文：** 你正在地图上标注要素，希望遵循可读性和美观性的最佳实践。
 
-**Template:**
+**模板：**
 
 ```
 I am labeling [feature type, e.g., cities / rivers / regions] on a [scale, e.g., 1:250,000] map
@@ -449,21 +449,21 @@ For bilingual labels, recommend stacking order (primary language on top or botto
 and font size ratio between languages.
 ```
 
-**Variables to customize:**
-- Feature type and geometry
-- Software
-- Language and bilingual requirements
-- Map scale and purpose
+**需要自定义的变量：**
+- 要素类型和几何类型
+- 软件
+- 语言和双语要求
+- 地图比例尺和用途
 
-**Expected output format:** Labeling rules plus software-specific configuration (QGIS labeling properties or Mapbox layout/paint JSON).
+**预期输出格式：** 标注规则加上软件特定配置（QGIS 标注属性或 Mapbox layout/paint JSON）。
 
 ---
 
-### Prompt 2 — Mapbox GL Label Expression
+### 提示词 2 -- Mapbox GL 标注表达式
 
-**Context:** You need a Mapbox/MapLibre text layer with dynamic label formatting based on zoom level and feature properties.
+**上下文：** 你需要一个 Mapbox/MapLibre 文本图层，根据缩放级别和要素属性动态格式化标注。
 
-**Template:**
+**模板：**
 
 ```
 Write a MapLibre GL JS symbol layer definition for labeling [features, e.g., cities].
@@ -486,23 +486,23 @@ Labeling rules:
 Return the complete `map.addLayer()` call with Mapbox GL expressions.
 ```
 
-**Variables to customize:**
-- Feature type and properties
-- Zoom-dependent rules
-- Font scaling range
-- Priority rules
+**需要自定义的变量：**
+- 要素类型和属性
+- 缩放级别依赖规则
+- 字体缩放范围
+- 优先级规则
 
-**Expected output format:** JavaScript `map.addLayer()` call with all layout and paint properties.
+**预期输出格式：** JavaScript `map.addLayer()` 调用，包含所有 layout 和 paint 属性。
 
 ---
 
-## SVG Map Icons
+## SVG 地图图标
 
-### Prompt 1 — Generate SVG Map Icons
+### 提示词 1 -- 生成 SVG 地图图标
 
-**Context:** You need custom map marker icons or symbol icons for a web map, print map, or legend. AI can generate clean SVG code that you can use directly in MapLibre sprite sheets, Leaflet markers, or QGIS SVG markers.
+**上下文：** 你需要自定义地图标记图标或符号图标，用于 Web 地图、打印地图或图例。AI 可以生成干净的 SVG 代码，你可以直接用于 MapLibre 雪碧图、Leaflet 标记或 QGIS SVG 标记。
 
-**Template:**
+**模板：**
 
 ```
 Generate SVG map icons for [use case, e.g., "a city services web map" / "a natural hazard warning system" /
@@ -540,15 +540,15 @@ Return each icon as:
 3. Optimized SVG (run through SVGO rules: remove metadata, collapse groups, simplify paths)
 ```
 
-**Variables to customize:**
-- Icon list with descriptions
-- Size and style
-- Color palette
-- Target platform (web/MapLibre, QGIS, print)
-- Sprite sheet format needed
+**需要自定义的变量：**
+- 图标列表及描述
+- 尺寸和样式
+- 配色方案
+- 目标平台（Web/MapLibre、QGIS、打印）
+- 是否需要雪碧图格式
 
-**Expected output format:** Individual SVG code blocks per icon, optional sprite sheet, QGIS-compatible versions.
+**预期输出格式：** 每个图标的独立 SVG 代码块，可选雪碧图和 QGIS 兼容版本。
 
 ---
 
-[Back to AI Prompts](README.md) · [Back to Main README](../README.md)
+[返回 AI 提示词](README.md) · [返回主 README](../README.md)

@@ -1,51 +1,51 @@
-# Spatial Statistics
+# 空间统计
 
-> A guide to spatial statistical methods commonly used in GIS, from exploratory analysis to advanced spatial regression. Covers concepts, tools, and when to use each method.
+> GIS 中常用空间统计方法指南，从探索性分析到高级空间回归。涵盖概念、工具和各方法的适用场景。
 
-> **Quick Picks**
-> - **GUI for learning:** GeoDa (free, interactive, excellent tutorials)
-> - **Python:** PySAL (esda + spreg + mgwr)
-> - **R:** spdep + spatialreg + spatstat
-> - **Spatial autocorrelation:** Moran's I (global) + LISA (local)
-> - **Interpolation:** Ordinary Kriging via gstat (R) or pykrige (Python)
-
----
-
-## Table of Contents
-
-- [Exploratory Spatial Data Analysis (ESDA)](#exploratory-spatial-data-analysis-esda)
-- [Point Pattern Analysis](#point-pattern-analysis)
-- [Spatial Autocorrelation](#spatial-autocorrelation)
-- [Geostatistics](#geostatistics)
-- [Spatial Regression](#spatial-regression)
-- [Tools Comparison](#tools-comparison)
+> **快速推荐**
+> - **学习用 GUI：** GeoDa（免费、交互式、优秀教程）
+> - **Python：** PySAL (esda + spreg + mgwr)
+> - **R：** spdep + spatialreg + spatstat
+> - **空间自相关：** Moran's I（全局）+ LISA（局部）
+> - **插值：** 普通克里金，使用 gstat (R) 或 pykrige (Python)
 
 ---
 
-## Exploratory Spatial Data Analysis (ESDA)
+## 目录
 
-ESDA is the spatial equivalent of EDA (Exploratory Data Analysis). It helps you understand the spatial distribution of your data before applying formal models.
+- [探索性空间数据分析 (ESDA)](#探索性空间数据分析-esda)
+- [点模式分析](#点模式分析)
+- [空间自相关](#空间自相关)
+- [地统计学](#地统计学)
+- [空间回归](#空间回归)
+- [工具对比](#工具对比)
 
-### Key Techniques
+---
 
-| Technique | What It Reveals | When to Use |
+## 探索性空间数据分析 (ESDA)
+
+ESDA 是 EDA（探索性数据分析）的空间版本。它帮助你在应用正式模型之前理解数据的空间分布。
+
+### 关键技术
+
+| 技术 | 揭示内容 | 适用时机 |
 |---|---|---|
-| Choropleth mapping | Spatial distribution of a variable | First look at any area-based data |
-| Box maps | Identify spatial outliers | Find unusually high/low values in their spatial context |
-| Cartogram | Magnitude relative to geography | Communicate population-weighted patterns |
-| Spatial histogram | Frequency distribution by location | Compare distributions across sub-regions |
-| Moran scatterplot | Spatial autocorrelation structure | Visualize the relationship between a value and its neighbors |
+| 分级统计图 | 变量的空间分布 | 任何面数据的第一次查看 |
+| 箱线图地图 | 识别空间异常值 | 在空间上下文中查找异常高/低值 |
+| 变形地图 | 相对于地理的量级 | 传达人口加权的模式 |
+| 空间直方图 | 按位置的频率分布 | 比较子区域间的分布 |
+| Moran 散点图 | 空间自相关结构 | 可视化值与其邻域的关系 |
 
-### Workflow
+### 工作流
 
-1. Map the raw variable (choropleth)
-2. Examine the histogram and descriptive statistics
-3. Construct spatial weights (see Spatial Autocorrelation section)
-4. Create a Moran scatterplot to assess spatial dependence
-5. Map the spatial lag to compare with the original variable
-6. Identify outliers in both attribute and geographic space
+1. 映射原始变量（分级统计图）
+2. 检查直方图和描述性统计
+3. 构建空间权重（见空间自相关部分）
+4. 创建 Moran 散点图评估空间依赖性
+5. 映射空间滞后与原始变量对比
+6. 在属性空间和地理空间中识别异常值
 
-### ESDA Example in PySAL
+### PySAL 中的 ESDA 示例
 
 ```python
 import geopandas as gpd
@@ -54,13 +54,13 @@ from esda.moran import Moran, Moran_Local
 
 gdf = gpd.read_file("census_tracts.gpkg")
 w = Queen.from_dataframe(gdf)
-w.transform = 'r'  # Row-standardize weights
+w.transform = 'r'  # 行标准化权重
 
-# Global Moran's I
+# 全局 Moran's I
 mi = Moran(gdf["income"], w)
-print(f"Moran's I: {mi.I:.4f}, p-value: {mi.p_sim:.4f}")
+print(f"Moran's I: {mi.I:.4f}, p 值: {mi.p_sim:.4f}")
 
-# Local Moran's I (LISA)
+# 局部 Moran's I (LISA)
 lisa = Moran_Local(gdf["income"], w)
 gdf["lisa_cluster"] = lisa.q  # 1=HH, 2=LH, 3=LL, 4=HL
 gdf["lisa_sig"] = lisa.p_sim < 0.05
@@ -68,208 +68,208 @@ gdf["lisa_sig"] = lisa.p_sim < 0.05
 
 ---
 
-## Point Pattern Analysis
+## 点模式分析
 
-Point pattern analysis examines whether a set of events (points) exhibits clustering, dispersion, or randomness, and if so, at what spatial scales.
+点模式分析检验一组事件（点）是否表现出聚集、离散或随机性，以及在什么空间尺度上。
 
-### Methods
+### 方法
 
-| Method | Question It Answers | Assumptions | Tool |
+| 方法 | 回答的问题 | 假设 | 工具 |
 |---|---|---|---|
-| **Quadrat analysis** | Is the density uniform across the study area? | Homogeneous study area | `spatstat` (R), `pointpats` (Python) |
-| **Nearest Neighbor Index (NNI)** | Are points closer together (or farther apart) than expected under CSR? | Complete Spatial Randomness (CSR) as null | GeoDa, `pointpats`, `spatstat` |
-| **Ripley's K-function** | At what distances does clustering (or dispersion) occur? | Isotropic, stationary process | `spatstat`, `pointpats` |
-| **L-function** | Stabilized K-function (easier to interpret) | Same as K-function | `spatstat`, `pointpats` |
-| **G-function** | Nearest neighbor distance distribution | CSR null | `spatstat`, `pointpats` |
-| **Kernel Density Estimation (KDE)** | What is the intensity surface? | Bandwidth selection matters | QGIS, ArcGIS, `scipy`, `spatstat` |
-| **DBSCAN** | What are the spatial clusters? | Minimum points and distance parameters | `scikit-learn`, `hdbscan` |
+| **样方分析** | 密度在研究区域内是否均匀？ | 均质研究区域 | `spatstat` (R)、`pointpats` (Python) |
+| **最近邻指数 (NNI)** | 点是否比 CSR 预期更近（或更远）？ | 完全空间随机 (CSR) 作为零假设 | GeoDa、`pointpats`、`spatstat` |
+| **Ripley's K 函数** | 在什么距离上出现聚集（或离散）？ | 各向同性、平稳过程 | `spatstat`、`pointpats` |
+| **L 函数** | K 函数的稳定化版本（更易解释） | 同 K 函数 | `spatstat`、`pointpats` |
+| **G 函数** | 最近邻距离分布 | CSR 零假设 | `spatstat`、`pointpats` |
+| **核密度估计 (KDE)** | 强度面是什么样的？ | 带宽选择很重要 | QGIS、ArcGIS、`scipy`、`spatstat` |
+| **DBSCAN** | 空间聚类是什么？ | 最小点数和距离参数 | `scikit-learn`、`hdbscan` |
 
-### Key Concepts
+### 关键概念
 
-- **Complete Spatial Randomness (CSR):** The null hypothesis for most point pattern tests. Points are independent and uniformly distributed.
-- **First-order effects:** Variation in intensity (density) across the study area.
-- **Second-order effects:** Interactions between points (attraction = clustering, repulsion = dispersion).
-- **Edge correction:** Points near the boundary of the study area can bias results. Use border, guard area, or toroidal corrections.
+- **完全空间随机 (CSR)：** 大多数点模式检验的零假设。点独立且均匀分布。
+- **一阶效应：** 研究区域内强度（密度）的变化。
+- **二阶效应：** 点之间的交互作用（吸引 = 聚集，排斥 = 离散）。
+- **边缘校正：** 研究区域边界附近的点可能使结果产生偏差。使用边界、保护区或环形校正。
 
-### Point Pattern Analysis Example in R
+### R 中的点模式分析示例
 
 ```r
 library(spatstat)
 
-# Create a point pattern from coordinates
+# 从坐标创建点模式
 pp <- ppp(x, y, window = owin(c(xmin, xmax), c(ymin, ymax)))
 
-# Test for CSR using Clark-Evans nearest neighbor index
+# 使用 Clark-Evans 最近邻指数检验 CSR
 clarkevans.test(pp, correction = "guard")
 
-# Ripley's K-function with Monte Carlo envelope
+# Ripley's K 函数 + 蒙特卡洛包络
 k_env <- envelope(pp, Kest, nsim = 99)
-plot(k_env, main = "Ripley's K-function")
+plot(k_env, main = "Ripley's K 函数")
 
-# Kernel Density Estimation
+# 核密度估计
 dens <- density(pp, sigma = bw.diggle)
-plot(dens, main = "Kernel Density Estimate")
+plot(dens, main = "核密度估计")
 ```
 
 ---
 
-## Spatial Autocorrelation
+## 空间自相关
 
-Spatial autocorrelation measures the degree to which nearby observations have similar (or dissimilar) values. It is one of the most fundamental concepts in spatial statistics.
+空间自相关衡量邻近观测值具有相似（或不同）值的程度。它是空间统计中最基本的概念之一。
 
-### Global Measures
+### 全局度量
 
-| Measure | What It Tests | Range | Interpretation |
+| 度量 | 检验内容 | 范围 | 解释 |
 |---|---|---|---|
-| **Moran's I** | Overall spatial clustering of values | -1 to +1 | +1 = perfect clustering, 0 = random, -1 = perfect dispersion |
-| **Geary's C** | Similar to Moran's I, more sensitive to local variation | 0 to 2+ | <1 = positive autocorrelation, 1 = random, >1 = negative |
-| **Getis-Ord General G** | Clustering of high or low values | depends on context | High G = hot spot clustering, low G = cold spot clustering |
+| **Moran's I** | 值的整体空间聚集 | -1 到 +1 | +1 = 完全聚集，0 = 随机，-1 = 完全离散 |
+| **Geary's C** | 类似 Moran's I，对局部变化更敏感 | 0 到 2+ | <1 = 正自相关，1 = 随机，>1 = 负自相关 |
+| **Getis-Ord General G** | 高值或低值的聚集 | 取决于上下文 | 高 G = 热点聚集，低 G = 冷点聚集 |
 
-### Local Measures (LISA)
+### 局部度量 (LISA)
 
-| Measure | What It Identifies | Output |
+| 度量 | 识别内容 | 输出 |
 |---|---|---|
-| **Local Moran's I** | Local clusters and spatial outliers | HH (hot spot), LL (cold spot), HL (high outlier), LH (low outlier) |
-| **Getis-Ord Gi\*** | Statistically significant hot and cold spots | Z-score and p-value per feature |
-| **Local Geary** | Local spatial associations (multivariate capable) | Cluster classification |
+| **局部 Moran's I** | 局部聚类和空间异常值 | HH（热点）、LL（冷点）、HL（高异常值）、LH（低异常值） |
+| **Getis-Ord Gi\*** | 统计显著的热点和冷点 | 每个要素的 Z 分数和 p 值 |
+| **局部 Geary** | 局部空间关联（支持多变量） | 聚类分类 |
 
-### Spatial Weights
+### 空间权重
 
-The results of spatial autocorrelation tests depend on how you define "neighbors." Common spatial weights:
+空间自相关检验的结果取决于你如何定义"邻居"。常见空间权重：
 
-| Weight Type | Definition | Best For |
+| 权重类型 | 定义 | 最适合 |
 |---|---|---|
-| Queen contiguity | Shares a boundary or vertex | Regular polygons (census tracts, grid cells) |
-| Rook contiguity | Shares a boundary (not vertex) | Regular grids |
-| K-Nearest Neighbors (KNN) | K closest features by centroid distance | Irregular polygons, points |
-| Distance band | All features within a distance threshold | Points, when a meaningful distance exists |
-| Inverse distance | Weight decreases with distance | Continuous spatial processes |
-| Kernel | Smooth distance decay function | Regression, smoothing |
+| Queen 邻接 | 共享边界或顶点 | 规则多边形（人口普查区、网格单元） |
+| Rook 邻接 | 共享边界（不含顶点） | 规则网格 |
+| K 近邻 (KNN) | 按质心距离的 K 个最近要素 | 不规则多边形、点 |
+| 距离带 | 距离阈值内的所有要素 | 点，当存在有意义的距离时 |
+| 反距离 | 权重随距离递减 | 连续空间过程 |
+| 核函数 | 平滑距离衰减函数 | 回归、平滑 |
 
-### Spatial Weights Comparison
+### 空间权重对比
 
-- **Queen contiguity**: Most common for census-type polygons. A polygon's neighbors include all units sharing a boundary or corner vertex. Typically produces 5-8 neighbors per unit.
-- **Rook contiguity**: More restrictive -- only shared edges count. Produces fewer neighbors (4-6 typical). Best for regular grids.
-- **KNN (k=5 or k=8)**: Fixed number of neighbors based on centroid distance. Works for irregular geometries and point data. Ensures every observation has the same number of neighbors.
-- **Distance band**: All features within a threshold distance. Choose the threshold to ensure every unit has at least one neighbor (use `libpysal.weights.min_threshold_distance()`).
+- **Queen 邻接**：人口普查类多边形最常用。多边形的邻居包括所有共享边界或角顶点的单元。通常每个单元产生 5-8 个邻居。
+- **Rook 邻接**：更严格——只计算共享边。产生更少邻居（通常 4-6 个）。最适合规则网格。
+- **KNN (k=5 或 k=8)**：基于质心距离的固定数量邻居。适用于不规则几何和点数据。确保每个观测值具有相同数量的邻居。
+- **距离带**：阈值距离内的所有要素。选择阈值确保每个单元至少有一个邻居（使用 `libpysal.weights.min_threshold_distance()`）。
 
 ---
 
-## Geostatistics
+## 地统计学
 
-Geostatistics models spatial continuity using variograms and performs spatial prediction (interpolation) via kriging.
+地统计学使用变异函数建模空间连续性，并通过克里金进行空间预测（插值）。
 
-### Key Concepts
+### 关键概念
 
-| Concept | Description |
+| 概念 | 描述 |
 |---|---|
-| **Regionalized variable** | A variable that varies continuously across space (e.g., soil pH, temperature) |
-| **Variogram (semivariogram)** | A function describing how spatial similarity decreases with distance |
-| **Nugget** | Variogram value at distance 0 (measurement error + micro-scale variation) |
-| **Sill** | The variogram plateau (total variance) |
-| **Range** | The distance at which the variogram reaches the sill (spatial correlation distance) |
+| **区域化变量** | 在空间上连续变化的变量（如土壤 pH、温度） |
+| **变异函数（半变异函数）** | 描述空间相似性如何随距离递减的函数 |
+| **块金值** | 距离为 0 时的变异函数值（测量误差 + 微尺度变异） |
+| **基台值** | 变异函数的平台值（总方差） |
+| **变程** | 变异函数达到基台值的距离（空间相关距离） |
 
-### Kriging Methods
+### 克里金方法
 
-| Method | When to Use | Assumptions |
+| 方法 | 适用时机 | 假设 |
 |---|---|---|
-| **Ordinary Kriging** | Interpolate a single variable, unknown mean | Second-order stationarity |
-| **Simple Kriging** | Known and constant mean | Strict stationarity |
-| **Universal Kriging** | Variable has a spatial trend | Trend must be modeled (polynomial, external drift) |
-| **Indicator Kriging** | Estimate probability of exceeding a threshold | Binary transformation of data |
-| **Co-Kriging** | Multiple correlated variables | Cross-variogram model |
-| **Regression Kriging** | Combine regression with kriging of residuals | Predictors available at all locations |
+| **普通克里金** | 插值单个变量，均值未知 | 二阶平稳 |
+| **简单克里金** | 均值已知且恒定 | 严格平稳 |
+| **泛克里金** | 变量有空间趋势 | 趋势需建模（多项式、外部漂移） |
+| **指示克里金** | 估计超过阈值的概率 | 数据的二值化转换 |
+| **协同克里金** | 多个相关变量 | 交叉变异函数模型 |
+| **回归克里金** | 回归与残差克里金结合 | 所有位置都有预测变量 |
 
-### Variogram Models
+### 变异函数模型
 
-| Model | Shape | Use When |
+| 模型 | 形状 | 适用场景 |
 |---|---|---|
-| Spherical | S-shaped curve | Most common; general purpose |
-| Exponential | Asymptotic approach to sill | Processes with gradual correlation decay |
-| Gaussian | Smooth near origin | Very smooth spatial processes |
-| Matern | Flexible smoothness parameter | When you want to control smoothness |
+| 球面 | S 形曲线 | 最常用；通用 |
+| 指数 | 渐近逼近基台值 | 相关性逐渐衰减的过程 |
+| 高斯 | 原点附近平滑 | 非常平滑的空间过程 |
+| Matern | 灵活平滑参数 | 需要控制平滑度时 |
 
-### Kriging Example in R
+### R 中的克里金示例
 
 ```r
 library(gstat)
 library(sf)
 
-# Compute empirical variogram
+# 计算经验变异函数
 v <- variogram(zinc ~ 1, data = meuse_sf)
 
-# Fit a variogram model
+# 拟合变异函数模型
 v_fit <- fit.variogram(v, vgm(psill = 1, model = "Sph", range = 900, nugget = 0.1))
-plot(v, v_fit, main = "Fitted Variogram")
+plot(v, v_fit, main = "拟合变异函数")
 
-# Ordinary Kriging
+# 普通克里金
 kriged <- krige(zinc ~ 1, meuse_sf, newdata = grid_sf, model = v_fit)
-plot(kriged["var1.pred"], main = "Kriging Prediction")
+plot(kriged["var1.pred"], main = "克里金预测")
 ```
 
-### Variogram Anatomy
+### 变异函数解剖
 
 ```
-semivariance
+半方差
     |
-    |          ........ sill (total variance)
+    |          ........ 基台值（总方差）
     |        .
-    |      .   <-- range (correlation distance)
+    |      .   <-- 变程（相关距离）
     |    .
     |  .
     |.
-    +-- nugget (measurement error + micro-scale variation)
-    +---------------------------------- distance (lag)
+    +-- 块金值（测量误差 + 微尺度变异）
+    +---------------------------------- 距离（滞后）
 ```
 
 ---
 
-## Spatial Regression
+## 空间回归
 
-When your data exhibits spatial autocorrelation, standard OLS regression violates the independence assumption. Spatial regression models explicitly account for spatial structure.
+当你的数据表现出空间自相关时，标准 OLS 回归违反了独立性假设。空间回归模型明确考虑空间结构。
 
-### When to Use Spatial Regression
+### 何时使用空间回归
 
-1. Run OLS regression
-2. Test residuals for spatial autocorrelation (Moran's I on residuals)
-3. If significant spatial autocorrelation exists, choose a spatial model
-4. Use Lagrange Multiplier (LM) diagnostics to choose between lag and error models
+1. 运行 OLS 回归
+2. 对残差检验空间自相关（残差的 Moran's I）
+3. 如果存在显著空间自相关，选择空间模型
+4. 使用拉格朗日乘数 (LM) 诊断在滞后和误差模型间选择
 
-### Model Types
+### 模型类型
 
-| Model | Abbreviation | What It Models | When to Use |
+| 模型 | 缩写 | 建模内容 | 适用时机 |
 |---|---|---|---|
-| **Spatial Lag (SAR)** | SLM | Spatial dependence in the dependent variable | Outcome in one area affects neighbors (diffusion) |
-| **Spatial Error (SEM)** | SEM | Spatial autocorrelation in the error term | Omitted variables have spatial structure |
-| **Spatial Durbin (SDM)** | SDM | Lag of both dependent and independent variables | Both spillover and local effects matter |
-| **GWR** | GWR | Spatially varying coefficients | Relationships vary across space |
-| **MGWR** | MGWR | Multi-scale GWR (different bandwidth per variable) | Different processes operate at different scales |
+| **空间滞后 (SAR)** | SLM | 因变量中的空间依赖 | 一个区域的结果影响邻域（扩散） |
+| **空间误差 (SEM)** | SEM | 误差项中的空间自相关 | 遗漏变量具有空间结构 |
+| **空间 Durbin (SDM)** | SDM | 因变量和自变量的滞后 | 溢出效应和局部效应都重要 |
+| **GWR** | GWR | 空间变化的系数 | 关系在空间上变化 |
+| **MGWR** | MGWR | 多尺度 GWR（每个变量不同带宽） | 不同过程在不同尺度上运作 |
 
-### Diagnostic Workflow
+### 诊断工作流
 
 ```
-OLS Regression
+OLS 回归
     |
-    +--> Test residuals (Moran's I)
+    +--> 检验残差（Moran's I）
            |
-           +--> NOT significant --> Use OLS (no spatial model needed)
+           +--> 不显著 --> 使用 OLS（无需空间模型）
            |
-           +--> Significant --> Run LM diagnostics
+           +--> 显著 --> 运行 LM 诊断
                                    |
-                                   +--> LM-Lag significant, LM-Error not --> Spatial Lag (SLM)
+                                   +--> LM-Lag 显著，LM-Error 不显著 --> 空间滞后 (SLM)
                                    |
-                                   +--> LM-Error significant, LM-Lag not --> Spatial Error (SEM)
+                                   +--> LM-Error 显著，LM-Lag 不显著 --> 空间误差 (SEM)
                                    |
-                                   +--> Both significant --> Compare Robust LM tests
+                                   +--> 两者都显著 --> 比较稳健 LM 检验
                                    |                           |
-                                   |                           +--> Robust LM-Lag significant --> SLM
-                                   |                           +--> Robust LM-Error significant --> SEM
-                                   |                           +--> Both significant --> SDM
+                                   |                           +--> 稳健 LM-Lag 显著 --> SLM
+                                   |                           +--> 稳健 LM-Error 显著 --> SEM
+                                   |                           +--> 两者都显著 --> SDM
                                    |
-                                   +--> Suspect varying relationships --> GWR / MGWR
+                                   +--> 怀疑关系变化 --> GWR / MGWR
 ```
 
-### Spatial Regression Example in PySAL
+### PySAL 中的空间回归示例
 
 ```python
 from spreg import ML_Lag, ML_Error, OLS
@@ -282,52 +282,52 @@ w.transform = 'r'
 y = gdf[["house_price"]].values
 X = gdf[["sqft", "distance_cbd", "green_pct"]].values
 
-# Step 1: Run OLS and check residual autocorrelation
+# 步骤 1：运行 OLS 并检查残差自相关
 ols = OLS(y, X, w=w, spat_diag=True, name_y="price", name_x=["sqft","dist","green"])
-# Check LM-Lag and LM-Error p-values in ols.summary
+# 在 ols.summary 中检查 LM-Lag 和 LM-Error 的 p 值
 
-# Step 2: Based on diagnostics, fit spatial lag or error model
+# 步骤 2：根据诊断结果拟合空间滞后或误差模型
 lag = ML_Lag(y, X, w=w, name_y="price", name_x=["sqft","dist","green"])
 print(lag.summary)
 ```
 
 ---
 
-## Tools Comparison
+## 工具对比
 
-Side-by-side comparison of the three main tools for spatial statistics.
+三大空间统计工具的并排对比。
 
-| Capability | Python (PySAL) | R (spdep / spatialreg) | GeoDa (GUI) |
+| 功能 | Python (PySAL) | R (spdep / spatialreg) | GeoDa (GUI) |
 |---|---|---|---|
-| **Spatial weights** | `libpysal.weights` | `spdep::nb2listw()` | Weights Manager GUI |
-| **Global Moran's I** | `esda.Moran()` | `spdep::moran.test()` | Space > Univariate Moran's I |
+| **空间权重** | `libpysal.weights` | `spdep::nb2listw()` | 权重管理器 GUI |
+| **全局 Moran's I** | `esda.Moran()` | `spdep::moran.test()` | Space > Univariate Moran's I |
 | **LISA** | `esda.Moran_Local()` | `spdep::localmoran()` | Space > Univariate Local Moran's I |
 | **Getis-Ord Gi\*** | `esda.G_Local()` | `spdep::localG()` | Space > Getis-Ord Statistics |
-| **Spatial Lag Model** | `spreg.ML_Lag()` | `spatialreg::lagsarlm()` | Regression > Spatial Lag |
-| **Spatial Error Model** | `spreg.ML_Error()` | `spatialreg::errorsarlm()` | Regression > Spatial Error |
-| **GWR** | `mgwr.GWR()` | `GWmodel::gwr.basic()` | Not built-in (use GWR4 software) |
-| **Kriging** | `pykrige` / `gstools` | `gstat::krige()` | Not built-in |
-| **Point patterns** | `pointpats` | `spatstat` | Limited |
-| **Variograms** | `gstools.Variogram()` | `gstat::variogram()` | Not built-in |
-| **Learning curve** | Moderate (need Python skills) | Moderate (need R skills) | Low (GUI-based) |
-| **Reproducibility** | High (scripts) | High (scripts) | Low (manual steps) |
-| **Scalability** | Good (Dask integration) | Moderate | Limited (desktop) |
+| **空间滞后模型** | `spreg.ML_Lag()` | `spatialreg::lagsarlm()` | Regression > Spatial Lag |
+| **空间误差模型** | `spreg.ML_Error()` | `spatialreg::errorsarlm()` | Regression > Spatial Error |
+| **GWR** | `mgwr.GWR()` | `GWmodel::gwr.basic()` | 未内置（使用 GWR4 软件） |
+| **克里金** | `pykrige` / `gstools` | `gstat::krige()` | 未内置 |
+| **点模式** | `pointpats` | `spatstat` | 有限 |
+| **变异函数** | `gstools.Variogram()` | `gstat::variogram()` | 未内置 |
+| **学习曲线** | 中等（需要 Python 技能） | 中等（需要 R 技能） | 低（基于 GUI） |
+| **可复现性** | 高（脚本） | 高（脚本） | 低（手动步骤） |
+| **可扩展性** | 好（Dask 集成） | 中等 | 有限（桌面端） |
 
-### Performance Notes
+### 性能说明
 
-For large datasets (100K+ features):
-- **PySAL**: Supports sparse weights matrices; scales well with KNN weights. Dask integration planned.
-- **R spdep**: Memory-intensive for large weight matrices; consider `spdep::nb2listw(style="W")` with sparse representation.
-- **GeoDa**: Limited to available RAM; works well up to ~50K polygons on modern machines.
-- **Alternative for big data**: Use DuckDB Spatial for aggregation, then PySAL/R for statistical modeling on summarized data.
+对于大数据集（10 万+ 要素）：
+- **PySAL**：支持稀疏权重矩阵；KNN 权重扩展性好。计划中有 Dask 集成。
+- **R spdep**：大权重矩阵消耗内存大；考虑使用 `spdep::nb2listw(style="W")` 配合稀疏表示。
+- **GeoDa**：受限于可用 RAM；在现代机器上可处理约 5 万个多边形。
+- **大数据替代方案**：使用 DuckDB Spatial 进行聚合，然后用 PySAL/R 对汇总数据进行统计建模。
 
-### Recommendation
+### 建议
 
-- **Beginners or exploratory work:** Start with GeoDa for its intuitive GUI, then graduate to PySAL or R.
-- **Python workflows:** PySAL integrates seamlessly with GeoPandas and Scikit-learn.
-- **R workflows:** spdep/spatialreg integrate with the tidyverse and ggplot2.
-- **Publication:** R or Python for reproducible scripts; GeoDa for quick exploration.
+- **初学者或探索性工作：** 从 GeoDa 直观的 GUI 开始，然后过渡到 PySAL 或 R。
+- **Python 工作流：** PySAL 与 GeoPandas 和 Scikit-learn 无缝集成。
+- **R 工作流：** spdep/spatialreg 与 tidyverse 和 ggplot2 集成。
+- **发表：** R 或 Python 用于可复现的脚本；GeoDa 用于快速探索。
 
 ---
 
-[Back to Data Analysis](README.md) · [Back to Main README](../README.md)
+[返回数据分析](README.md) · [返回主 README](../README.md)

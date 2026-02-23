@@ -1,33 +1,33 @@
-# 2D Mapping Libraries
+# 2D 地图库
 
-> Core JavaScript libraries for rendering interactive 2D web maps.
+> 用于渲染交互式 2D Web 地图的核心 JavaScript 库。
 
-> **Quick Picks**
-> - **SOTA**: [MapLibre GL JS](https://maplibre.org) -- open-source vector tiles with WebGL, massive community momentum
-> - **Free Best**: [Leaflet](https://leafletjs.com) -- zero cost, 700+ plugins, dead-simple API
-> - **Fastest Setup**: [MapTiler SDK](https://docs.maptiler.com/sdk-js/) -- pre-configured MapLibre wrapper with built-in basemaps
+> **快速推荐**
+> - **最先进**: [MapLibre GL JS](https://maplibre.org) -- 开源矢量瓦片 + WebGL，社区活跃度极高
+> - **最佳免费**: [Leaflet](https://leafletjs.com) -- 零成本，700+ 插件，极简 API
+> - **最快上手**: [MapTiler SDK](https://docs.maptiler.com/sdk-js/) -- 预配置的 MapLibre 封装，内置底图
 
 ## Leaflet
 
-Lightweight, mobile-friendly interactive mapping library with a massive plugin ecosystem.
+轻量级、移动端友好的交互式地图库，拥有庞大的插件生态系统。
 
-- **Website:** [leafletjs.com](https://leafletjs.com)
-- **Key Strengths:** Simple API, extensive plugins (700+), excellent documentation
-- **Best For:** Quick prototypes, standard web maps, mobile-first projects
+- **官网：** [leafletjs.com](https://leafletjs.com)
+- **核心优势：** 简洁 API、丰富插件（700+）、优秀文档
+- **最适合：** 快速原型、标准 Web 地图、移动端优先项目
 
-### Install
+### 安装
 
 ```bash
 npm install leaflet
 ```
 
-**CDN:**
+**CDN：**
 ```html
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9/dist/leaflet.js"></script>
 ```
 
-### Quick Start
+### 快速上手
 
 ```javascript
 import L from 'leaflet';
@@ -41,18 +41,18 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 L.marker([39.9, 116.4]).addTo(map).bindPopup('Beijing');
 ```
 
-### Top Plugins
+### 热门插件
 
-| Plugin | Install | Purpose |
+| 插件 | 安装 | 用途 |
 |--------|---------|---------|
-| [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) | `npm i leaflet.markercluster` | Animated marker clustering for dense point data |
-| [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat) | `npm i leaflet.heat` | Lightweight Canvas-based heatmap layer |
-| [Leaflet.draw](https://github.com/Leaflet/Leaflet.draw) | `npm i leaflet-draw` | Drawing and editing vectors (polygons, circles, rectangles) |
-| [Leaflet-Geoman](https://github.com/geoman-io/leaflet-geoman) | `npm i @geoman-io/leaflet-geoman-free` | Modern alternative to Leaflet.draw with snapping |
-| [leaflet-omnivore](https://github.com/mapbox/leaflet-omnivore) | `npm i @mapbox/leaflet-omnivore` | Load CSV, KML, GPX, TopoJSON, WKT |
+| [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) | `npm i leaflet.markercluster` | 密集点数据的动画标记聚合 |
+| [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat) | `npm i leaflet.heat` | 基于 Canvas 的轻量热力图图层 |
+| [Leaflet.draw](https://github.com/Leaflet/Leaflet.draw) | `npm i leaflet-draw` | 绘制和编辑矢量图形（多边形、圆形、矩形） |
+| [Leaflet-Geoman](https://github.com/geoman-io/leaflet-geoman) | `npm i @geoman-io/leaflet-geoman-free` | Leaflet.draw 的现代替代方案，支持吸附 |
+| [leaflet-omnivore](https://github.com/mapbox/leaflet-omnivore) | `npm i @mapbox/leaflet-omnivore` | 加载 CSV、KML、GPX、TopoJSON、WKT |
 
 ```javascript
-// Marker clustering example
+// 标记聚合示例
 import 'leaflet.markercluster';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 
@@ -65,7 +65,7 @@ map.addLayer(markers);
 ```
 
 ```javascript
-// Heatmap example
+// 热力图示例
 import 'leaflet.heat';
 
 const heat = L.heatLayer(
@@ -78,25 +78,25 @@ const heat = L.heatLayer(
 
 ## MapLibre GL JS
 
-Open-source fork of Mapbox GL JS for rendering vector tile maps with WebGL.
+Mapbox GL JS 的开源分支，用于通过 WebGL 渲染矢量瓦片地图。
 
-- **Website:** [maplibre.org](https://maplibre.org)
-- **Key Strengths:** Vector tiles, smooth zooming/rotation, style spec, WebGL rendering
-- **Best For:** Vector tile maps, custom styling, high-performance rendering
+- **官网：** [maplibre.org](https://maplibre.org)
+- **核心优势：** 矢量瓦片、平滑缩放/旋转、样式规范、WebGL 渲染
+- **最适合：** 矢量瓦片地图、自定义样式、高性能渲染
 
-### Install
+### 安装
 
 ```bash
 npm install maplibre-gl
 ```
 
-**CDN:**
+**CDN：**
 ```html
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" />
 <script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
 ```
 
-### Quick Start
+### 快速上手
 
 ```javascript
 import maplibregl from 'maplibre-gl';
@@ -110,10 +110,10 @@ const map = new maplibregl.Map({
 });
 ```
 
-### Data-Driven Styling
+### 数据驱动样式
 
 ```javascript
-// Choropleth via data-driven fill color
+// 通过数据驱动的填充颜色实现分级统计图
 map.on('load', () => {
   map.addSource('population', {
     type: 'geojson',
@@ -137,7 +137,7 @@ map.on('load', () => {
     }
   });
 
-  // Proportional circles from a property
+  // 基于属性的等比圆
   map.addLayer({
     id: 'city-circles',
     type: 'circle',
@@ -161,19 +161,19 @@ map.on('load', () => {
 
 ## MapTiler SDK
 
-A batteries-included wrapper around MapLibre GL JS with pre-configured basemaps, geocoding, and utilities.
+基于 MapLibre GL JS 的开箱即用封装，预配置底图、地理编码和实用工具。
 
-- **Website:** [docs.maptiler.com/sdk-js](https://docs.maptiler.com/sdk-js/)
-- **Key Strengths:** Built on MapLibre, free tier basemaps, geocoding/geolocation included, TypeScript-first
-- **Best For:** Fastest path from zero to styled vector map
+- **官网：** [docs.maptiler.com/sdk-js](https://docs.maptiler.com/sdk-js/)
+- **核心优势：** 基于 MapLibre、免费底图额度、内置地理编码/地理定位、TypeScript 优先
+- **最适合：** 从零到样式化矢量地图的最快路径
 
-### Install
+### 安装
 
 ```bash
 npm install @maptiler/sdk
 ```
 
-### Quick Start
+### 快速上手
 
 ```javascript
 import * as maptilersdk from '@maptiler/sdk';
@@ -189,25 +189,25 @@ const map = new maptilersdk.Map({
 });
 ```
 
-> MapTiler SDK is fully compatible with the MapLibre GL JS API -- any MapLibre plugin or code pattern works directly.
+> MapTiler SDK 与 MapLibre GL JS API 完全兼容——任何 MapLibre 插件或代码模式都可以直接使用。
 
 ---
 
 ## OpenLayers
 
-Full-featured, enterprise-grade mapping library with comprehensive format and projection support.
+功能齐全的企业级地图库，具有全面的格式和投影支持。
 
-- **Website:** [openlayers.org](https://openlayers.org)
-- **Key Strengths:** WMS/WFS/WMTS support, projection handling, feature-rich API
-- **Best For:** Enterprise GIS, OGC services integration, complex cartographic requirements
+- **官网：** [openlayers.org](https://openlayers.org)
+- **核心优势：** WMS/WFS/WMTS 支持、投影处理、功能丰富的 API
+- **最适合：** 企业级 GIS、OGC 服务集成、复杂制图需求
 
-### Install
+### 安装
 
 ```bash
 npm install ol
 ```
 
-### Quick Start
+### 快速上手
 
 ```javascript
 import Map from 'ol/Map';
@@ -222,12 +222,12 @@ const map = new Map({
 });
 ```
 
-### OGC Service Integration
+### OGC 服务集成
 
 ```javascript
 import TileWMS from 'ol/source/TileWMS';
 
-// WMS layer
+// WMS 图层
 const wmsLayer = new TileLayer({
   source: new TileWMS({
     url: 'https://example.com/geoserver/wms',
@@ -243,7 +243,7 @@ import VectorSource from 'ol/source/Vector';
 import GeoJSON from 'ol/format/GeoJSON';
 import { bbox as bboxStrategy } from 'ol/loadingstrategy';
 
-// WFS vector source
+// WFS 矢量数据源
 const wfsSource = new VectorSource({
   format: new GeoJSON(),
   url: (extent) => {
@@ -257,50 +257,50 @@ const wfsSource = new VectorSource({
 
 ---
 
-## Comparison Table
+## 对比表
 
-| Library | Size (gzip) | Rendering | Vector Tiles | Learning Curve | Best For |
+| 库 | 体积 (gzip) | 渲染方式 | 矢量瓦片 | 学习曲线 | 最适合 |
 |---------|-------------|-----------|--------------|----------------|----------|
-| Leaflet | ~40 KB | Canvas/SVG | Via plugins | Low | Simple maps, prototyping |
-| MapLibre GL JS | ~220 KB | WebGL | Native | Medium | Vector maps, custom styles |
-| MapTiler SDK | ~230 KB | WebGL | Native | Low | Quick vector maps |
-| OpenLayers | ~160 KB | Canvas/WebGL | Native | High | Enterprise, OGC services |
+| Leaflet | ~40 KB | Canvas/SVG | 通过插件 | 低 | 简单地图、原型开发 |
+| MapLibre GL JS | ~220 KB | WebGL | 原生支持 | 中等 | 矢量地图、自定义样式 |
+| MapTiler SDK | ~230 KB | WebGL | 原生支持 | 低 | 快速矢量地图 |
+| OpenLayers | ~160 KB | Canvas/WebGL | 原生支持 | 高 | 企业级、OGC 服务 |
 
-### Rendering Performance Notes
+### 渲染性能说明
 
-- **Leaflet** handles ~10k features comfortably in SVG mode; use Canvas renderer (`preferCanvas: true`) for larger datasets.
-- **MapLibre GL JS** renders 100k+ features via vector tiles with consistent 60fps on modern GPUs.
-- **OpenLayers** WebGL renderer (via `ol/layer/WebGLPoints`) can handle millions of points.
+- **Leaflet** 在 SVG 模式下可轻松处理约 1 万个要素；更大数据集可使用 Canvas 渲染器（`preferCanvas: true`）。
+- **MapLibre GL JS** 通过矢量瓦片渲染 10 万+ 要素，在现代 GPU 上保持稳定 60fps。
+- **OpenLayers** WebGL 渲染器（通过 `ol/layer/WebGLPoints`）可处理数百万个点。
 
 ---
 
-## Decision Flowchart
+## 决策流程图
 
 ```
-Start
+开始
   |
-  +-- Need vector tiles natively?
-  |     +-- Yes --> MapLibre GL JS (or MapTiler SDK for faster setup)
-  |     +-- No  |
+  +-- 需要原生矢量瓦片支持？
+  |     +-- 是 --> MapLibre GL JS（或 MapTiler SDK 以更快上手）
+  |     +-- 否  |
   |             v
-  +-- Need OGC services (WMS/WFS/WMTS)?
-  |     +-- Yes --> OpenLayers
-  |     +-- No  |
+  +-- 需要 OGC 服务（WMS/WFS/WMTS）？
+  |     +-- 是 --> OpenLayers
+  |     +-- 否  |
   |             v
-  +-- Need simplicity & fast setup?
-  |     +-- Yes --> Leaflet
-  |     +-- No  |
+  +-- 需要简单快捷的开发体验？
+  |     +-- 是 --> Leaflet
+  |     +-- 否  |
   |             v
-  +-- Need everything (projections, formats, editing)?
-  |     +-- Yes --> OpenLayers
+  +-- 需要全面功能（投影、格式、编辑）？
+  |     +-- 是 --> OpenLayers
   |
-  +-- Still unsure? --> Start with Leaflet, migrate as needs grow
+  +-- 仍然不确定？ --> 从 Leaflet 开始，随需求增长再迁移
 ```
 
-## Migration Tips
+## 迁移提示
 
-| From | To | Key Changes |
+| 从 | 到 | 主要变化 |
 |------|----|-------------|
-| Leaflet -> MapLibre | Replace `L.tileLayer` with style JSON; markers become GeoJSON sources + symbol layers |
-| Leaflet -> OpenLayers | Replace `L.map` with `new Map()`; coordinate order is `[x, y]` (lon, lat) in OL |
-| Mapbox GL JS -> MapLibre | Drop-in replacement -- change the import from `mapbox-gl` to `maplibre-gl` and remove access token |
+| Leaflet -> MapLibre | 将 `L.tileLayer` 替换为样式 JSON；标记变为 GeoJSON 数据源 + symbol 图层 |
+| Leaflet -> OpenLayers | 将 `L.map` 替换为 `new Map()`；坐标顺序在 OL 中为 `[x, y]`（经度, 纬度） |
+| Mapbox GL JS -> MapLibre | 直接替换——将导入从 `mapbox-gl` 改为 `maplibre-gl` 并移除访问令牌 |

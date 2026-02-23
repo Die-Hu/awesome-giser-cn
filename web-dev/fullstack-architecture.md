@@ -1,31 +1,31 @@
-# Full-Stack GIS Architecture
+# 全栈 GIS 架构
 
-Designing a geospatial web application requires careful consideration of how data flows from ingestion to rendering. This guide covers architecture patterns, common technology stacks, API design strategies, and reference architectures to help you build scalable GIS applications.
+设计地理空间 Web 应用需要仔细考虑数据从采集到渲染的流转方式。本指南涵盖架构模式、常见技术栈、API 设计策略和参考架构，帮助你构建可扩展的 GIS 应用。
 
-> **Quick Picks**
-> - **Modern full-stack:** PostGIS + Martin + MapLibre + React/Next.js
-> - **Zero-infrastructure:** S3/R2 COG + PMTiles + static frontend
-> - **Enterprise/OGC:** PostGIS + GeoServer + Leaflet
-> - **Fastest prototyping:** DuckDB + PMTiles + Deck.gl
-> - **Standards-based API:** OGC API Features/Tiles (replacing WMS/WFS)
+> **快速推荐**
+> - **现代全栈:** PostGIS + Martin + MapLibre + React/Next.js
+> - **零基础设施:** S3/R2 COG + PMTiles + 静态前端
+> - **企业/OGC:** PostGIS + GeoServer + Leaflet
+> - **最快原型:** DuckDB + PMTiles + Deck.gl
+> - **基于标准的 API:** OGC API Features/Tiles（替代 WMS/WFS）
 
 ---
 
-## Architecture Patterns
+## 架构模式
 
-### Monolith vs Microservices for GIS
+### 单体 vs 微服务 GIS
 
-Choosing between a monolithic and microservices architecture depends on team size, data complexity, and scalability requirements.
+在单体架构和微服务架构之间选择取决于团队规模、数据复杂性和可扩展性需求。
 
-**Monolithic Architecture**
+**单体架构**
 
-A single application handles data ingestion, processing, serving, and rendering. Suitable for smaller teams and simpler use cases.
+单个应用处理数据采集、处理、服务和渲染。适合较小团队和较简单的用例。
 
 ```
 ┌─────────────────────────────────────────┐
-│            Monolith Application          │
+│            单体应用                       │
 │  ┌──────┐ ┌──────┐ ┌───────┐ ┌───────┐ │
-│  │Ingest│ │Store │ │ Serve │ │Render │ │
+│  │ 采集 │ │ 存储 │ │ 服务  │ │ 渲染  │ │
 │  └──────┘ └──────┘ └───────┘ └───────┘ │
 │            ┌──────────┐                  │
 │            │ PostGIS  │                  │
@@ -33,128 +33,128 @@ A single application handles data ingestion, processing, serving, and rendering.
 └─────────────────────────────────────────┘
 ```
 
-**Microservices Architecture**
+**微服务架构**
 
-Each concern is a separate service with its own scaling profile. Suitable for large teams and complex workloads.
+每个关注点是一个独立服务，有各自的扩展配置。适合大型团队和复杂工作负载。
 
 ```
 ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐
-│  Ingest  │  │  Tile    │  │  API     │  │ Frontend │
-│  Service │  │  Server  │  │  Gateway │  │  App     │
+│  采集    │  │  瓦片    │  │  API     │  │  前端    │
+│  服务    │  │  服务器  │  │  网关    │  │  应用    │
 └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘
      │             │             │              │
      ▼             ▼             ▼              ▼
 ┌──────────────────────────────────────────────────────┐
-│                    PostGIS / Object Store             │
+│                 PostGIS / 对象存储                     │
 └──────────────────────────────────────────────────────┘
 ```
 
-### Decision Criteria
+### 决策标准
 
-Choose **monolith** when: small team (<5), single data source, simple read-heavy workload, quick time-to-market.
+选择**单体**当：小团队（<5人），单一数据源，简单的读多写少工作负载，快速上市。
 
-Choose **microservices** when: separate scaling for tiles vs API, multiple data sources (PostGIS + S3 + external APIs), team can own individual services, need independent deployment.
-
----
-
-## Common Stacks
-
-### Stack 1: PostGIS + GeoServer + Leaflet
-
-The traditional open-source GIS stack. Well-documented, widely used, and standards-compliant.
-
-- **Database**: PostgreSQL / PostGIS
-- **Tile Server**: GeoServer (WMS, WFS, WMTS)
-- **Frontend**: Leaflet with plugins
-- **Best for**: Enterprise GIS, OGC-compliant systems
-
-### Stack 2: PostGIS + FastAPI + MapLibre
-
-A modern Python-based stack optimized for vector tiles and developer experience.
-
-- **Database**: PostgreSQL / PostGIS
-- **API / Tiles**: FastAPI + pg_tileserv or Martin
-- **Frontend**: MapLibre GL JS
-- **Best for**: Modern web apps, vector tile workflows
-
-### Stack 3: DuckDB + PMTiles + Deck.gl
-
-A serverless-friendly stack for large-scale data visualization.
-
-- **Database**: DuckDB (with spatial extension) or flat files (GeoParquet)
-- **Tiles**: Pre-generated PMTiles on CDN
-- **Frontend**: Deck.gl or MapLibre GL JS
-- **Best for**: Data visualization, static hosting, analytics dashboards
-
-### Stack 4: PostGIS + Django/GeoDjango + OpenLayers
-
-A full-featured Python web framework with built-in GIS support.
-
-- **Database**: PostgreSQL / PostGIS
-- **API**: Django + GeoDjango (admin, ORM, REST framework)
-- **Frontend**: OpenLayers
-- **Best for**: Data management apps, admin-heavy workflows
-
-### Stack 5: PostGIS + Martin + MapLibre + Next.js (Modern Full-Stack)
-
-The most popular 2025 stack for production web GIS applications.
-
-- **Database**: PostgreSQL / PostGIS
-- **Tile Server**: Martin (Rust, blazing fast vector tiles)
-- **Frontend**: Next.js + MapLibre GL JS + react-map-gl
-- **API**: Next.js API routes or separate FastAPI service
-- **Best for**: Production apps, SSR-friendly, modern DX
-
-### Stack 6: S3 COG + PMTiles + Static Hosting (Serverless)
-
-Zero-infrastructure pattern for data visualization and analysis dashboards.
-
-- **Raster**: Cloud-Optimized GeoTIFF on S3/R2, served via TiTiler or direct range requests
-- **Vector**: PMTiles on CDN (Cloudflare R2 for free egress)
-- **Frontend**: Static site (Vite + MapLibre or Deck.gl), deployed to Vercel/Netlify
-- **Best for**: Public data portals, cost-sensitive projects, static datasets
-
-### OGC API Pattern (Modern Standards)
-
-The modern replacement for WMS/WFS/WMTS. RESTful, JSON-based, OpenAPI-documented.
-
-- **Server**: pygeoapi, ldproxy, or GeoServer 2.24+
-- **Standards**: OGC API - Features (GeoJSON), OGC API - Tiles (MVT/PNG)
-- **Frontend**: Any map library (MapLibre, Leaflet, OpenLayers)
-- **Best for**: Government, INSPIRE compliance, interoperable systems
+选择**微服务**当：瓦片和 API 需要独立扩展，多数据源（PostGIS + S3 + 外部 API），团队可以负责各自服务，需要独立部署。
 
 ---
 
-## Stack Comparison
+## 常见技术栈
 
-| Stack | Complexity | Scalability | Cost | Best For |
-|-------|-----------|-------------|------|----------|
-| PostGIS + GeoServer + Leaflet | Medium | Medium | Low | Enterprise / OGC compliance |
-| PostGIS + FastAPI + MapLibre | Medium | High | Low | Modern vector tile apps |
-| DuckDB + PMTiles + Deck.gl | Low | High | Very Low | Serverless / static hosting |
-| PostGIS + Django + OpenLayers | Medium | Medium | Low | Admin-heavy / data management |
-| PostGIS + Martin + MapLibre + Next.js | Medium | High | Low | Modern production apps |
-| S3 COG + PMTiles + Static | Very Low | Very High | Very Low | Serverless / static data |
-| pygeoapi + PostGIS | Medium | Medium | Low | OGC API compliance |
+### 栈 1: PostGIS + GeoServer + Leaflet
 
-### Monthly Cost Estimates (Small-Medium Scale)
+传统的开源 GIS 技术栈。文档完善，广泛使用，符合标准。
 
-| Stack | Hosting | Database | CDN | Total/month |
+- **数据库**: PostgreSQL / PostGIS
+- **瓦片服务器**: GeoServer (WMS, WFS, WMTS)
+- **前端**: Leaflet 及其插件
+- **最佳适用**: 企业 GIS，OGC 兼容系统
+
+### 栈 2: PostGIS + FastAPI + MapLibre
+
+现代的基于 Python 的技术栈，优化了矢量瓦片和开发体验。
+
+- **数据库**: PostgreSQL / PostGIS
+- **API / 瓦片**: FastAPI + pg_tileserv 或 Martin
+- **前端**: MapLibre GL JS
+- **最佳适用**: 现代 Web 应用，矢量瓦片工作流
+
+### 栈 3: DuckDB + PMTiles + Deck.gl
+
+Serverless 友好的技术栈，用于大规模数据可视化。
+
+- **数据库**: DuckDB（带空间扩展）或平面文件（GeoParquet）
+- **瓦片**: 预生成的 PMTiles 放在 CDN 上
+- **前端**: Deck.gl 或 MapLibre GL JS
+- **最佳适用**: 数据可视化，静态托管，分析仪表板
+
+### 栈 4: PostGIS + Django/GeoDjango + OpenLayers
+
+功能齐全的 Python Web 框架，内置 GIS 支持。
+
+- **数据库**: PostgreSQL / PostGIS
+- **API**: Django + GeoDjango（管理后台, ORM, REST 框架）
+- **前端**: OpenLayers
+- **最佳适用**: 数据管理应用，管理后台密集型工作流
+
+### 栈 5: PostGIS + Martin + MapLibre + Next.js（现代全栈）
+
+2025 年最流行的生产 Web GIS 应用技术栈。
+
+- **数据库**: PostgreSQL / PostGIS
+- **瓦片服务器**: Martin（Rust 编写，极速矢量瓦片）
+- **前端**: Next.js + MapLibre GL JS + react-map-gl
+- **API**: Next.js API 路由或独立 FastAPI 服务
+- **最佳适用**: 生产应用，SSR 友好，现代开发体验
+
+### 栈 6: S3 COG + PMTiles + 静态托管（Serverless）
+
+零基础设施模式，用于数据可视化和分析仪表板。
+
+- **栅格**: 云优化 GeoTIFF 放在 S3/R2 上，通过 TiTiler 或直接 range request 提供
+- **矢量**: PMTiles 放在 CDN 上（Cloudflare R2 免费出站流量）
+- **前端**: 静态站点（Vite + MapLibre 或 Deck.gl），部署到 Vercel/Netlify
+- **最佳适用**: 公共数据门户，成本敏感项目，静态数据集
+
+### OGC API 模式（现代标准）
+
+WMS/WFS/WMTS 的现代替代。RESTful，基于 JSON，OpenAPI 文档化。
+
+- **服务器**: pygeoapi, ldproxy, 或 GeoServer 2.24+
+- **标准**: OGC API - Features (GeoJSON), OGC API - Tiles (MVT/PNG)
+- **前端**: 任何地图库（MapLibre, Leaflet, OpenLayers）
+- **最佳适用**: 政府，INSPIRE 合规，互操作系统
+
+---
+
+## 技术栈比较
+
+| 技术栈 | 复杂度 | 可扩展性 | 成本 | 最佳适用 |
+|-------|-------|---------|------|---------|
+| PostGIS + GeoServer + Leaflet | 中等 | 中等 | 低 | 企业 / OGC 合规 |
+| PostGIS + FastAPI + MapLibre | 中等 | 高 | 低 | 现代矢量瓦片应用 |
+| DuckDB + PMTiles + Deck.gl | 低 | 高 | 极低 | Serverless / 静态托管 |
+| PostGIS + Django + OpenLayers | 中等 | 中等 | 低 | 管理后台 / 数据管理 |
+| PostGIS + Martin + MapLibre + Next.js | 中等 | 高 | 低 | 现代生产应用 |
+| S3 COG + PMTiles + 静态 | 极低 | 极高 | 极低 | Serverless / 静态数据 |
+| pygeoapi + PostGIS | 中等 | 中等 | 低 | OGC API 合规 |
+
+### 月成本估算（中小规模）
+
+| 技术栈 | 托管 | 数据库 | CDN | 月总计 |
 |---|---|---|---|---|
-| PostGIS + Martin + Next.js | $20 (VPS) | Included | $0-10 | ~$20-30 |
-| DuckDB + PMTiles + Vercel | $0 (Vercel free) | N/A | $0 (R2) | ~$0-5 |
-| PostGIS + GeoServer | $40 (needs more RAM) | Included | $0-10 | ~$40-50 |
-| Managed (AWS RDS + ECS) | $50-100 | $30-50 | $10-30 | ~$90-180 |
+| PostGIS + Martin + Next.js | $20 (VPS) | 已含 | $0-10 | ~$20-30 |
+| DuckDB + PMTiles + Vercel | $0 (Vercel 免费) | 不适用 | $0 (R2) | ~$0-5 |
+| PostGIS + GeoServer | $40（需要更多内存） | 已含 | $0-10 | ~$40-50 |
+| 托管服务（AWS RDS + ECS） | $50-100 | $30-50 | $10-30 | ~$90-180 |
 
 ---
 
-## Reference Architecture
+## 参考架构
 
-### Typical Web GIS Application
+### 典型 Web GIS 应用
 
 ```
                     ┌─────────────┐
-                    │   Browser   │
+                    │   浏览器    │
                     │  (MapLibre/ │
                     │   Leaflet)  │
                     └──────┬──────┘
@@ -167,9 +167,9 @@ The modern replacement for WMS/WFS/WMTS. RESTful, JSON-based, OpenAPI-documented
               ┌────────────┼────────────┐
               │            │            │
        ┌──────▼──┐  ┌─────▼─────┐  ┌──▼───────┐
-       │  Tile   │  │  Feature  │  │  Search  │
-       │  Server │  │  API      │  │  API     │
-       │ (Martin)│  │ (FastAPI) │  │(Pelias)  │
+       │  瓦片   │  │  要素    │  │  搜索    │
+       │  服务器 │  │  API     │  │  API     │
+       │ (Martin)│  │ (FastAPI)│  │(Pelias)  │
        └────┬────┘  └─────┬─────┘  └──┬───────┘
             │             │            │
             └─────────────┼────────────┘
@@ -181,17 +181,18 @@ The modern replacement for WMS/WFS/WMTS. RESTful, JSON-based, OpenAPI-documented
 
 ---
 
-## API Design for Geospatial
+## 地理空间 API 设计
 
 ### REST vs GraphQL vs gRPC
 
-| Approach | Strengths | Weaknesses | Best For |
-|----------|-----------|------------|----------|
-| REST | Simple, cacheable, well-tooled | Over-fetching, many endpoints | Public APIs, tile serving |
-| GraphQL | Flexible queries, single endpoint | Complex spatial queries, caching | Feature-rich apps |
-| gRPC | High performance, streaming | Browser support, debugging | Service-to-service |
-| OGC API | Standards-based, interoperable | Less flexible | Government / enterprise |
-### Example Endpoints
+| 方案 | 优势 | 劣势 | 最佳适用 |
+|------|------|------|---------|
+| REST | 简单，可缓存，工具完善 | 过度获取，端点多 | 公共 API，瓦片服务 |
+| GraphQL | 灵活查询，单端点 | 复杂空间查询，缓存困难 | 功能丰富的应用 |
+| gRPC | 高性能，流式传输 | 浏览器支持，调试困难 | 服务间通信 |
+| OGC API | 基于标准，互操作 | 灵活性较低 | 政府 / 企业 |
+
+### 端点示例
 
 **REST:**
 ```
@@ -210,49 +211,49 @@ GET /collections/buildings/items/{featureId}
 GET /collections/buildings/tiles/WebMercatorQuad/{z}/{x}/{y}?f=mvt
 ```
 
-### OGC APIs
+### OGC API
 
-Modern OGC APIs are RESTful and JSON-based, replacing legacy XML services:
+现代 OGC API 是 RESTful 和基于 JSON 的，替代传统 XML 服务：
 
-- **OGC API - Features**: Replaces WFS, serves GeoJSON
-- **OGC API - Tiles**: Replaces WMTS, serves vector/raster tiles
-- **OGC API - Maps**: Replaces WMS, serves rendered map images
-- **OGC API - Processes**: Replaces WPS, executes server-side operations
+- **OGC API - Features**: 替代 WFS，提供 GeoJSON
+- **OGC API - Tiles**: 替代 WMTS，提供矢量/栅格瓦片
+- **OGC API - Maps**: 替代 WMS，提供渲染后的地图图片
+- **OGC API - Processes**: 替代 WPS，执行服务端操作
 
 ---
 
-## Data Flow
+## 数据流
 
-A typical geospatial data pipeline follows five stages:
+典型的地理空间数据管线分为五个阶段：
 
 ```
-Ingest  ──▶  Validate  ──▶  Store  ──▶  Serve  ──▶  Render
-  │            │              │           │            │
-  │            │              │           │            │
-Shapefile   Schema check   PostGIS    Tile server   MapLibre
-GeoJSON     CRS transform  S3/COG     REST API     Leaflet
-GeoPackage  Topology fix   GeoParquet OGC API      Deck.gl
-CSV/GPS     Deduplication  DuckDB     GraphQL      OpenLayers
+采集  ──▶  验证  ──▶  存储  ──▶  服务  ──▶  渲染
+  │          │          │         │          │
+  │          │          │         │          │
+Shapefile  模式检查   PostGIS  瓦片服务器  MapLibre
+GeoJSON    CRS变换    S3/COG   REST API   Leaflet
+GeoPackage 拓扑修复   GeoParquet OGC API  Deck.gl
+CSV/GPS    去重       DuckDB   GraphQL    OpenLayers
 ```
 
-### Stage Details
+### 阶段详情
 
-1. **Ingest**: Accept data from uploads, APIs, sensors, or ETL pipelines
-2. **Validate**: Check schema, transform CRS, fix topology, deduplicate
-3. **Store**: Write to PostGIS, object storage (COG/PMTiles), or file formats (GeoParquet)
-4. **Serve**: Expose via tile server, feature API, or OGC-compliant service
-5. **Render**: Display in browser using WebGL-based or SVG-based map libraries
+1. **采集**: 从上传、API、传感器或 ETL 管线接收数据
+2. **验证**: 检查模式，转换 CRS，修复拓扑，去重
+3. **存储**: 写入 PostGIS、对象存储（COG/PMTiles）或文件格式（GeoParquet）
+4. **服务**: 通过瓦片服务器、要素 API 或 OGC 兼容服务暴露
+5. **渲染**: 使用基于 WebGL 或 SVG 的地图库在浏览器中显示
 
-### Ingest Example (Python)
+### 采集示例（Python）
 
 ```python
-# Upload a Shapefile, validate, and store in PostGIS
+# 上传 Shapefile，验证并存储到 PostGIS
 import geopandas as gpd
 from sqlalchemy import create_engine
 
 gdf = gpd.read_file("upload.shp")
-gdf = gdf.to_crs(epsg=4326)  # Normalize CRS
-assert gdf.geometry.is_valid.all(), "Invalid geometries found"
+gdf = gdf.to_crs(epsg=4326)  # 标准化 CRS
+assert gdf.geometry.is_valid.all(), "发现无效几何"
 engine = create_engine("postgresql://user:pass@localhost/gisdb")
 gdf.to_postgis("features", engine, if_exists="append")
 ```

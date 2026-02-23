@@ -1,129 +1,129 @@
-# Vector Data
+# 矢量数据
 
-Curated vector datasets for GIS analysis, mapping, and application development. Covers global community-driven projects, authoritative government sources, and thematic datasets.
+精选矢量数据集，用于 GIS 分析、制图和应用开发。涵盖全球社区驱动项目、权威政府数据源和专题数据集。
 
-> **Quick Picks**
-> - **SOTA**: [Overture Maps Foundation](https://overturemaps.org) -- merged OSM+Microsoft+Meta+Google data in GeoParquet, updated monthly
-> - **Free Best**: [OpenStreetMap via Geofabrik](https://download.geofabrik.de) -- the most complete free global vector dataset
-> - **Fastest Setup**: [Natural Earth](https://naturalearthdata.com) -- instant download, public domain, perfect for basemaps
+> **快速推荐**
+> - **前沿方案**: [Overture Maps Foundation](https://overturemaps.org) -- 融合 OSM+Microsoft+Meta+Google 数据的 GeoParquet 格式，按月更新
+> - **最佳免费**: [OpenStreetMap via Geofabrik](https://download.geofabrik.de) -- 最完整的免费全球矢量数据集
+> - **最快上手**: [Natural Earth](https://naturalearthdata.com) -- 即时下载，公有领域，非常适合底图制作
 
 ## Overture Maps Foundation
 
-The Overture Maps Foundation (Linux Foundation) provides open, interoperable, and quality-assured map data by combining OSM, Microsoft, Meta, and other sources. Data is released monthly in GeoParquet format.
+Overture Maps Foundation（Linux 基金会）通过整合 OSM、Microsoft、Meta 及其他数据源，提供开放、可互操作且质量有保障的地图数据。数据按月发布，采用 GeoParquet 格式。
 
-| Dataset | Coverage | Format | License | URL | Label |
-|---------|----------|--------|---------|-----|-------|
-| Overture Places | Global (53M+ POIs) | GeoParquet | CDLA Permissive 2.0 | [overturemaps.org](https://overturemaps.org) | SOTA |
-| Overture Buildings | Global (2.3B+ footprints) | GeoParquet | ODbL + CDLA | [overturemaps.org](https://overturemaps.org) | SOTA |
-| Overture Transportation | Global (road network) | GeoParquet | ODbL | [overturemaps.org](https://overturemaps.org) | SOTA |
-| Overture Addresses | Global (200M+) | GeoParquet | CDLA Permissive 2.0 | [overturemaps.org](https://overturemaps.org) | SOTA |
-| Overture Base (land, water, land use) | Global | GeoParquet | ODbL | [overturemaps.org](https://overturemaps.org) | SOTA |
-| Overture Divisions (admin boundaries) | Global | GeoParquet | Various | [overturemaps.org](https://overturemaps.org) | SOTA |
+| 数据集 | 覆盖范围 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|--------|-----|------|
+| Overture Places | 全球（5300 万+ POI） | GeoParquet | CDLA Permissive 2.0 | [overturemaps.org](https://overturemaps.org) | 前沿 |
+| Overture Buildings | 全球（23 亿+ 建筑轮廓） | GeoParquet | ODbL + CDLA | [overturemaps.org](https://overturemaps.org) | 前沿 |
+| Overture Transportation | 全球（路网） | GeoParquet | ODbL | [overturemaps.org](https://overturemaps.org) | 前沿 |
+| Overture Addresses | 全球（2 亿+） | GeoParquet | CDLA Permissive 2.0 | [overturemaps.org](https://overturemaps.org) | 前沿 |
+| Overture Base（陆地、水体、土地利用） | 全球 | GeoParquet | ODbL | [overturemaps.org](https://overturemaps.org) | 前沿 |
+| Overture Divisions（行政区划） | 全球 | GeoParquet | 多种 | [overturemaps.org](https://overturemaps.org) | 前沿 |
 
-> **Access tip**: Query Overture data directly with DuckDB: `SELECT * FROM read_parquet('s3://overturemaps-us-west-2/release/...')`. See the [Overture docs](https://docs.overturemaps.org) for schema details.
+> **访问技巧**: 使用 DuckDB 直接查询 Overture 数据：`SELECT * FROM read_parquet('s3://overturemaps-us-west-2/release/...')`。详见 [Overture 文档](https://docs.overturemaps.org)获取 schema 说明。
 
 ## OpenStreetMap
 
-The world's largest collaborative mapping project, providing freely available vector data for the entire planet.
+全球最大的协作地图项目，为全球提供免费矢量数据。
 
-| Dataset | Coverage | Format | License | URL | Label |
-|---------|----------|--------|---------|-----|-------|
-| OSM Planet File | Global | PBF, XML | ODbL | [planet.openstreetmap.org](https://planet.openstreetmap.org) | Free |
-| Geofabrik Extracts | Regional/Country | SHP, PBF, GeoParquet | ODbL | [download.geofabrik.de](https://download.geofabrik.de) | Free / Practical |
-| BBBike Extracts | City-level custom areas | SHP, GeoJSON, PBF, Garmin | ODbL | [extract.bbbike.org](https://extract.bbbike.org) | Free |
-| Overpass API | Custom queries (real-time) | JSON, XML, CSV | ODbL | [overpass-turbo.eu](https://overpass-turbo.eu) | Free |
-| ohsome API | Historical OSM analytics | JSON, CSV | ODbL | [ohsome.org](https://ohsome.org) | Free / Practical |
-| Protomaps OSM Basemap | Global | PMTiles | ODbL | [protomaps.com](https://protomaps.com) | Free / SOTA (tiles) |
-| osmium Tool | Processing library | PBF, XML | Open-source | [osmcode.org/osmium-tool](https://osmcode.org/osmium-tool/) | Free |
+| 数据集 | 覆盖范围 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|--------|-----|------|
+| OSM 全球文件 | 全球 | PBF、XML | ODbL | [planet.openstreetmap.org](https://planet.openstreetmap.org) | 免费 |
+| Geofabrik 区域提取 | 区域/国家 | SHP、PBF、GeoParquet | ODbL | [download.geofabrik.de](https://download.geofabrik.de) | 免费 / 实用 |
+| BBBike 自定义区域提取 | 城市级自定义区域 | SHP、GeoJSON、PBF、Garmin | ODbL | [extract.bbbike.org](https://extract.bbbike.org) | 免费 |
+| Overpass API | 自定义查询（实时） | JSON、XML、CSV | ODbL | [overpass-turbo.eu](https://overpass-turbo.eu) | 免费 |
+| ohsome API | OSM 历史分析 | JSON、CSV | ODbL | [ohsome.org](https://ohsome.org) | 免费 / 实用 |
+| Protomaps OSM 底图 | 全球 | PMTiles | ODbL | [protomaps.com](https://protomaps.com) | 免费 / 前沿（瓦片） |
+| osmium Tool | 处理工具库 | PBF、XML | 开源 | [osmcode.org/osmium-tool](https://osmcode.org/osmium-tool/) | 免费 |
 
 ## Natural Earth
 
-Public domain map dataset available at 1:10m, 1:50m, and 1:110m scales for cartography and GIS.
+公有领域地图数据集，提供 1:10m、1:50m 和 1:110m 三种比例尺，用于制图和 GIS。
 
-| Dataset | Coverage | Format | License | URL | Label |
-|---------|----------|--------|---------|-----|-------|
-| Cultural Vectors (countries, cities, roads) | Global | SHP, GeoJSON, GeoPackage, SQLite | Public Domain | [naturalearthdata.com](https://www.naturalearthdata.com) | Free |
-| Physical Vectors (land, ocean, rivers, lakes) | Global | SHP, GeoJSON, GeoPackage, SQLite | Public Domain | [naturalearthdata.com](https://www.naturalearthdata.com) | Free |
-| Raster (shaded relief, bathymetry, land cover) | Global | TIFF | Public Domain | [naturalearthdata.com](https://www.naturalearthdata.com) | Free |
-| Natural Earth via npm (vector tiles) | Global | TopoJSON, GeoJSON | Public Domain | [github.com/nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector) | Free |
+| 数据集 | 覆盖范围 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|--------|-----|------|
+| 文化要素矢量（国家、城市、道路） | 全球 | SHP、GeoJSON、GeoPackage、SQLite | 公有领域 | [naturalearthdata.com](https://www.naturalearthdata.com) | 免费 |
+| 自然要素矢量（陆地、海洋、河流、湖泊） | 全球 | SHP、GeoJSON、GeoPackage、SQLite | 公有领域 | [naturalearthdata.com](https://www.naturalearthdata.com) | 免费 |
+| 栅格数据（晕渲、水深、土地覆盖） | 全球 | TIFF | 公有领域 | [naturalearthdata.com](https://www.naturalearthdata.com) | 免费 |
+| Natural Earth via npm（矢量瓦片） | 全球 | TopoJSON、GeoJSON | 公有领域 | [github.com/nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector) | 免费 |
 
 ## GADM
 
-Database of Global Administrative Areas providing boundaries for all countries and subdivisions.
+全球行政区域数据库，提供所有国家及其行政区划的边界数据。
 
-| Dataset | Coverage | Format | License | URL | Label |
-|---------|----------|--------|---------|-----|-------|
-| GADM v4.1 | Global (400k+ areas) | SHP, GeoJSON, GPKG, KMZ, R (sp/sf) | Academic/Non-commercial only | [gadm.org](https://gadm.org) | Free (non-commercial) |
-| GADM via GEE | Global | FeatureCollection | Academic/Non-commercial | [GEE Catalog](https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level0) | Free |
+| 数据集 | 覆盖范围 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|--------|-----|------|
+| GADM v4.1 | 全球（40 万+ 区域） | SHP、GeoJSON、GPKG、KMZ、R (sp/sf) | 仅学术/非商业用途 | [gadm.org](https://gadm.org) | 免费（非商业） |
+| GADM via GEE | 全球 | FeatureCollection | 学术/非商业 | [GEE Catalog](https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level0) | 免费 |
 
-## Google & Microsoft Open Building Footprints
+## Google 和 Microsoft 开放建筑轮廓
 
-Global-scale building footprint datasets derived from satellite imagery using deep learning.
+利用深度学习从卫星影像中提取的全球规模建筑轮廓数据集。
 
-| Dataset | Coverage | Count | Format | License | URL | Label |
-|---------|----------|-------|--------|---------|-----|-------|
-| Google Open Buildings v3 | Africa, South/SE Asia, Latin America | 1.8B+ buildings | CSV, GeoJSON | CC BY 4.0 | [sites.research.google/open-buildings](https://sites.research.google/open-buildings/) | Free / SOTA |
-| Microsoft Global ML Building Footprints | Global (190+ countries) | 1.2B+ buildings | ODbL | [github.com/microsoft/GlobalMLBuildingFootprints](https://github.com/microsoft/GlobalMLBuildingFootprints) | Free / SOTA |
-| Overture Buildings (merged) | Global | 2.3B+ buildings | ODbL + CDLA | [overturemaps.org](https://overturemaps.org) | Free / SOTA |
-| Google-Microsoft-OSM Combined (via Vida) | Global | 2.5B+ | GeoParquet, PMTiles | Mixed | [source.coop](https://source.coop) | Free / SOTA |
+| 数据集 | 覆盖范围 | 数量 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|------|--------|-----|------|
+| Google Open Buildings v3 | 非洲、南亚/东南亚、拉丁美洲 | 18 亿+ 建筑 | CSV、GeoJSON | CC BY 4.0 | [sites.research.google/open-buildings](https://sites.research.google/open-buildings/) | 免费 / 前沿 |
+| Microsoft Global ML Building Footprints | 全球（190+ 国家） | 12 亿+ 建筑 | ODbL | [github.com/microsoft/GlobalMLBuildingFootprints](https://github.com/microsoft/GlobalMLBuildingFootprints) | 免费 / 前沿 |
+| Overture Buildings（合并版） | 全球 | 23 亿+ 建筑 | ODbL + CDLA | [overturemaps.org](https://overturemaps.org) | 免费 / 前沿 |
+| Google-Microsoft-OSM 合并版（via Vida） | 全球 | 25 亿+ | GeoParquet、PMTiles | 混合 | [source.coop](https://source.coop) | 免费 / 前沿 |
 
-## Government Open Data Portals
+## 政府开放数据门户
 
-Official government sources for authoritative, high-quality vector datasets.
+权威的高质量官方政府矢量数据源。
 
-| Dataset | Coverage | Format | License | URL | Label |
-|---------|----------|--------|---------|-----|-------|
-| US Census TIGER/Line | USA (roads, rails, water, boundaries) | SHP, GeoJSON | Public Domain | [census.gov/geographies](https://www.census.gov/geographies) | Free |
-| Ordnance Survey Open Data | UK (roads, buildings, terrain) | GeoPackage, SHP, GML | OGL v3 | [osdatahub.os.uk](https://osdatahub.os.uk) | Free |
-| data.gouv.fr (IGN) | France (admin, cadastre, addresses) | SHP, GeoJSON, GeoPackage | Open License 2.0 | [data.gouv.fr](https://www.data.gouv.fr) | Free |
-| GeoBasis-DE (BKG) | Germany (admin, roads, buildings) | SHP, GML, GeoPackage | dl-de/by-2-0 | [gdz.bkg.bund.de](https://gdz.bkg.bund.de) | Free |
-| Statistics Canada Boundary Files | Canada (provinces, census tracts) | SHP | Open Government License | [statcan.gc.ca](https://www12.statcan.gc.ca) | Free |
-| ABS ASGS | Australia (statistical areas, LGAs) | SHP, GeoJSON, GeoPackage | CC BY 4.0 | [abs.gov.au](https://www.abs.gov.au) | Free |
-| Japan GSI Vector Tiles | Japan (buildings, roads, terrain) | GeoJSON, Vector Tiles | CC BY 4.0 | [gsi.go.jp](https://www.gsi.go.jp) | Free |
-| Kadaster PDOK | Netherlands (BAG buildings, addresses) | GeoJSON, GeoPackage, WFS | Public Domain | [pdok.nl](https://www.pdok.nl) | Free |
-| EU INSPIRE Geoportal | EU member states | GML, GeoJSON (WFS) | Varies | [inspire-geoportal.ec.europa.eu](https://inspire-geoportal.ec.europa.eu) | Free |
+| 数据集 | 覆盖范围 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|--------|-----|------|
+| US Census TIGER/Line | 美国（道路、铁路、水系、边界） | SHP、GeoJSON | 公有领域 | [census.gov/geographies](https://www.census.gov/geographies) | 免费 |
+| Ordnance Survey Open Data | 英国（道路、建筑、地形） | GeoPackage、SHP、GML | OGL v3 | [osdatahub.os.uk](https://osdatahub.os.uk) | 免费 |
+| data.gouv.fr (IGN) | 法国（行政、地籍、地址） | SHP、GeoJSON、GeoPackage | Open License 2.0 | [data.gouv.fr](https://www.data.gouv.fr) | 免费 |
+| GeoBasis-DE (BKG) | 德国（行政、道路、建筑） | SHP、GML、GeoPackage | dl-de/by-2-0 | [gdz.bkg.bund.de](https://gdz.bkg.bund.de) | 免费 |
+| Statistics Canada Boundary Files | 加拿大（省、普查区） | SHP | Open Government License | [statcan.gc.ca](https://www12.statcan.gc.ca) | 免费 |
+| ABS ASGS | 澳大利亚（统计区、地方政府区） | SHP、GeoJSON、GeoPackage | CC BY 4.0 | [abs.gov.au](https://www.abs.gov.au) | 免费 |
+| Japan GSI Vector Tiles | 日本（建筑、道路、地形） | GeoJSON、Vector Tiles | CC BY 4.0 | [gsi.go.jp](https://www.gsi.go.jp) | 免费 |
+| Kadaster PDOK | 荷兰（BAG 建筑、地址） | GeoJSON、GeoPackage、WFS | 公有领域 | [pdok.nl](https://www.pdok.nl) | 免费 |
+| EU INSPIRE Geoportal | 欧盟成员国 | GML、GeoJSON (WFS) | 各异 | [inspire-geoportal.ec.europa.eu](https://inspire-geoportal.ec.europa.eu) | 免费 |
 
-## Thematic Datasets
+## 专题数据集
 
-Specialized vector datasets organized by theme.
+按主题组织的专业矢量数据集。
 
-### Transport
+### 交通运输
 
-| Dataset | Coverage | Format | License | URL | Label |
-|---------|----------|--------|---------|-----|-------|
-| Global Roads (gROADS) | Global | SHP | Open | [SEDAC](https://sedac.ciesin.columbia.edu/data/set/groads-global-roads-open-access-v1) | Free |
-| OpenFlights (airports, airlines, routes) | Global (10k+ airports) | CSV | ODbL | [openflights.org](https://openflights.org) | Free |
-| OpenRailwayMap | Global (from OSM) | GeoJSON, via Overpass | ODbL | [openrailwaymap.org](https://www.openrailwaymap.org) | Free |
-| OurAirports | Global (70k+ airports) | CSV | Public Domain | [ourairports.com](https://ourairports.com/data/) | Free |
-| Global Shipping Routes (MarineTraffic) | Global | AIS data | Commercial | [marinetraffic.com](https://www.marinetraffic.com) | Commercial |
+| 数据集 | 覆盖范围 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|--------|-----|------|
+| Global Roads (gROADS) | 全球 | SHP | 开放 | [SEDAC](https://sedac.ciesin.columbia.edu/data/set/groads-global-roads-open-access-v1) | 免费 |
+| OpenFlights（机场、航空公司、航线） | 全球（1 万+ 机场） | CSV | ODbL | [openflights.org](https://openflights.org) | 免费 |
+| OpenRailwayMap | 全球（来源于 OSM） | GeoJSON、via Overpass | ODbL | [openrailwaymap.org](https://www.openrailwaymap.org) | 免费 |
+| OurAirports | 全球（7 万+ 机场） | CSV | 公有领域 | [ourairports.com](https://ourairports.com/data/) | 免费 |
+| Global Shipping Routes (MarineTraffic) | 全球 | AIS 数据 | 商业 | [marinetraffic.com](https://www.marinetraffic.com) | 商业 |
 
-### Hydrology
+### 水文
 
-| Dataset | Coverage | Format | License | URL | Label |
-|---------|----------|--------|---------|-----|-------|
-| HydroSHEDS v2 | Global | SHP, GeoTIFF, GeoPackage | Free for non-commercial | [hydrosheds.org](https://www.hydrosheds.org) | Free / SOTA |
-| JRC Global Surface Water | Global (1984-2021) | Raster + Vector | Free (Copernicus) | [global-surface-water.appspot.com](https://global-surface-water.appspot.com) | Free |
-| NHD (National Hydrography Dataset) | USA | GDB, SHP | Public Domain | [usgs.gov/nhd](https://www.usgs.gov/national-hydrography/national-hydrography-dataset) | Free |
-| GloFAS (Global Flood Awareness System) | Global | NetCDF, GeoTIFF | Copernicus License | [globalfloods.eu](https://www.globalfloods.eu) | Free |
-| OpenStreetMap Water Features | Global | via Overpass/Geofabrik | ODbL | [overpass-turbo.eu](https://overpass-turbo.eu) | Free |
+| 数据集 | 覆盖范围 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|--------|-----|------|
+| HydroSHEDS v2 | 全球 | SHP、GeoTIFF、GeoPackage | 非商业免费 | [hydrosheds.org](https://www.hydrosheds.org) | 免费 / 前沿 |
+| JRC Global Surface Water | 全球（1984-2021） | 栅格 + 矢量 | 免费（Copernicus） | [global-surface-water.appspot.com](https://global-surface-water.appspot.com) | 免费 |
+| NHD（国家水文数据集） | 美国 | GDB、SHP | 公有领域 | [usgs.gov/nhd](https://www.usgs.gov/national-hydrography/national-hydrography-dataset) | 免费 |
+| GloFAS（全球洪水预警系统） | 全球 | NetCDF、GeoTIFF | Copernicus 许可证 | [globalfloods.eu](https://www.globalfloods.eu) | 免费 |
+| OpenStreetMap 水系要素 | 全球 | via Overpass/Geofabrik | ODbL | [overpass-turbo.eu](https://overpass-turbo.eu) | 免费 |
 
-### Land Use / Land Cover
+### 土地利用 / 土地覆盖
 
-| Dataset | Coverage | Format | License | URL | Label |
-|---------|----------|--------|---------|-----|-------|
-| ESA WorldCover 2021 | Global (10m) | COG | CC BY 4.0 | [worldcover2021.esa.int](https://worldcover2021.esa.int) | Free / SOTA |
-| Dynamic World (Google) | Global (10m, near-real-time) | GeoTIFF (via GEE) | CC BY 4.0 | [dynamicworld.app](https://dynamicworld.app) | Free / SOTA |
-| CORINE Land Cover 2018 | Europe (100m) | SHP, GeoTIFF | Free (Copernicus) | [Copernicus Land Monitoring](https://land.copernicus.eu/pan-european/corine-land-cover) | Free |
-| NLCD 2021 | USA (30m) | GeoTIFF | Public Domain | [mrlc.gov](https://www.mrlc.gov) | Free |
-| GlobeLand30 | Global (30m, 2000/2010/2020) | GeoTIFF | Free (registration) | [globallandcover.com](http://www.globallandcover.com) | Free |
-| ESRI 10m Land Cover | Global (10m, annual) | GeoTIFF | CC BY 4.0 | [livingatlas.arcgis.com](https://livingatlas.arcgis.com/landcover/) | Free |
-| Copernicus Global Land Cover | Global (100m) | GeoTIFF | Copernicus License | [Copernicus Land Monitoring](https://land.copernicus.eu/global/) | Free |
+| 数据集 | 覆盖范围 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|--------|-----|------|
+| ESA WorldCover 2021 | 全球（10m） | COG | CC BY 4.0 | [worldcover2021.esa.int](https://worldcover2021.esa.int) | 免费 / 前沿 |
+| Dynamic World (Google) | 全球（10m，近实时） | GeoTIFF（via GEE） | CC BY 4.0 | [dynamicworld.app](https://dynamicworld.app) | 免费 / 前沿 |
+| CORINE Land Cover 2018 | 欧洲（100m） | SHP、GeoTIFF | 免费（Copernicus） | [Copernicus Land Monitoring](https://land.copernicus.eu/pan-european/corine-land-cover) | 免费 |
+| NLCD 2021 | 美国（30m） | GeoTIFF | 公有领域 | [mrlc.gov](https://www.mrlc.gov) | 免费 |
+| GlobeLand30 | 全球（30m，2000/2010/2020） | GeoTIFF | 免费（需注册） | [globallandcover.com](http://www.globallandcover.com) | 免费 |
+| ESRI 10m Land Cover | 全球（10m，年度） | GeoTIFF | CC BY 4.0 | [livingatlas.arcgis.com](https://livingatlas.arcgis.com/landcover/) | 免费 |
+| Copernicus Global Land Cover | 全球（100m） | GeoTIFF | Copernicus 许可证 | [Copernicus Land Monitoring](https://land.copernicus.eu/global/) | 免费 |
 
-### Population & Socioeconomic
+### 人口与社会经济
 
-| Dataset | Coverage | Format | License | URL | Label |
-|---------|----------|--------|---------|-----|-------|
-| WorldPop | Global (100m-1km) | GeoTIFF | CC BY 4.0 | [worldpop.org](https://www.worldpop.org) | Free |
-| Meta High Resolution Settlement Layer | Global (30m) | GeoTIFF, CSV | CC BY 4.0 | [data.humdata.org](https://data.humdata.org/organization/facebook) | Free / SOTA |
-| GPW v4 (Gridded Population of the World) | Global (~1km) | GeoTIFF, NetCDF | CC BY 4.0 | [SEDAC](https://sedac.ciesin.columbia.edu/data/collection/gpw-v4) | Free |
-| GHS-POP (Global Human Settlement) | Global (100m-1km) | GeoTIFF | CC BY 4.0 | [ghsl.jrc.ec.europa.eu](https://ghsl.jrc.ec.europa.eu) | Free |
+| 数据集 | 覆盖范围 | 格式 | 许可证 | URL | 标签 |
+|--------|----------|------|--------|-----|------|
+| WorldPop | 全球（100m-1km） | GeoTIFF | CC BY 4.0 | [worldpop.org](https://www.worldpop.org) | 免费 |
+| Meta High Resolution Settlement Layer | 全球（30m） | GeoTIFF、CSV | CC BY 4.0 | [data.humdata.org](https://data.humdata.org/organization/facebook) | 免费 / 前沿 |
+| GPW v4（全球人口网格） | 全球（~1km） | GeoTIFF、NetCDF | CC BY 4.0 | [SEDAC](https://sedac.ciesin.columbia.edu/data/collection/gpw-v4) | 免费 |
+| GHS-POP（全球人类聚落） | 全球（100m-1km） | GeoTIFF | CC BY 4.0 | [ghsl.jrc.ec.europa.eu](https://ghsl.jrc.ec.europa.eu) | 免费 |

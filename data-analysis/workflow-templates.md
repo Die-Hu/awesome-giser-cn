@@ -1,450 +1,450 @@
-# Workflow Templates
+# 工作流模板
 
-> Five end-to-end geospatial analysis workflow templates. Each includes a clear objective, required data, step-by-step process, recommended tools, expected outputs, and a text-based flowchart. Adapt these to your specific study area and data.
+> 五个端到端的地理空间分析工作流模板。每个包含明确的目标、所需数据、分步流程、推荐工具、预期输出和文本流程图。请根据你的具体研究区域和数据进行调整。
 
-> **Quick Picks**
-> - **Planning a new facility:** Site Suitability Analysis (AHP + weighted overlay)
-> - **Monitoring land change:** Land Use Change Detection (post-classification comparison)
-> - **Measuring service coverage:** Accessibility Analysis (isochrones + 2SFCA)
-> - **Environmental review:** Environmental Impact Assessment (buffer + overlay)
-> - **Urban climate study:** Urban Heat Island Analysis (LST + hot spots)
-
----
-
-## Table of Contents
-
-- [Site Suitability Analysis](#site-suitability-analysis)
-- [Land Use Change Detection](#land-use-change-detection)
-- [Accessibility Analysis](#accessibility-analysis)
-- [Environmental Impact Assessment](#environmental-impact-assessment)
-- [Urban Heat Island Analysis](#urban-heat-island-analysis)
+> **快速推荐**
+> - **规划新设施：** 场地适宜性分析（AHP + 加权叠加）
+> - **监测土地变化：** 土地利用变化检测（分类后比较）
+> - **衡量服务覆盖：** 可达性分析（等时圈 + 2SFCA）
+> - **环境评审：** 环境影响评价（缓冲 + 叠加）
+> - **城市气候研究：** 城市热岛分析（LST + 热点）
 
 ---
 
-## Site Suitability Analysis
+## 目录
 
-### Objective
+- [场地适宜性分析](#场地适宜性分析)
+- [土地利用变化检测](#土地利用变化检测)
+- [可达性分析](#可达性分析)
+- [环境影响评价](#环境影响评价)
+- [城市热岛分析](#城市热岛分析)
 
-Identify the most suitable locations for a facility (e.g., solar farm, school, warehouse, wind turbine) based on multiple weighted criteria.
+---
 
-### Data Required
+## 场地适宜性分析
 
-| Data | Purpose | Example Source |
+### 目标
+
+基于多个加权标准，识别设施（如太阳能电站、学校、仓库、风力发电机）的最适宜位置。
+
+### 所需数据
+
+| 数据 | 用途 | 示例来源 |
 |---|---|---|
-| DEM (Digital Elevation Model) | Slope, aspect, elevation constraints | SRTM, ASTER GDEM, national LiDAR |
-| Land use / land cover | Exclude unsuitable areas (water, forest, urban) | CORINE, NLCD, local planning data |
-| Road network | Proximity to transport | OpenStreetMap, national road database |
-| Utility infrastructure | Proximity to power lines, water supply | Local utility provider |
-| Protected areas | Exclusion zones | WDPA, national environment agency |
-| Soil type / geology | Foundation suitability, permeability | National soil survey |
-| Population / demand data | Proximity to demand centers | Census, WorldPop |
+| DEM（数字高程模型） | 坡度、坡向、高程约束 | SRTM、ASTER GDEM、国家 LiDAR |
+| 土地利用/土地覆盖 | 排除不适宜区域（水体、森林、城区） | CORINE、NLCD、地方规划数据 |
+| 道路网络 | 交通邻近性 | OpenStreetMap、国家路网数据库 |
+| 基础设施 | 电力线、供水邻近性 | 地方公用事业提供商 |
+| 保护区 | 排除区域 | WDPA、国家环保部门 |
+| 土壤类型/地质 | 地基适宜性、渗透性 | 国家土壤调查 |
+| 人口/需求数据 | 需求中心邻近性 | 人口普查、WorldPop |
 
-**Data Portals:** [SRTM (USGS EarthExplorer)](https://earthexplorer.usgs.gov/), [CORINE (Copernicus)](https://land.copernicus.eu/pan-european/corine-land-cover), [NLCD (MRLC)](https://www.mrlc.gov/), [OpenStreetMap (Geofabrik)](https://download.geofabrik.de/), [WDPA (protectedplanet.net)](https://www.protectedplanet.net/), [WorldPop](https://www.worldpop.org/)
+**数据门户：** [SRTM (USGS EarthExplorer)](https://earthexplorer.usgs.gov/)、[CORINE (Copernicus)](https://land.copernicus.eu/pan-european/corine-land-cover)、[NLCD (MRLC)](https://www.mrlc.gov/)、[OpenStreetMap (Geofabrik)](https://download.geofabrik.de/)、[WDPA (protectedplanet.net)](https://www.protectedplanet.net/)、[WorldPop](https://www.worldpop.org/)
 
-### Steps
+### 步骤
 
-1. **Define criteria** — List all factors, classify as constraints (binary: suitable/unsuitable) or factors (continuous: more/less suitable).
-2. **Acquire and preprocess data** — Download, clip to study area, unify CRS, resample rasters to common resolution.
-3. **Create constraint layers** — Binary masks (1 = suitable, 0 = excluded). Examples: slope < 15 degrees, not in protected area, not on water.
-4. **Create factor layers** — Normalize each factor to a 0-1 scale (or 1-10). Examples: distance to road (closer = higher score), solar irradiance (higher = higher score).
-5. **Assign weights** — Use AHP (Analytic Hierarchy Process), Delphi method, or expert judgment. Weights must sum to 1.0.
-6. **Weighted overlay** — Multiply each factor by its weight, sum all factors, apply constraints as a final mask.
-7. **Classify suitability** — Divide the result into classes (e.g., high / moderate / low / unsuitable) using natural breaks or equal intervals.
-8. **Sensitivity analysis** — Vary the weights by +/- 10% and check if the top-ranked areas change.
-9. **Validate** — Compare results with known suitable sites, field verification, or expert review.
-10. **Report** — Map of suitability classes, area statistics, methodology description.
+1. **定义标准** — 列出所有因素，分为约束条件（二值：适宜/不适宜）和因子（连续：更适宜/较不适宜）。
+2. **获取和预处理数据** — 下载、裁剪到研究区域、统一 CRS、重采样栅格到统一分辨率。
+3. **创建约束图层** — 二值掩模（1 = 适宜，0 = 排除）。例如：坡度 < 15 度、不在保护区内、不在水体上。
+4. **创建因子图层** — 将每个因子归一化到 0-1（或 1-10）。例如：到道路距离（越近分数越高）、太阳辐照度（越高分数越高）。
+5. **分配权重** — 使用 AHP（层次分析法）、德尔菲法或专家判断。权重之和必须为 1.0。
+6. **加权叠加** — 将每个因子乘以权重，求和所有因子，将约束条件作为最终掩模应用。
+7. **适宜性分类** — 使用自然断点或等间隔将结果划分为类别（如高/中/低/不适宜）。
+8. **敏感性分析** — 将权重变化 +/- 10%，检查排名靠前的区域是否变化。
+9. **验证** — 与已知适宜地点对比、实地验证或专家评审。
+10. **报告** — 适宜性等级地图、面积统计、方法描述。
 
-### Tools
+### 工具
 
-| Step | Python | R | Desktop GIS |
+| 步骤 | Python | R | 桌面 GIS |
 |---|---|---|---|
-| Data preprocessing | GeoPandas, Rasterio | sf, terra | QGIS, ArcGIS |
-| Distance calculation | `scipy.ndimage.distance_transform_edt` | `terra::distance()` | Proximity (raster) |
-| Normalization | NumPy, Rasterio | terra | Raster Calculator |
-| AHP weights | `ahpy` package | `ahpsurvey` package | Manual / Excel |
-| Weighted overlay | NumPy array math | terra | Weighted Overlay tool |
-| Classification | NumPy `digitize` | `terra::classify()` | Reclassify |
+| 数据预处理 | GeoPandas、Rasterio | sf、terra | QGIS、ArcGIS |
+| 距离计算 | `scipy.ndimage.distance_transform_edt` | `terra::distance()` | Proximity（栅格） |
+| 归一化 | NumPy、Rasterio | terra | 栅格计算器 |
+| AHP 权重 | `ahpy` 包 | `ahpsurvey` 包 | 手动 / Excel |
+| 加权叠加 | NumPy 数组运算 | terra | 加权叠加工具 |
+| 分类 | NumPy `digitize` | `terra::classify()` | 重分类 |
 
-### Expected Output
+### 预期输出
 
-- Suitability raster (classified GeoTIFF)
-- Suitability map (publication-ready)
-- Statistics table: area per class, top-N candidate sites
-- Sensitivity analysis summary
-- Methodology report
+- 适宜性栅格（分级 GeoTIFF）
+- 适宜性地图（出版级）
+- 统计表：各等级面积、Top-N 候选地点
+- 敏感性分析摘要
+- 方法报告
 
-### Flowchart
+### 流程图
 
 ```
-[Define Criteria]
+[定义标准]
        |
        v
-[Acquire Data] --> [Clip & Reproject] --> [Unify Resolution]
+[获取数据] --> [裁剪与重投影] --> [统一分辨率]
        |
        +----------+----------+
        |          |          |
        v          v          v
-  [Constraint  [Factor    [Factor
-   Layers]     Layer 1]   Layer 2]  ...
-   (binary)    (0-1)      (0-1)
+  [约束条件    [因子       [因子
+   图层]      图层 1]     图层 2]  ...
+   (二值)     (0-1)       (0-1)
        |          |          |
        |          +----+-----+
        |               |
        |               v
-       |        [Assign Weights (AHP)]
+       |        [分配权重 (AHP)]
        |               |
        |               v
-       |        [Weighted Sum]
+       |        [加权求和]
        |               |
        +--------->+<---+
                   |
                   v
-         [Apply Constraint Mask]
+         [应用约束掩模]
                   |
                   v
-         [Classify Suitability]
+         [适宜性分类]
                   |
                   v
-      [Sensitivity Analysis]
+      [敏感性分析]
                   |
                   v
-         [Validate & Report]
+         [验证与报告]
 ```
 
 ---
 
-## Land Use Change Detection
+## 土地利用变化检测
 
-### Objective
+### 目标
 
-Detect and quantify changes in land use / land cover between two or more time periods using satellite imagery.
+使用卫星影像检测和量化两个或多个时间段之间的土地利用/土地覆盖变化。
 
-### Data Required
+### 所需数据
 
-| Data | Purpose | Example Source |
+| 数据 | 用途 | 示例来源 |
 |---|---|---|
-| Satellite imagery (T1) | Baseline land cover | Sentinel-2, Landsat, NAIP |
-| Satellite imagery (T2) | Current land cover | Same sensor as T1 (for consistency) |
-| Training samples (T1 & T2) | Supervised classification | Field data, image interpretation, existing maps |
-| Administrative boundaries | Reporting units | National boundary dataset |
-| Reference change data | Validation | High-resolution imagery, field surveys |
+| 卫星影像 (T1) | 基期土地覆盖 | Sentinel-2、Landsat、NAIP |
+| 卫星影像 (T2) | 当前土地覆盖 | 与 T1 相同传感器（保持一致性） |
+| 训练样本 (T1 和 T2) | 监督分类 | 实地数据、影像判读、已有地图 |
+| 行政边界 | 报告单元 | 国家边界数据集 |
+| 参考变化数据 | 验证 | 高分辨率影像、实地调查 |
 
-### Steps
+### 步骤
 
-1. **Image selection** — Choose images from the same season (to minimize phenological differences), same sensor, low cloud cover.
-2. **Preprocessing** — Atmospheric correction (to surface reflectance), cloud masking, co-registration.
-3. **Classification (T1)** — Supervised classification of the baseline image using training samples.
-4. **Classification (T2)** — Supervised classification of the current image using training samples.
-5. **Accuracy assessment** — Validate each classification independently (confusion matrix, kappa).
-6. **Post-classification comparison** — Create a change matrix by cross-tabulating T1 and T2 classifications.
-7. **Change map** — Visualize "from-to" transitions (e.g., Forest -> Urban, Cropland -> Forest).
-8. **Area calculation** — Compute area per class and per transition, apply bias-adjusted area estimation if needed.
-9. **Statistical summary** — Change matrix table, area per transition, annual rate of change.
-10. **Report** — Maps (T1 classified, T2 classified, change), tables, methodology.
+1. **影像选择** — 选择同一季节的影像（以最小化物候差异）、同一传感器、低云量。
+2. **预处理** — 大气校正（到地表反射率）、云掩模、配准。
+3. **分类 (T1)** — 使用训练样本对基期影像进行监督分类。
+4. **分类 (T2)** — 使用训练样本对当前影像进行监督分类。
+5. **精度评估** — 独立验证每个分类（混淆矩阵、Kappa）。
+6. **分类后比较** — 通过交叉制表 T1 和 T2 分类创建变化矩阵。
+7. **变化图** — 可视化"从-到"转换（例如森林 -> 城区、耕地 -> 森林）。
+8. **面积计算** — 计算各类别和各转换的面积，必要时应用偏差校正面积估计。
+9. **统计摘要** — 变化矩阵表、各转换面积、年变化率。
+10. **报告** — 地图（T1 分类、T2 分类、变化）、表格、方法。
 
-### Tools
+### 工具
 
-| Step | Python | R | Desktop GIS / Cloud |
+| 步骤 | Python | R | 桌面 GIS / 云端 |
 |---|---|---|---|
-| Image download | `sentinelsat`, `landsatxplore`, `pystac` | `sen2r`, `getSpatialData` | Copernicus Hub, EarthExplorer |
-| Preprocessing | Rasterio, `sen2cor` | `terra`, `sen2r` | SNAP, QGIS SCP |
-| Classification | scikit-learn, XGBoost | `caret`, `randomForest` | QGIS SCP, ArcGIS |
-| Change detection | NumPy, Rasterio | terra | GEE, QGIS |
-| Area estimation | `mapbiomas` methods, NumPy | `terra::freq()` | Manual |
+| 影像下载 | `sentinelsat`、`landsatxplore`、`pystac` | `sen2r`、`getSpatialData` | Copernicus Hub、EarthExplorer |
+| 预处理 | Rasterio、`sen2cor` | `terra`、`sen2r` | SNAP、QGIS SCP |
+| 分类 | scikit-learn、XGBoost | `caret`、`randomForest` | QGIS SCP、ArcGIS |
+| 变化检测 | NumPy、Rasterio | terra | GEE、QGIS |
+| 面积估计 | `mapbiomas` 方法、NumPy | `terra::freq()` | 手动 |
 
-### Expected Output
+### 预期输出
 
-- Classified maps for T1 and T2
-- Change detection map (from-to classes)
-- Change matrix (cross-tabulation table)
-- Area statistics per transition (in hectares/km2)
-- Accuracy assessment reports for each date
+- T1 和 T2 的分类地图
+- 变化检测图（从-到类别）
+- 变化矩阵（交叉制表）
+- 各转换的面积统计（公顷/平方千米）
+- 各日期的精度评估报告
 
-### Flowchart
+### 流程图
 
 ```
-[Image T1]              [Image T2]
+[影像 T1]              [影像 T2]
     |                       |
     v                       v
-[Preprocess]           [Preprocess]
+[预处理]               [预处理]
     |                       |
     v                       v
-[Classify]             [Classify]
+[分类]                 [分类]
     |                       |
     v                       v
-[Validate]             [Validate]
+[验证]                 [验证]
     |                       |
     +-----------+-----------+
                 |
                 v
-    [Post-Classification Comparison]
+    [分类后比较]
                 |
                 v
-         [Change Matrix]
+         [变化矩阵]
                 |
                 v
-    [Area Estimation & Statistics]
+    [面积估计与统计]
                 |
                 v
-      [Change Map & Report]
+      [变化图与报告]
 ```
 
 ---
 
-## Accessibility Analysis
+## 可达性分析
 
-### Objective
+### 目标
 
-Measure how accessible a service or facility is to the surrounding population, using travel time, distance, or cost as the metric.
+使用出行时间、距离或成本作为指标，衡量服务或设施对周边人口的可达程度。
 
-### Data Required
+### 所需数据
 
-| Data | Purpose | Example Source |
+| 数据 | 用途 | 示例来源 |
 |---|---|---|
-| Road network | Travel routes and speeds | OpenStreetMap (via OSMnx), HERE, TomTom |
-| Facility locations | Destinations (hospitals, schools, etc.) | Government open data, POI databases |
-| Population data | Demand / catchment | WorldPop, census, GHSL |
-| Administrative boundaries | Reporting units | National boundary dataset |
-| Public transit routes (optional) | Multi-modal analysis | GTFS feeds, local transit authority |
-| Elevation data (optional) | Walking/cycling impedance | SRTM, national LiDAR |
+| 道路网络 | 出行路线和速度 | OpenStreetMap（通过 OSMnx）、HERE、TomTom |
+| 设施位置 | 目的地（医院、学校等） | 政府开放数据、POI 数据库 |
+| 人口数据 | 需求/服务区 | WorldPop、人口普查、GHSL |
+| 行政边界 | 报告单元 | 国家边界数据集 |
+| 公共交通线路（可选） | 多模式分析 | GTFS 数据、地方交通部门 |
+| 高程数据（可选） | 步行/骑行阻力 | SRTM、国家 LiDAR |
 
-### Steps
+### 步骤
 
-1. **Define the service and metric** — What facility? What travel mode? What metric (time, distance, cost)?
-2. **Build the network** — Download or prepare the road/transit network as a graph.
-3. **Assign travel speeds** — Based on road type, surface, speed limits, or time-of-day (for transit).
-4. **Calculate isochrones** — From each facility, compute travel-time zones (e.g., 5, 10, 15, 30 minutes).
-5. **Calculate OD matrix** — Origin-destination travel times from population points/centroids to nearest facility.
-6. **Compute accessibility indicators:**
-   - Travel time to nearest facility
-   - Number of facilities within a threshold time
-   - Gravity-based accessibility (weighted by facility capacity and distance decay)
-   - Two-step floating catchment area (2SFCA)
-7. **Map results** — Choropleth of accessibility by area, isochrone overlay.
-8. **Identify gaps** — Areas with low accessibility (underserved populations).
-9. **Scenario analysis** — Test impact of adding a new facility at candidate locations.
-10. **Report** — Accessibility maps, statistics per administrative unit, gap analysis.
+1. **定义服务和指标** — 什么设施？什么出行方式？什么指标（时间、距离、成本）？
+2. **构建网络** — 下载或准备道路/交通网络作为图。
+3. **分配出行速度** — 基于道路类型、路面、限速或时刻表（交通）。
+4. **计算等时圈** — 从每个设施计算出行时间区（例如 5、10、15、30 分钟）。
+5. **计算 OD 矩阵** — 从人口点/质心到最近设施的起终点出行时间。
+6. **计算可达性指标：**
+   - 到最近设施的出行时间
+   - 阈值时间内的设施数量
+   - 基于重力模型的可达性（按设施容量和距离衰减加权）
+   - 两步浮动搜索区方法 (2SFCA)
+7. **制图** — 按区域的可达性分级统计图、等时圈叠加。
+8. **识别差距** — 低可达性区域（服务不足人群）。
+9. **情景分析** — 测试在候选位置添加新设施的影响。
+10. **报告** — 可达性地图、各行政单元的统计、差距分析。
 
-### Tools
+### 工具
 
-| Step | Python | R | Desktop GIS |
+| 步骤 | Python | R | 桌面 GIS |
 |---|---|---|---|
-| Network download | `osmnx` | `osmdata` | OSM download plugin |
-| Network analysis | `osmnx`, `networkx`, `pandana` | `sfnetworks`, `dodgr` | QGIS Network Analysis, pgRouting |
-| Isochrones | `osmnx.isochrone`, Valhalla API | `osrm`, `opentripplanner` | ORS Tools plugin |
-| OD matrix | `pandana`, `r5py` | `r5r`, `accessibility` | OD Cost Matrix (ArcGIS) |
-| 2SFCA | `access` package, custom | `accessibility` package | Custom script |
-| Population overlay | GeoPandas, `rasterstats` | sf, terra | Zonal Statistics |
+| 网络下载 | `osmnx` | `osmdata` | OSM 下载插件 |
+| 网络分析 | `osmnx`、`networkx`、`pandana` | `sfnetworks`、`dodgr` | QGIS 网络分析、pgRouting |
+| 等时圈 | `osmnx.isochrone`、Valhalla API | `osrm`、`opentripplanner` | ORS Tools 插件 |
+| OD 矩阵 | `pandana`、`r5py` | `r5r`、`accessibility` | OD 成本矩阵 (ArcGIS) |
+| 2SFCA | `access` 包、自定义 | `accessibility` 包 | 自定义脚本 |
+| 人口叠加 | GeoPandas、`rasterstats` | sf、terra | 分区统计 |
 
-### Expected Output
+### 预期输出
 
-- Travel time raster or polygon layer
-- Isochrone maps per facility
-- Accessibility score per administrative unit
-- Underserved area identification
-- Scenario comparison (current vs proposed)
+- 出行时间栅格或多边形图层
+- 各设施的等时圈地图
+- 各行政单元的可达性评分
+- 服务不足区域识别
+- 情景对比（现状 vs 方案）
 
-### Flowchart
+### 流程图
 
 ```
-[Facility Locations]     [Road Network]     [Population Data]
+[设施位置]          [道路网络]          [人口数据]
         |                     |                    |
         v                     v                    |
-  [Geocode/Clean]      [Build Graph +              |
-                        Assign Speeds]             |
+  [地理编码/清洗]        [构建图 +                  |
+                        分配速度]                  |
         |                     |                    |
         +----------+----------+                    |
                    |                               |
                    v                               |
-          [Isochrones / OD Matrix]                 |
+          [等时圈 / OD 矩阵]                       |
                    |                               |
                    +-------------------+-----------+
                                        |
                                        v
-                           [Accessibility Indicators]
+                           [可达性指标]
                                        |
                                        v
-                              [Gap Identification]
+                              [差距识别]
                                        |
                                        v
-                          [Scenario Analysis (optional)]
+                          [情景分析（可选）]
                                        |
                                        v
-                              [Map & Report]
+                              [制图与报告]
 ```
 
 ---
 
-## Environmental Impact Assessment
+## 环境影响评价
 
-### Objective
+### 目标
 
-Assess the potential environmental impact of a proposed development (e.g., road, dam, mine, wind farm) on the surrounding landscape, habitats, and resources.
+评估拟议开发项目（如道路、大坝、矿山、风电场）对周边景观、栖息地和资源的潜在环境影响。
 
-### Data Required
+### 所需数据
 
-| Data | Purpose | Example Source |
+| 数据 | 用途 | 示例来源 |
 |---|---|---|
-| Project footprint | Area directly affected | Project design documents (CAD/GIS) |
-| Buffer zones | Area indirectly affected | Regulatory guidelines (e.g., 500m, 1km, 5km) |
-| Land cover / habitat | Habitat loss assessment | Sentinel-2 classification, local habitat map |
-| Protected areas / sensitive sites | Regulatory compliance | WDPA, Ramsar, national parks data |
-| Species occurrence data | Biodiversity impact | GBIF, eBird, national biodiversity databases |
-| Hydrology (rivers, watersheds) | Water impact | HydroSHEDS, national hydrography |
-| Air quality / noise baseline | Pollution impact | Monitoring stations, models |
-| Population / settlements | Social impact | Census, OpenStreetMap |
-| Soil / geology | Erosion, contamination risk | National soil survey |
-| DEM | Visibility, runoff, slope stability | SRTM, LiDAR |
+| 项目占地 | 直接影响区域 | 项目设计文档 (CAD/GIS) |
+| 缓冲区 | 间接影响区域 | 法规指南（如 500m、1km、5km） |
+| 土地覆盖/栖息地 | 栖息地损失评估 | Sentinel-2 分类、地方栖息地地图 |
+| 保护区/敏感区 | 合规性审查 | WDPA、拉姆萨尔、国家公园数据 |
+| 物种分布数据 | 生物多样性影响 | GBIF、eBird、国家生物多样性数据库 |
+| 水文（河流、流域） | 水资源影响 | HydroSHEDS、国家水系 |
+| 空气质量/噪声基线 | 污染影响 | 监测站、模型 |
+| 人口/居民点 | 社会影响 | 人口普查、OpenStreetMap |
+| 土壤/地质 | 侵蚀、污染风险 | 国家土壤调查 |
+| DEM | 可视性、径流、边坡稳定性 | SRTM、LiDAR |
 
-### Steps
+### 步骤
 
-1. **Define the project footprint** — Import or digitize the proposed development boundary.
-2. **Create buffer zones** — Generate buffers at regulatory distances (e.g., 500m, 1km, 5km).
-3. **Baseline mapping** — Map current land cover, habitats, water bodies, settlements within the impact zone.
-4. **Overlay analysis** — Intersect the project footprint and buffers with each environmental layer.
-5. **Habitat impact** — Calculate area of each habitat type affected (direct loss + indirect disturbance).
-6. **Species impact** — Query species occurrence within the impact zone, flag protected/endangered species.
-7. **Hydrological impact** — Identify downstream watersheds, water bodies, and wetlands affected.
-8. **Visual impact** — Viewshed analysis from the project site using the DEM.
-9. **Cumulative impact** — Overlay with existing developments in the area.
-10. **Mitigation mapping** — Identify areas for habitat restoration, buffer planting, wildlife corridors.
-11. **Report** — Impact matrices, maps, quantitative summaries, mitigation recommendations.
+1. **定义项目占地** — 导入或数字化拟议开发边界。
+2. **创建缓冲区** — 按法规距离生成缓冲区（如 500m、1km、5km）。
+3. **基线制图** — 绘制影响区域内当前土地覆盖、栖息地、水体、居民点。
+4. **叠加分析** — 将项目占地和缓冲区与各环境图层相交。
+5. **栖息地影响** — 计算受影响的各栖息地类型面积（直接损失 + 间接扰动）。
+6. **物种影响** — 查询影响区域内的物种分布，标记保护/濒危物种。
+7. **水文影响** — 识别受影响的下游流域、水体和湿地。
+8. **视觉影响** — 使用 DEM 对项目地点进行可视域分析。
+9. **累积影响** — 与区域内现有开发项目叠加。
+10. **缓解制图** — 识别栖息地恢复、缓冲种植、野生动物廊道区域。
+11. **报告** — 影响矩阵、地图、定量摘要、缓解建议。
 
-### Tools
+### 工具
 
-| Step | Python | R | Desktop GIS |
+| 步骤 | Python | R | 桌面 GIS |
 |---|---|---|---|
-| Buffer / overlay | GeoPandas | sf | QGIS, ArcGIS |
-| Habitat mapping | scikit-learn + Rasterio | terra + caret | QGIS SCP |
-| Species query | `pygbif`, custom API | `rgbif` | GBIF web interface |
-| Viewshed | `WhiteboxTools`, GDAL | `terra::viewshed()` | QGIS Sketcher, ArcGIS |
-| Watershed delineation | `pysheds`, WhiteboxTools | `whitebox` (R), `terra` | QGIS, ArcGIS Hydrology |
-| Reporting | Jinja2 + matplotlib | R Markdown | Manual / ArcGIS Layouts |
+| 缓冲/叠加 | GeoPandas | sf | QGIS、ArcGIS |
+| 栖息地制图 | scikit-learn + Rasterio | terra + caret | QGIS SCP |
+| 物种查询 | `pygbif`、自定义 API | `rgbif` | GBIF 网站界面 |
+| 可视域 | `WhiteboxTools`、GDAL | `terra::viewshed()` | QGIS Sketcher、ArcGIS |
+| 流域划分 | `pysheds`、WhiteboxTools | `whitebox` (R)、`terra` | QGIS、ArcGIS Hydrology |
+| 报告 | Jinja2 + matplotlib | R Markdown | 手动 / ArcGIS Layouts |
 
-### Expected Output
+### 预期输出
 
-- Baseline environment maps
-- Impact zone maps (footprint + buffers)
-- Habitat impact table (area per type affected)
-- Species impact list (species within impact zone, conservation status)
-- Viewshed map
-- Hydrological impact map (affected watersheds)
-- Mitigation plan map
-- EIA report with maps, tables, and recommendations
+- 基线环境地图
+- 影响区域地图（占地 + 缓冲区）
+- 栖息地影响表（受影响的各类型面积）
+- 物种影响清单（影响区域内的物种、保护状态）
+- 可视域地图
+- 水文影响地图（受影响流域）
+- 缓解方案地图
+- EIA 报告（含地图、表格和建议）
 
-### Flowchart
+### 流程图
 
 ```
-[Project Footprint]
+[项目占地]
         |
         v
-[Create Buffer Zones: 500m, 1km, 5km]
+[创建缓冲区: 500m, 1km, 5km]
         |
         +---------+---------+---------+---------+
         |         |         |         |         |
         v         v         v         v         v
-   [Habitat]  [Species] [Hydrology] [Visual]  [Social]
-   [Impact]   [Impact]  [Impact]    [Impact]  [Impact]
+   [栖息地]    [物种]    [水文]     [视觉]    [社会]
+   [影响]      [影响]    [影响]     [影响]    [影响]
         |         |         |         |         |
         +---------+---------+---------+---------+
                             |
                             v
-                  [Cumulative Assessment]
+                  [累积评估]
                             |
                             v
-                   [Mitigation Planning]
+                   [缓解规划]
                             |
                             v
-                     [EIA Report]
+                     [EIA 报告]
 ```
 
 ---
 
-## Urban Heat Island Analysis
+## 城市热岛分析
 
-### Objective
+### 目标
 
-Map and analyze the urban heat island (UHI) effect by comparing surface temperatures across urban and rural areas, and identify the land cover and urban form factors that contribute to elevated temperatures.
+通过比较城市和农村地区的地表温度来制图和分析城市热岛 (UHI) 效应，并识别导致温度升高的土地覆盖和城市形态因素。
 
-### Data Required
+### 所需数据
 
-| Data | Purpose | Example Source |
+| 数据 | 用途 | 示例来源 |
 |---|---|---|
-| Thermal imagery | Land surface temperature (LST) | Landsat 8/9 Band 10, MODIS LST, ECOSTRESS |
-| Multispectral imagery | NDVI, NDBI, albedo | Sentinel-2, Landsat |
-| Land cover map | Correlate LST with land cover | CORINE, NLCD, local classification |
-| Building footprints | Urban density, impervious fraction | OpenStreetMap, Microsoft Building Footprints |
-| Street trees / green space | Cooling effect analysis | Local urban forestry data, OpenStreetMap |
-| DEM | Elevation correction | SRTM, LiDAR |
-| Weather station data | Validation, air temperature reference | NOAA, national meteorological service |
-| Census / population | Vulnerability mapping | Census, WorldPop |
+| 热红外影像 | 地表温度 (LST) | Landsat 8/9 Band 10、MODIS LST、ECOSTRESS |
+| 多光谱影像 | NDVI、NDBI、反照率 | Sentinel-2、Landsat |
+| 土地覆盖图 | LST 与土地覆盖关联 | CORINE、NLCD、地方分类 |
+| 建筑物轮廓 | 城市密度、不透水面比例 | OpenStreetMap、Microsoft Building Footprints |
+| 行道树/绿地 | 降温效果分析 | 地方城市林业数据、OpenStreetMap |
+| DEM | 高程校正 | SRTM、LiDAR |
+| 气象站数据 | 验证、气温参考 | NOAA、国家气象部门 |
+| 人口普查/人口 | 脆弱性制图 | 人口普查、WorldPop |
 
-### Steps
+### 步骤
 
-1. **Acquire thermal imagery** — Select cloud-free summer daytime (and optionally nighttime) scenes.
-2. **Calculate LST** — Convert thermal band digital numbers to at-sensor radiance, then to brightness temperature, then to LST using emissivity correction (NDVI-based or land cover-based).
-3. **Calculate urban indices** — NDVI, NDBI, impervious surface fraction, albedo.
-4. **Define urban-rural zones** — Delineate urban core, suburban, and rural reference areas.
-5. **UHI intensity** — Calculate the LST difference between urban and rural zones (by zone, by pixel).
-6. **Correlation analysis** — Correlate LST with NDVI, NDBI, impervious fraction, building density.
-7. **Hot spot analysis** — Apply Getis-Ord Gi* to identify statistically significant thermal hot spots.
-8. **Vulnerability mapping** — Overlay thermal hot spots with vulnerable populations (elderly, low-income).
-9. **Mitigation scenarios** — Model the cooling effect of adding green space or increasing albedo.
-10. **Report** — LST maps, UHI intensity maps, correlation plots, hot spot maps, mitigation recommendations.
+1. **获取热红外影像** — 选择夏季白天（可选夜间）无云场景。
+2. **计算 LST** — 将热波段数字值转换为传感器辐射亮度，再转为亮度温度，然后使用比辐射率校正（基于 NDVI 或土地覆盖）转为 LST。
+3. **计算城市指数** — NDVI、NDBI、不透水面比例、反照率。
+4. **定义城乡区域** — 划分城市核心区、郊区和农村参考区。
+5. **UHI 强度** — 计算城市和农村区域的 LST 差异（按区域、按像素）。
+6. **相关分析** — 分析 LST 与 NDVI、NDBI、不透水面比例、建筑密度的相关性。
+7. **热点分析** — 应用 Getis-Ord Gi* 识别统计显著的热点。
+8. **脆弱性制图** — 将热点与脆弱人群（老年人、低收入群体）叠加。
+9. **缓解情景** — 模拟增加绿地或提高反照率的降温效果。
+10. **报告** — LST 地图、UHI 强度图、相关图、热点图、缓解建议。
 
-### Tools
+### 工具
 
-| Step | Python | R | Desktop GIS / Cloud |
+| 步骤 | Python | R | 桌面 GIS / 云端 |
 |---|---|---|---|
-| LST calculation | Rasterio, NumPy | terra | QGIS, GEE |
-| Index calculation | Rasterio, NumPy | terra | QGIS Raster Calculator |
-| Hot spot analysis | PySAL (esda) | spdep | ArcGIS Hot Spot, GeoDa |
-| Correlation | scipy, statsmodels | stats, cor.test | Excel, R |
-| Visualization | matplotlib, Folium | tmap, ggplot2 | QGIS, ArcGIS |
-| Vulnerability overlay | GeoPandas | sf | QGIS |
+| LST 计算 | Rasterio、NumPy | terra | QGIS、GEE |
+| 指数计算 | Rasterio、NumPy | terra | QGIS 栅格计算器 |
+| 热点分析 | PySAL (esda) | spdep | ArcGIS Hot Spot、GeoDa |
+| 相关分析 | scipy、statsmodels | stats、cor.test | Excel、R |
+| 可视化 | matplotlib、Folium | tmap、ggplot2 | QGIS、ArcGIS |
+| 脆弱性叠加 | GeoPandas | sf | QGIS |
 
-### Expected Output
+### 预期输出
 
-- Land surface temperature map
-- UHI intensity map (urban-rural LST difference)
-- Correlation scatter plots (LST vs NDVI, LST vs NDBI)
-- Thermal hot spot map (Gi* results)
-- Vulnerability map (hot spots + population)
-- Mitigation scenario comparison
-- Analysis report with maps, statistics, and recommendations
+- 地表温度图
+- UHI 强度图（城乡 LST 差异）
+- 相关散点图（LST vs NDVI、LST vs NDBI）
+- 热点图（Gi* 结果）
+- 脆弱性地图（热点 + 人口）
+- 缓解情景对比
+- 分析报告（含地图、统计和建议）
 
-### Flowchart
+### 流程图
 
 ```
-[Thermal Imagery]        [Multispectral Imagery]      [Land Cover / Buildings]
+[热红外影像]            [多光谱影像]             [土地覆盖 / 建筑物]
        |                         |                             |
        v                         v                             |
-  [Calculate LST]         [Calculate NDVI,                     |
-                           NDBI, Albedo]                       |
+  [计算 LST]              [计算 NDVI、                          |
+                           NDBI、反照率]                        |
        |                         |                             |
        +------------+------------+-----------------------------+
                     |
                     v
-          [Urban-Rural Zone Definition]
+          [城乡区域定义]
                     |
                     v
-          [UHI Intensity Calculation]
+          [UHI 强度计算]
                     |
           +---------+---------+
           |         |         |
           v         v         v
-   [Correlation] [Hot Spot] [Vulnerability
-    Analysis]    Analysis]   Mapping]
+   [相关性]    [热点]     [脆弱性
+    分析]      分析]      制图]
           |         |         |
           +---------+---------+
                     |
                     v
-          [Mitigation Scenarios]
+          [缓解情景]
                     |
                     v
-              [Report]
+              [报告]
 ```
 
 ---
 
-[Back to Data Analysis](README.md) · [Back to Main README](../README.md)
+[返回数据分析](README.md) · [返回主 README](../README.md)

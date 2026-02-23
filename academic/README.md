@@ -1,37 +1,37 @@
-# 📚 Academic
+# 📚 学术
 
-Resources for GIS researchers, students, and academics — from finding the right journal to successful publication.
+面向 GIS 研究者、学生和学术人员的资源——从找到合适的期刊到成功发表。
 
-This module provides practical guidance for every stage of the academic GIS workflow. Whether you are writing your first conference paper or submitting to a top-tier journal, you will find templates, standards, tool recommendations, and strategic advice to help you publish effectively.
-
----
-
-## Table of Contents
-
-- [GIS Journals Directory](journals-list.md) — Top-tier journals, open access options, conference proceedings, and preprint servers
-- [Writing Templates](writing-templates.md) — Paper structures, methodology templates, LaTeX resources, and reference management
-- [Cartography Standards](cartography-standards.md) — Map elements, CRS guide, color standards, and accessibility guidelines
-- [Research Tools](research-tools.md) — Literature discovery, reference management, collaboration, data sharing, and reproducibility
-- [Submission Guide](submission-guide.md) — Pre-submission checklist, journal selection, cover letters, and reviewer responses
+本模块为 GIS 学术工作流的每个阶段提供实用指导。无论你是在写第一篇会议论文还是投稿顶级期刊，你都能在这里找到模板、标准、工具推荐和策略建议，帮助你高效发表。
 
 ---
 
-## Key Highlights
+## 目录
 
-- **Journal directory** with impact factors, review times, and scope information
-- **Ready-to-use templates** for methodology descriptions, study areas, and cover letters
-- **Cartography standards** aligned with ICA and journal requirements
-- **Reproducibility toolkit** covering Binder, Docker, and open data platforms
-- **Strategic guidance** on journal selection, reviewer responses, and common pitfalls
+- [GIS 期刊目录](journals-list.md) — 顶级期刊、开放获取选项、会议论文集和预印本服务器
+- [写作模板](writing-templates.md) — 论文结构、方法论模板、LaTeX 资源和参考文献管理
+- [制图标准](cartography-standards.md) — 地图元素、CRS 指南、色彩标准和无障碍指南
+- [研究工具](research-tools.md) — 文献发现、参考文献管理、协作、数据共享和可重复性
+- [投稿指南](submission-guide.md) — 投稿前检查清单、期刊选择、求职信和审稿回复
 
 ---
 
-## Quick Navigation
+## 核心亮点
 
-| Stage | Resource | When To Use |
-|-------|----------|------------|
-| Research | [Research Tools](research-tools.md) | Finding papers, managing references, collaborating |
-| Writing | [Writing Templates](writing-templates.md) | Structuring your paper, formatting figures |
-| Maps | [Cartography Standards](cartography-standards.md) | Creating publication-quality maps |
-| Publishing | [GIS Journals Directory](journals-list.md) | Choosing where to submit |
-| Submission | [Submission Guide](submission-guide.md) | Preparing and submitting your manuscript |
+- **期刊目录**含影响因子、审稿时间和范围信息
+- **即用模板**用于方法论描述、研究区域和求职信
+- **制图标准**符合 ICA 和期刊要求
+- **可重复性工具包**涵盖 Binder、Docker 和开放数据平台
+- **策略指导**关于期刊选择、审稿回复和常见陷阱
+
+---
+
+## 快速导航
+
+| 阶段 | 资源 | 适用场景 |
+|------|------|---------|
+| 研究 | [研究工具](research-tools.md) | 查找论文、管理参考文献、协作 |
+| 写作 | [写作模板](writing-templates.md) | 构建论文结构、格式化图表 |
+| 地图 | [制图标准](cartography-standards.md) | 创建出版级地图 |
+| 发表 | [GIS 期刊目录](journals-list.md) | 选择投稿目标 |
+| 投稿 | [投稿指南](submission-guide.md) | 准备和提交稿件 |

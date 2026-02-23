@@ -1,31 +1,31 @@
-# Plugin & Extension Development Prompts
+# 插件与扩展开发提示词
 
-> Prompt templates for developing QGIS plugins, ArcGIS Python toolboxes, Leaflet/MapLibre plugins, CLI tools, and GIS-related VS Code extensions.
+> 用于开发 QGIS 插件、ArcGIS Python 工具箱、Leaflet/MapLibre 插件、CLI 工具和 GIS 相关 VS Code 扩展的提示词模板。
 
-> **Quick Picks**
-> - 🏆 **Most Useful**: [QGIS Processing Algorithm](#prompt-4--qgis-processing-algorithm) — the standard way to add custom tools to QGIS, works in GUI and CLI
-> - 🚀 **Time Saver**: [Python CLI Tool for GIS](#prompt-3--python-cli-tool-for-gis-operations) — turn any GIS script into a polished command-line tool in minutes
-> - 🆕 **Cutting Edge**: [MapLibre GL JS Custom Control](#prompt-3--maplibre-gl-js-custom-control) — build reusable UI controls for modern web maps
-
----
-
-## Table of Contents
-
-- [QGIS Plugin Development](#qgis-plugin-development)
-- [ArcGIS Python Toolbox](#arcgis-python-toolbox)
-- [Leaflet / MapLibre Plugin](#leaflet--maplibre-plugin)
-- [Python CLI Tools](#python-cli-tools)
-- [VS Code Extension for GIS](#vs-code-extension-for-gis)
+> **快速推荐**
+> - :trophy: **最实用**：[QGIS Processing 算法](#提示词-4--qgis-processing-算法) -- 向 QGIS 添加自定义工具的标准方式，支持 GUI 和 CLI
+> - :rocket: **最省时**：[Python CLI GIS 工具](#提示词-3--python-cli-gis-工具) -- 几分钟内将任何 GIS 脚本变成精美的命令行工具
+> - :new: **最前沿**：[MapLibre GL JS 自定义控件](#提示词-3--maplibre-gl-js-自定义控件) -- 为现代 Web 地图构建可复用的 UI 控件
 
 ---
 
-## QGIS Plugin Development
+## 目录
 
-### Prompt 1 — Plugin Scaffolding
+- [QGIS 插件开发](#qgis-插件开发)
+- [ArcGIS Python 工具箱](#arcgis-python-工具箱)
+- [Leaflet / MapLibre 插件](#leaflet--maplibre-插件)
+- [Python CLI 工具](#python-cli-工具)
+- [VS Code GIS 扩展](#vs-code-gis-扩展)
 
-**Context:** You want to create a new QGIS plugin from scratch with proper project structure.
+---
 
-**Template:**
+## QGIS 插件开发
+
+### 提示词 1 -- 插件脚手架
+
+**上下文：** 你想从零开始创建一个具有规范项目结构的 QGIS 插件。
+
+**模板：**
 
 ```
 Create a complete QGIS plugin scaffold for a plugin called "[plugin name]" that [brief description of functionality].
@@ -49,21 +49,21 @@ For metadata.txt, include:
 Also create a Makefile with targets for: compile resources, deploy to QGIS plugin directory, clean, zip for upload.
 ```
 
-**Variables to customize:**
-- Plugin name and description
-- QGIS version target
-- UI elements needed
-- Plugin category and tags
+**需要自定义的变量：**
+- 插件名称和描述
+- QGIS 目标版本
+- 所需 UI 元素
+- 插件分类和标签
 
-**Expected output format:** Multiple files with the complete plugin directory structure.
+**预期输出格式：** 多个文件，包含完整的插件目录结构。
 
 ---
 
-### Prompt 2 — Plugin Feature Implementation
+### 提示词 2 -- 插件功能实现
 
-**Context:** You have an existing QGIS plugin and want to add a specific feature.
+**上下文：** 你有一个现有 QGIS 插件，想添加特定功能。
 
-**Template:**
+**模板：**
 
 ```
 I have a QGIS plugin that [current functionality]. I want to add the following feature:
@@ -85,21 +85,21 @@ Write the implementation including:
 Use QgsProcessingAlgorithm if this would work better as a Processing provider.
 ```
 
-**Variables to customize:**
-- Existing plugin structure
-- Feature description
-- UI requirements
-- Whether to use Processing framework
+**需要自定义的变量：**
+- 现有插件结构
+- 功能描述
+- UI 需求
+- 是否使用 Processing 框架
 
-**Expected output format:** Python code for the new feature, dialog modifications, and tests.
+**预期输出格式：** 新功能的 Python 代码、对话框修改和测试。
 
 ---
 
-### Prompt 3 — Debugging a QGIS Plugin
+### 提示词 3 -- 调试 QGIS 插件
 
-**Context:** Your plugin has a bug and you need help diagnosing and fixing it.
+**上下文：** 你的插件有 bug，需要帮助诊断和修复。
 
-**Template:**
+**模板：**
 
 ```
 My QGIS plugin "[name]" has the following issue:
@@ -125,21 +125,21 @@ Help me:
 5. If it is a common PyQGIS pitfall, explain the underlying API behavior
 ```
 
-**Variables to customize:**
-- Bug description and symptoms
-- Error traceback
-- Relevant code
-- Environment details
+**需要自定义的变量：**
+- Bug 描述和症状
+- 错误追踪信息
+- 相关代码
+- 环境详情
 
-**Expected output format:** Diagnosis, fixed code, and preventive guidance.
+**预期输出格式：** 诊断结果、修复代码和预防指导。
 
 ---
 
-### Prompt 4 — QGIS Processing Algorithm
+### 提示词 4 -- QGIS Processing 算法
 
-**Context:** You want to create a reusable geoprocessing tool that integrates with the QGIS Processing framework. Processing algorithms appear in the toolbox, can be used in graphical models, run from the command line via `qgis_process`, and support batch execution out of the box.
+**上下文：** 你想创建一个可复用的地理处理工具，集成到 QGIS Processing 框架中。Processing 算法显示在工具箱中，可在图形模型中使用，通过 `qgis_process` 从命令行运行，并开箱支持批处理执行。
 
-**Template:**
+**模板：**
 
 ```
 Create a QGIS Processing algorithm (QgsProcessingAlgorithm subclass) for QGIS 3.34+ that
@@ -185,23 +185,23 @@ The algorithm should be installable as a QGIS plugin and also callable via:
   qgis_process run "provider:algorithm_name" -- INPUT_POLYGONS=... INPUT_POINTS=... OUTPUT=...
 ```
 
-**Variables to customize:**
-- Algorithm functionality and parameters
-- Distance decay options
-- Provider group and metadata
-- Test data requirements
+**需要自定义的变量：**
+- 算法功能和参数
+- 距离衰减选项
+- Provider 组和元数据
+- 测试数据需求
 
-**Expected output format:** Complete Processing provider plugin with algorithm, provider class, metadata, and tests.
+**预期输出格式：** 完整的 Processing provider 插件，包含算法、provider 类、元数据和测试。
 
 ---
 
-## ArcGIS Python Toolbox
+## ArcGIS Python 工具箱
 
-### Prompt 1 — Script Tool Scaffolding
+### 提示词 1 -- 脚本工具脚手架
 
-**Context:** You want to create a custom ArcGIS Python Toolbox (.pyt) with one or more script tools.
+**上下文：** 你想创建一个包含一个或多个脚本工具的自定义 ArcGIS Python 工具箱（.pyt）。
 
-**Template:**
+**模板：**
 
 ```
 Create an ArcGIS Python Toolbox (.pyt file) called "[toolbox name]" containing a tool called "[tool name]"
@@ -225,21 +225,21 @@ The tool should:
 Include the item description XML for the tool (summary, usage, parameter descriptions).
 ```
 
-**Variables to customize:**
-- Toolbox and tool names
-- Parameter definitions
-- Processing logic description
-- Background execution support
+**需要自定义的变量：**
+- 工具箱和工具名称
+- 参数定义
+- 处理逻辑描述
+- 后台执行支持
 
-**Expected output format:** Complete .pyt file with Toolbox and Tool classes.
+**预期输出格式：** 完整的 .pyt 文件，包含 Toolbox 和 Tool 类。
 
 ---
 
-### Prompt 2 — Migrating a Model Builder Workflow to Python
+### 提示词 2 -- 将 Model Builder 工作流迁移到 Python
 
-**Context:** You have an existing Model Builder model and want to convert it to a reusable Python script or toolbox.
+**上下文：** 你有一个现有的 Model Builder 模型，想将其转换为可复用的 Python 脚本或工具箱。
 
-**Template:**
+**模板：**
 
 ```
 I have a Model Builder workflow in ArcGIS Pro that does the following steps:
@@ -264,23 +264,23 @@ Add the following improvements over the original model:
 - Add logging to a file
 ```
 
-**Variables to customize:**
-- Model steps with tool names and parameters
-- Input/output parameters
-- Environment settings
-- Preferred output format (script vs toolbox)
+**需要自定义的变量：**
+- 模型步骤及工具名称和参数
+- 输入/输出参数
+- 环境设置
+- 首选输出格式（脚本或工具箱）
 
-**Expected output format:** Python script or .pyt file with improvements.
+**预期输出格式：** 带有改进的 Python 脚本或 .pyt 文件。
 
 ---
 
-## Leaflet / MapLibre Plugin
+## Leaflet / MapLibre 插件
 
-### Prompt 1 — Custom Leaflet Control Plugin
+### 提示词 1 -- 自定义 Leaflet 控件插件
 
-**Context:** You want to create a reusable Leaflet plugin that adds a custom map control.
+**上下文：** 你想创建一个可复用的 Leaflet 插件，添加自定义地图控件。
 
-**Template:**
+**模板：**
 
 ```
 Write a Leaflet plugin (ES module) that adds a [control type, e.g., "coordinate display",
@@ -306,21 +306,21 @@ Also provide:
 - Usage documentation with code examples
 ```
 
-**Variables to customize:**
-- Control type and behavior
-- Configuration options
-- Events emitted
-- Position
+**需要自定义的变量：**
+- 控件类型和行为
+- 配置选项
+- 发出的事件
+- 位置
 
-**Expected output format:** JavaScript plugin file, CSS, TypeScript types, demo page, and package.json.
+**预期输出格式：** JavaScript 插件文件、CSS、TypeScript 类型声明、演示页面和 package.json。
 
 ---
 
-### Prompt 2 — MapLibre Custom Layer Plugin
+### 提示词 2 -- MapLibre 自定义图层插件
 
-**Context:** You want to create a MapLibre GL JS plugin that renders a custom layer type.
+**上下文：** 你想创建一个 MapLibre GL JS 插件，渲染自定义图层类型。
 
-**Template:**
+**模板：**
 
 ```
 Write a MapLibre GL JS plugin that adds a [layer type, e.g., "animated flow lines",
@@ -347,21 +347,21 @@ Features:
 Include a complete working example with sample data.
 ```
 
-**Variables to customize:**
-- Layer type and visual behavior
-- Data source type
-- Configuration options
-- Performance target (max feature count)
+**需要自定义的变量：**
+- 图层类型和视觉行为
+- 数据源类型
+- 配置选项
+- 性能目标（最大要素数量）
 
-**Expected output format:** JavaScript plugin, example HTML page, and sample GeoJSON data.
+**预期输出格式：** JavaScript 插件、示例 HTML 页面和示例 GeoJSON 数据。
 
 ---
 
-### Prompt 3 — MapLibre GL JS Custom Control
+### 提示词 3 -- MapLibre GL JS 自定义控件
 
-**Context:** You want to create a reusable MapLibre GL JS control (TypeScript) that adds spatial analysis or UI functionality to a web map.
+**上下文：** 你想创建一个可复用的 MapLibre GL JS 控件（TypeScript），为 Web 地图添加空间分析或 UI 功能。
 
-**Template:**
+**模板：**
 
 ```
 Write a MapLibre GL JS custom control in TypeScript that implements
@@ -414,23 +414,23 @@ map.on('[control]:complete', (e) => console.log(e.detail));
 ```
 ```
 
-**Variables to customize:**
-- Control type and behavior
-- Events emitted
-- Configuration options
-- MapLibre GL JS version target
+**需要自定义的变量：**
+- 控件类型和行为
+- 发出的事件
+- 配置选项
+- MapLibre GL JS 目标版本
 
-**Expected output format:** TypeScript source, CSS, compiled output, package.json, demo page.
+**预期输出格式：** TypeScript 源码、CSS、编译输出、package.json、演示页面。
 
 ---
 
-## Python CLI Tools
+## Python CLI 工具
 
-### Prompt 3 — Python CLI Tool for GIS Operations
+### 提示词 3 -- Python CLI GIS 工具
 
-**Context:** You have GIS scripts that you run manually and want to turn them into polished, reusable command-line tools with proper argument parsing, help text, and error handling. Click or Typer are the modern Python CLI frameworks.
+**上下文：** 你有一些手动运行的 GIS 脚本，想把它们变成精美、可复用的命令行工具，具有规范的参数解析、帮助文本和错误处理。Click 或 Typer 是现代 Python CLI 框架。
 
-**Template:**
+**模板：**
 
 ```
 Create a Python CLI tool using [Typer (0.9+) / Click (8.1+)] that performs
@@ -485,24 +485,24 @@ Project structure:
 The tool should be installable via: pip install . && [tool-name] --help
 ```
 
-**Variables to customize:**
-- CLI framework (Typer or Click)
-- Tool name and commands
-- GIS operations performed
-- Input/output format options
-- Project structure preferences
+**需要自定义的变量：**
+- CLI 框架（Typer 或 Click）
+- 工具名称和命令
+- GIS 操作内容
+- 输入/输出格式选项
+- 项目结构偏好
 
-**Expected output format:** Complete Python package with CLI, core logic, tests, and pyproject.toml.
+**预期输出格式：** 完整的 Python 包，包含 CLI、核心逻辑、测试和 pyproject.toml。
 
 ---
 
-## VS Code Extension for GIS
+## VS Code GIS 扩展
 
-### Prompt 1 — GIS File Syntax Support
+### 提示词 1 -- GIS 文件语法支持
 
-**Context:** You want to create a VS Code extension that provides syntax highlighting, validation, or previewing for a GIS file format.
+**上下文：** 你想创建一个 VS Code 扩展，为 GIS 文件格式提供语法高亮、验证或预览功能。
 
-**Template:**
+**模板：**
 
 ```
 Create a VS Code extension that provides support for [file format, e.g., SLD / QML / GeoJSON / Mapbox Style JSON].
@@ -527,20 +527,20 @@ Language: TypeScript
 Bundler: esbuild
 ```
 
-**Variables to customize:**
-- Target file format
-- Feature set (syntax, validation, completion, preview)
-- VS Code engine version
+**需要自定义的变量：**
+- 目标文件格式
+- 功能集（语法、验证、补全、预览）
+- VS Code 引擎版本
 
-**Expected output format:** Complete extension project structure with all source files.
+**预期输出格式：** 完整的扩展项目结构，包含所有源文件。
 
 ---
 
-### Prompt 2 — GIS Productivity Extension
+### 提示词 2 -- GIS 生产力扩展
 
-**Context:** You want to build a VS Code extension that helps GIS developers be more productive.
+**上下文：** 你想构建一个 VS Code 扩展来帮助 GIS 开发者提高生产力。
 
-**Template:**
+**模板：**
 
 ```
 Create a VS Code extension called "[name]" that helps GIS developers by providing:
@@ -562,13 +562,13 @@ Use the VS Code Language Server Protocol for hover/completion if needed.
 Include test files using @vscode/test-electron.
 ```
 
-**Variables to customize:**
-- Extension name and feature list
-- Target GIS libraries for documentation
-- Keyboard shortcuts
+**需要自定义的变量：**
+- 扩展名称和功能列表
+- 目标 GIS 库的文档
+- 键盘快捷键
 
-**Expected output format:** TypeScript extension project with all features implemented.
+**预期输出格式：** TypeScript 扩展项目，包含所有功能的实现。
 
 ---
 
-[Back to AI Prompts](README.md) · [Back to Main README](../README.md)
+[返回 AI 提示词](README.md) · [返回主 README](../README.md)

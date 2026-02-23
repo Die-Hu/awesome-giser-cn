@@ -1,42 +1,42 @@
-# Research Tools
+# 研究工具
 
-A curated collection of tools for every stage of the GIS research workflow -- from discovering relevant papers to sharing reproducible results. This guide covers literature search, reference management, collaboration platforms, data sharing, and reproducibility tools.
+GIS 研究工作流各阶段的精选工具集——从发现相关论文到分享可重复的结果。本指南涵盖文献检索、参考文献管理、协作平台、数据共享和可重复性工具。
 
-> **Quick Picks**
-> - **AI-powered literature search:** Elicit or Consensus (answer questions from papers)
-> - **Paper discovery graph:** Connected Papers or Research Rabbit (visual exploration)
-> - **Citation search + API:** Semantic Scholar (free API, TLDR summaries)
-> - **Reference manager:** Zotero + Better BibTeX (free, LaTeX-native)
-> - **Data archival with DOI:** Zenodo (free, GitHub integration)
+> **快速推荐**
+> - **AI 文献检索:** Elicit 或 Consensus（从论文中回答问题）
+> - **论文发现图谱:** Connected Papers 或 Research Rabbit（可视化探索）
+> - **引文搜索 + API:** Semantic Scholar（免费 API，TLDR 摘要）
+> - **参考文献管理:** Zotero + Better BibTeX（免费，LaTeX 原生）
+> - **带 DOI 的数据存档:** Zenodo（免费，GitHub 集成）
 
 ---
 
-## Literature Discovery
+## 文献发现
 
-Finding relevant papers efficiently is the foundation of good research. These tools help you discover, track, and explore the GIS literature.
+高效查找相关论文是优秀研究的基础。这些工具帮助你发现、追踪和探索 GIS 文献。
 
-| Tool | URL | Purpose | Cost |
-|------|-----|---------|------|
-| Google Scholar | https://scholar.google.com | Broad academic search, citation tracking | Free |
-| Semantic Scholar | https://www.semanticscholar.org | AI-powered search, citation context, TLDR | Free |
-| Connected Papers | https://www.connectedpapers.com | Visual graph of related papers | Free (limited) |
-| Lens.org | https://www.lens.org | Scholarly search, patent search, open metadata | Free |
-| Web of Science | https://www.webofscience.com | Citation indexing, journal impact factors | Institutional |
-| Scopus | https://www.scopus.com | Citation database, author profiles | Institutional |
-| Dimensions | https://www.dimensions.ai | Grants + papers + patents linked | Free (limited) |
-| ResearchRabbit | https://www.researchrabbit.ai | AI-assisted paper discovery, alerts | Free |
-| [Elicit](https://elicit.com) | https://elicit.com | AI research assistant, extracts claims from papers | Free (limited) |
-| [Consensus](https://consensus.app) | https://consensus.app | AI-powered answers from academic papers | Free (limited) |
-| [Semantic Scholar API](https://api.semanticscholar.org/) | https://api.semanticscholar.org | Programmatic access to 200M+ papers | Free |
+| 工具 | 网址 | 用途 | 费用 |
+|------|------|------|------|
+| Google Scholar | https://scholar.google.com | 广泛学术搜索，引文追踪 | 免费 |
+| Semantic Scholar | https://www.semanticscholar.org | AI 搜索，引文上下文，TLDR | 免费 |
+| Connected Papers | https://www.connectedpapers.com | 相关论文的可视化图谱 | 免费（有限） |
+| Lens.org | https://www.lens.org | 学术搜索，专利搜索，开放元数据 | 免费 |
+| Web of Science | https://www.webofscience.com | 引文索引，期刊影响因子 | 机构订阅 |
+| Scopus | https://www.scopus.com | 引文数据库，作者档案 | 机构订阅 |
+| Dimensions | https://www.dimensions.ai | 基金+论文+专利关联 | 免费（有限） |
+| ResearchRabbit | https://www.researchrabbit.ai | AI 辅助论文发现，提醒 | 免费 |
+| [Elicit](https://elicit.com) | https://elicit.com | AI 研究助手，从论文中提取观点 | 免费（有限） |
+| [Consensus](https://consensus.app) | https://consensus.app | AI 从学术论文中回答问题 | 免费（有限） |
+| [Semantic Scholar API](https://api.semanticscholar.org/) | https://api.semanticscholar.org | 编程访问 2 亿+论文 | 免费 |
 
-### AI-Powered Research Tools
+### AI 研究工具
 
-- **Elicit**: Ask a research question, get answers synthesized from papers with citations. Useful for literature reviews: "What methods are used for urban heat island detection?"
-- **Consensus**: Similar to Elicit but focused on finding scientific consensus. Good for: "Does NDVI correlate with land surface temperature?"
-- **Semantic Scholar API**: Build custom literature analysis pipelines. Query by keywords, author, venue, citation count.
+- **Elicit**: 提出研究问题，获得从论文中综合的答案和引用。适用于文献综述："城市热岛检测使用了哪些方法？"
+- **Consensus**: 类似 Elicit，但聚焦于寻找科学共识。适用于："NDVI 与地表温度是否相关？"
+- **Semantic Scholar API**: 构建自定义文献分析管线。按关键词、作者、会议、引用次数查询。
 
 ```python
-# Semantic Scholar API example
+# Semantic Scholar API 示例
 import requests
 resp = requests.get("https://api.semanticscholar.org/graph/v1/paper/search",
     params={"query": "GIS spatial autocorrelation urban", "limit": 10,
@@ -44,81 +44,81 @@ resp = requests.get("https://api.semanticscholar.org/graph/v1/paper/search",
 papers = resp.json()["data"]
 ```
 
-### Zotero Plugins for GIS Researchers
+### GIS 研究者的 Zotero 插件
 
-| Plugin | Purpose | Install |
+| 插件 | 用途 | 安装方式 |
 |---|---|---|
-| [Better BibTeX](https://retorque.re/zotero-better-bibtex/) | Auto-generate citation keys, export .bib | Zotero plugin |
-| [Zotero PDF Translate](https://github.com/windingwind/zotero-pdf-translate) | Translate papers in-app (useful for non-English papers) | Zotero plugin |
-| [ZotFile](http://zotfile.com/) | Auto-rename and organize PDF files | Zotero plugin |
-| [Zotero Connector](https://www.zotero.org/download/connectors) | Save papers from browser with one click | Browser extension |
-| [Zotero GPT](https://github.com/MuiseDestiny/zotero-gpt) | AI-powered paper analysis within Zotero | Zotero plugin |
+| [Better BibTeX](https://retorque.re/zotero-better-bibtex/) | 自动生成引用键，导出 .bib | Zotero 插件 |
+| [Zotero PDF Translate](https://github.com/windingwind/zotero-pdf-translate) | 应用内翻译论文（适用于非英文论文） | Zotero 插件 |
+| [ZotFile](http://zotfile.com/) | 自动重命名和组织 PDF 文件 | Zotero 插件 |
+| [Zotero Connector](https://www.zotero.org/download/connectors) | 一键从浏览器保存论文 | 浏览器扩展 |
+| [Zotero GPT](https://github.com/MuiseDestiny/zotero-gpt) | Zotero 内 AI 论文分析 | Zotero 插件 |
 
-### Tips for GIS Literature Search
+### GIS 文献检索技巧
 
-- Combine geographic terms with method terms (e.g., "spatial autocorrelation" + "urban heat island")
-- Use Semantic Scholar's "TLDR" feature to quickly scan relevance
-- Set up Google Scholar alerts for your key research topics
-- Use Connected Papers to find seminal papers and recent developments in a subfield
+- 将地理术语与方法术语结合（如 "spatial autocorrelation" + "urban heat island"）
+- 使用 Semantic Scholar 的 "TLDR" 功能快速扫描相关性
+- 为关键研究主题设置 Google Scholar 提醒
+- 使用 Connected Papers 找到某子领域的开创性论文和最新发展
 
-### Example Search Strategies
+### 搜索策略示例
 
-| Research Topic | Search Terms | Good Journals |
+| 研究主题 | 搜索词 | 推荐期刊 |
 |---|---|---|
-| Urban heat island | "urban heat island" AND ("land surface temperature" OR LST) AND (GIS OR remote sensing) | RSE, Sustainable Cities |
-| Land use change | "land use change" AND ("change detection" OR "post-classification") AND Sentinel-2 | ISPRS, RSE, JAG |
-| Spatial accessibility | "spatial accessibility" AND ("two-step floating catchment" OR isochrone) AND health | IJGIS, Health & Place |
-| Deep learning + RS | "deep learning" AND ("semantic segmentation" OR "object detection") AND "remote sensing" | TGRS, ISPRS, RSE |
+| 城市热岛 | "urban heat island" AND ("land surface temperature" OR LST) AND (GIS OR remote sensing) | RSE, Sustainable Cities |
+| 土地利用变化 | "land use change" AND ("change detection" OR "post-classification") AND Sentinel-2 | ISPRS, RSE, JAG |
+| 空间可达性 | "spatial accessibility" AND ("two-step floating catchment" OR isochrone) AND health | IJGIS, Health & Place |
+| 深度学习+遥感 | "deep learning" AND ("semantic segmentation" OR "object detection") AND "remote sensing" | TGRS, ISPRS, RSE |
 
 ---
 
-## Reference Management
+## 参考文献管理
 
-Organize, annotate, and cite your references efficiently.
+高效组织、标注和引用参考文献。
 
-| Tool | Cost | Best Feature | LaTeX Support | Browser Extension |
-|------|------|-------------|---------------|-------------------|
-| Zotero | Free | Group libraries, Better BibTeX, open source | Excellent (via Better BibTeX) | Yes |
-| Mendeley | Free | PDF annotation, social discovery | Good | Yes |
-| Paperpile | $2.99/mo (academic) | Google Docs native integration | Good | Yes |
-| EndNote | $249.95 (institutional) | Largest journal style library | Good | Yes |
-| JabRef | Free | BibTeX-native, open source | Native | No |
+| 工具 | 费用 | 最佳特性 | LaTeX 支持 | 浏览器扩展 |
+|------|------|---------|-----------|-----------|
+| Zotero | 免费 | 群组库，Better BibTeX，开源 | 优秀（通过 Better BibTeX） | 是 |
+| Mendeley | 免费 | PDF 标注，社交发现 | 良好 | 是 |
+| Paperpile | $2.99/月（学术版） | Google Docs 原生集成 | 良好 | 是 |
+| EndNote | $249.95（机构版） | 最大的期刊样式库 | 良好 | 是 |
+| JabRef | 免费 | BibTeX 原生，开源 | 原生 | 否 |
 
-### Recommended Setup: Zotero + Better BibTeX
+### 推荐设置: Zotero + Better BibTeX
 
-1. Install Zotero (https://www.zotero.org)
-2. Install Better BibTeX plugin (https://retorque.re/zotero-better-bibtex/)
-3. Install Zotero Connector for your browser
-4. Configure citation key format (e.g., `auth.lower + year`)
-5. Set up auto-export of `.bib` file to your project directory
-6. Organize collections by project or paper section
+1. 安装 Zotero (https://www.zotero.org)
+2. 安装 Better BibTeX 插件 (https://retorque.re/zotero-better-bibtex/)
+3. 安装浏览器 Zotero Connector
+4. 配置引用键格式（如 `auth.lower + year`）
+5. 设置自动导出 `.bib` 文件到项目目录
+6. 按项目或论文章节组织集合
 
-### Building a GIS Reference Library
+### 构建 GIS 参考文献库
 
-- Create collections for: Methods, Study Area Background, Data Sources, Comparison Papers
-- Tag papers by methodology: `remote-sensing`, `machine-learning`, `spatial-statistics`, etc.
-- Use Zotero's "Related" feature to link papers comparing similar methods
-- Share group libraries with your lab or co-authors
+- 创建集合：方法、研究区域背景、数据来源、比较论文
+- 按方法论标记论文：`remote-sensing`、`machine-learning`、`spatial-statistics` 等
+- 使用 Zotero 的"相关"功能链接比较类似方法的论文
+- 与实验室或合著者共享群组库
 
 
 ---
 
-## Collaboration
+## 协作
 
-Tools for co-authoring papers, managing projects, and sharing work.
+合著论文、管理项目和共享工作的工具。
 
-| Tool | Purpose | Cost | Best For |
-|------|---------|------|----------|
-| Overleaf | Collaborative LaTeX editing | Free (limited), $15/mo (standard) | LaTeX papers, real-time collaboration |
-| GitHub | Version control, issue tracking | Free | Code + paper (LaTeX), open science |
-| OSF (Open Science Framework) | Project management, preregistration | Free | Full project lifecycle, preprints |
-| Google Docs | Real-time collaborative writing | Free | Early drafts, non-LaTeX workflows |
-| HackMD / CodiMD | Collaborative Markdown editing | Free / self-hosted | Meeting notes, quick drafts |
-| Notion | Project wiki, task tracking | Free (personal) | Lab management, project planning |
+| 工具 | 用途 | 费用 | 最佳适用 |
+|------|------|------|---------|
+| Overleaf | 协作 LaTeX 编辑 | 免费（有限），$15/月（标准版） | LaTeX 论文，实时协作 |
+| GitHub | 版本控制，问题追踪 | 免费 | 代码+论文（LaTeX），开放科学 |
+| OSF（开放科学框架） | 项目管理，预注册 | 免费 | 全项目生命周期，预印本 |
+| Google Docs | 实时协作写作 | 免费 | 早期草稿，非 LaTeX 工作流 |
+| HackMD / CodiMD | 协作 Markdown 编辑 | 免费 / 自托管 | 会议笔记，快速草稿 |
+| Notion | 项目 Wiki，任务追踪 | 免费（个人版） | 实验室管理，项目规划 |
 
-### GitHub for Academic Papers
+### GitHub 用于学术论文
 
-Using Git for paper writing provides version control, collaboration tools, and reproducibility:
+使用 Git 进行论文写作提供版本控制、协作工具和可重复性：
 
 ```
 my-paper/
@@ -130,12 +130,12 @@ my-paper/
   │   ├── analysis.py
   │   └── figures.py
   ├── data/
-  │   └── README.md  (data access instructions)
+  │   └── README.md  (数据获取说明)
   ├── environment.yml
   └── README.md
 ```
 
-### GitHub Actions for LaTeX Compilation
+### GitHub Actions LaTeX 编译
 
 ```yaml
 name: Build LaTeX Paper
@@ -158,62 +158,62 @@ jobs:
 
 ---
 
-## Data Sharing
+## 数据共享
 
-Making your research data accessible is increasingly required by journals and funders.
+使你的研究数据可获取越来越被期刊和资助机构要求。
 
-| Platform | Purpose | Cost | DOI | Storage Limit |
-|----------|---------|------|-----|---------------|
-| Zenodo | General research data, linked to GitHub | Free | Yes | 50 GB per dataset |
-| Figshare | Figures, datasets, media | Free (5 GB private) | Yes | 20 GB per file (public) |
-| Dryad | Biodiversity and ecology data | $150 per submission | Yes | Unlimited (reasonable) |
-| Pangaea | Earth and environmental science | Free | Yes | No strict limit |
-| HydroShare | Hydrological data and models | Free | Yes | No strict limit |
-| OpenTopography | LiDAR point cloud data | Free | Yes | Specialized |
+| 平台 | 用途 | 费用 | DOI | 存储限制 |
+|------|------|------|-----|---------|
+| Zenodo | 通用研究数据，链接 GitHub | 免费 | 是 | 每个数据集 50 GB |
+| Figshare | 图表、数据集、媒体 | 免费（5 GB 私有） | 是 | 每个文件 20 GB（公开） |
+| Dryad | 生物多样性和生态数据 | 每次提交 $150 | 是 | 无限制（合理范围） |
+| Pangaea | 地球和环境科学 | 免费 | 是 | 无严格限制 |
+| HydroShare | 水文数据和模型 | 免费 | 是 | 无严格限制 |
+| OpenTopography | LiDAR 点云数据 | 免费 | 是 | 专用 |
 
-### Data Sharing Best Practices
+### 数据共享最佳实践
 
-- Use standard formats: GeoPackage, GeoJSON, GeoTIFF, GeoParquet
-- Include metadata (CRS, attribute descriptions, provenance)
-- Provide a README explaining data structure and access
-- Choose a permissive license (CC BY 4.0 recommended)
-- Link your data DOI in your paper's data availability statement
+- 使用标准格式：GeoPackage, GeoJSON, GeoTIFF, GeoParquet
+- 包含元数据（CRS, 属性描述, 来源）
+- 提供 README 说明数据结构和获取方式
+- 选择宽松许可（推荐 CC BY 4.0）
+- 在论文的数据可用性声明中链接数据 DOI
 
-### Data Sharing Checklist
+### 数据共享检查清单
 
-- [ ] Data in standard open format (GeoPackage, GeoJSON, GeoTIFF, GeoParquet)
-- [ ] Metadata included (CRS, attribute descriptions, units, provenance)
-- [ ] README.md describing structure and how to use
-- [ ] License specified (CC BY 4.0 recommended)
-- [ ] DOI assigned (Zenodo, Figshare)
-- [ ] Linked from paper's Data Availability Statement
+- [ ] 数据采用标准开放格式（GeoPackage, GeoJSON, GeoTIFF, GeoParquet）
+- [ ] 包含元数据（CRS, 属性描述, 单位, 来源）
+- [ ] README.md 描述结构和使用方法
+- [ ] 指定许可（推荐 CC BY 4.0）
+- [ ] 分配 DOI（Zenodo, Figshare）
+- [ ] 从论文的数据可用性声明中链接
 
 ---
 
-## Reproducibility
+## 可重复性
 
-Ensuring others can reproduce your results is a cornerstone of good science. These tools help you create reproducible computational environments.
+确保他人能重复你的结果是良好科学的基石。这些工具帮助你创建可重复的计算环境。
 
-| Tool | Purpose | Complexity | Best For |
-|------|---------|-----------|----------|
-| Binder (mybinder.org) | Run Jupyter notebooks in the cloud | Low | Demos, simple analyses |
-| Docker | Containerized reproducible environments | Medium | Complex multi-tool workflows |
-| conda / mamba | Python/R environment management | Low | Python/R GIS analysis |
-| renv (R) | R package environment management | Low | R-based analysis |
-| Poetry (Python) | Python dependency management | Low | Python projects |
-| CyberGIS-Jupyter | Cloud-based GIS Jupyter environment | Low | Large-scale spatial analysis |
-| Whole Tale | Reproducible research packages | Low | Full paper + code + data bundles |
+| 工具 | 用途 | 复杂度 | 最佳适用 |
+|------|------|-------|---------|
+| Binder (mybinder.org) | 在云端运行 Jupyter notebook | 低 | 演示，简单分析 |
+| Docker | 容器化可重复环境 | 中等 | 复杂多工具工作流 |
+| conda / mamba | Python/R 环境管理 | 低 | Python/R GIS 分析 |
+| renv (R) | R 包环境管理 | 低 | 基于 R 的分析 |
+| Poetry (Python) | Python 依赖管理 | 低 | Python 项目 |
+| CyberGIS-Jupyter | 云端 GIS Jupyter 环境 | 低 | 大规模空间分析 |
+| Whole Tale | 可重复研究包 | 低 | 完整论文+代码+数据包 |
 
-### Reproducible GIS Analysis Workflow
+### 可重复 GIS 分析工作流
 
-1. **Environment**: Define dependencies in `environment.yml` (conda) or `Dockerfile`
-2. **Data**: Host data on Zenodo/Figshare with DOI, or provide download scripts
-3. **Code**: Version control with Git, organize scripts logically
-4. **Workflow**: Use Makefiles, Snakemake, or Jupyter notebooks to define execution order
-5. **Test**: Verify the full pipeline runs from scratch on a clean environment
-6. **Share**: Publish code on GitHub/GitLab, link from paper, add Binder badge
+1. **环境**: 在 `environment.yml`（conda）或 `Dockerfile` 中定义依赖
+2. **数据**: 在 Zenodo/Figshare 上托管数据并获取 DOI，或提供下载脚本
+3. **代码**: 使用 Git 版本控制，逻辑组织脚本
+4. **工作流**: 使用 Makefile、Snakemake 或 Jupyter notebook 定义执行顺序
+5. **测试**: 验证完整管线能在干净环境中从头运行
+6. **分享**: 在 GitHub/GitLab 上发布代码，从论文中链接，添加 Binder 徽章
 
-### Example `environment.yml` for GIS Research
+### GIS 研究 `environment.yml` 示例
 
 ```yaml
 name: gis-research
@@ -231,7 +231,7 @@ dependencies:
   - contextily
 ```
 
-### Dockerfile for GIS Research
+### GIS 研究 Dockerfile
 
 ```dockerfile
 FROM quay.io/jupyter/scipy-notebook:latest
@@ -239,46 +239,47 @@ RUN pip install geopandas rasterio shapely pyproj \
     folium contextily pysal scikit-learn xarray rioxarray
 ```
 
-### Binder Configuration
+### Binder 配置
 
-Add a `binder/environment.yml` to your GitHub repo, then visit `https://mybinder.org/v2/gh/username/repo/main` to launch.
+在 GitHub 仓库中添加 `binder/environment.yml`，然后访问 `https://mybinder.org/v2/gh/username/repo/main` 启动。
 
 ---
 
-## Tool Comparison Summary
+## 工具比较总结
 
-| Tool | Purpose | Cost | Integration | Best For |
-|------|---------|------|-------------|----------|
-| Google Scholar | Literature search | Free | Alerts, library | Broad discovery |
-| Semantic Scholar | AI-powered search | Free | API, alerts | Focused discovery |
-| Connected Papers | Visual paper graph | Free (limited) | Export | Exploring subfields |
-| Zotero | Reference management | Free | LaTeX, Word, Docs | Most researchers |
-| Overleaf | LaTeX collaboration | Free/Paid | Git, Zotero | Co-authored papers |
-| GitHub | Code + paper versioning | Free | CI/CD, Zenodo | Open science |
-| Zenodo | Data/code archival | Free | GitHub, DOI | Data sharing |
-| Docker | Reproducible environments | Free | CI/CD, Binder | Complex workflows |
-| Binder | Cloud notebooks | Free | GitHub, Zenodo | Quick demos |
-| CyberGIS | Cloud GIS computing | Free | JupyterHub | Large-scale analysis |
-### Integrated Research Workflow
+| 工具 | 用途 | 费用 | 集成 | 最佳适用 |
+|------|------|------|------|---------|
+| Google Scholar | 文献搜索 | 免费 | 提醒，库 | 广泛发现 |
+| Semantic Scholar | AI 搜索 | 免费 | API，提醒 | 聚焦发现 |
+| Connected Papers | 可视化论文图谱 | 免费（有限） | 导出 | 探索子领域 |
+| Zotero | 参考文献管理 | 免费 | LaTeX, Word, Docs | 大多数研究者 |
+| Overleaf | LaTeX 协作 | 免费/付费 | Git, Zotero | 合著论文 |
+| GitHub | 代码+论文版本控制 | 免费 | CI/CD, Zenodo | 开放科学 |
+| Zenodo | 数据/代码存档 | 免费 | GitHub, DOI | 数据共享 |
+| Docker | 可重复环境 | 免费 | CI/CD, Binder | 复杂工作流 |
+| Binder | 云端 notebook | 免费 | GitHub, Zenodo | 快速演示 |
+| CyberGIS | 云端 GIS 计算 | 免费 | JupyterHub | 大规模分析 |
+
+### 集成研究工作流
 
 ```
-Discover papers (Semantic Scholar, Elicit)
+发现论文（Semantic Scholar, Elicit）
     |
     v
-Save to Zotero (browser connector)
+保存到 Zotero（浏览器连接器）
     |
     v
-Read & annotate PDFs (Zotero built-in reader)
+阅读和标注 PDF（Zotero 内置阅读器）
     |
     v
-Write paper (Overleaf or VS Code + LaTeX)
+撰写论文（Overleaf 或 VS Code + LaTeX）
     |
     v
-Cite references (Better BibTeX auto-export .bib)
+引用参考文献（Better BibTeX 自动导出 .bib）
     |
     v
-Share code (GitHub) + Archive data (Zenodo)
+分享代码（GitHub）+ 存档数据（Zenodo）
     |
     v
-Submit to journal + Post preprint (EarthArXiv)
+投稿期刊 + 发布预印本（EarthArXiv）
 ```

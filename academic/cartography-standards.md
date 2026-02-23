@@ -1,232 +1,232 @@
-# Cartography Standards
+# 制图标准
 
-Publication-quality maps require attention to cartographic conventions, visual hierarchy, and accessibility. This guide covers essential map elements, coordinate reference systems, color standards, and journal-specific requirements.
+出版级地图需要关注制图惯例、视觉层次和无障碍性。本指南涵盖必要地图元素、坐标参考系、色彩标准和期刊特定要求。
 
-> **Quick Picks**
-> - **Color palettes:** ColorBrewer (colorbrewer2.org) -- the gold standard
-> - **Colorblind-safe:** Viridis (sequential) or Okabe-Ito (qualitative)
-> - **CRS for local studies:** UTM zone for your area
-> - **CRS for web maps:** EPSG:3857 (display only, never for analysis)
-> - **Figure format:** Vector PDF/EPS preferred; raster at 300+ DPI
-
----
-
-## Map Elements Checklist
-
-Every publication map should include the following elements. Use this checklist before submitting figures.
-
-| Element | Required | Notes |
-|---------|----------|-------|
-| Title / Caption | Yes | Descriptive, referenced from text body |
-| Legend | Yes | Explains all symbols, colors, line styles |
-| Scale Bar | Yes | Use appropriate units (km, m, mi); avoid representative fractions alone |
-| North Arrow | Conditional | Required unless orientation is obvious or CRS axes are labeled |
-| Data Source Attribution | Yes | Credit data providers (e.g., "Data: OpenStreetMap contributors") |
-| Coordinate Reference System | Yes | State EPSG code or CRS name in caption or map margin |
-| Inset / Overview Map | Recommended | Shows study area location in broader context |
-| Neat Line / Border | Optional | Frames the map extent |
-| Graticule / Grid | Optional | Helpful for large-extent maps; label coordinates |
-| Projection Note | Conditional | Required for maps where projection affects interpretation |
-
+> **快速推荐**
+> - **调色板:** ColorBrewer (colorbrewer2.org) -- 黄金标准
+> - **色盲安全:** Viridis（顺序色）或 Okabe-Ito（定性色）
+> - **局部研究 CRS:** 所在区域的 UTM 带
+> - **Web 地图 CRS:** EPSG:3857（仅用于显示，不可用于分析）
+> - **图片格式:** 矢量 PDF/EPS 优先；栅格 300+ DPI
 
 ---
 
-## Coordinate Reference Systems Guide
+## 地图元素检查清单
 
-### Common CRS Choices
+每张发表的地图都应包含以下元素。提交图表前使用此检查清单。
 
-| CRS | EPSG | Type | Use Case |
-|-----|------|------|----------|
-| WGS 84 | 4326 | Geographic | Global datasets, GPS data, web maps |
-| WGS 84 / Pseudo-Mercator | 3857 | Projected | Web mapping (Google, OSM, Mapbox) |
-| UTM Zones | 326XX / 327XX | Projected | Regional studies, accurate distance/area |
-| NAD83 | 4269 | Geographic | North American datasets |
-| ETRS89 | 4258 | Geographic | European datasets |
-| Equal Area projections | Various | Projected | Thematic maps showing area comparisons |
+| 元素 | 是否必需 | 备注 |
+|------|---------|------|
+| 标题 / 说明 | 是 | 描述性，从正文中引用 |
+| 图例 | 是 | 解释所有符号、颜色、线型 |
+| 比例尺 | 是 | 使用适当单位（km, m, mi）；避免仅用比例分数 |
+| 指北针 | 视情况 | 除非方向明显或 CRS 轴已标注 |
+| 数据来源署名 | 是 | 注明数据提供者（如 "数据: OpenStreetMap 贡献者"） |
+| 坐标参考系 | 是 | 在说明或地图边缘标注 EPSG 代码或 CRS 名称 |
+| 附图 / 概览图 | 推荐 | 在更大范围中显示研究区域位置 |
+| 整饰线 / 边框 | 可选 | 框定地图范围 |
+| 经纬网 / 格网 | 可选 | 适用于大范围地图；标注坐标 |
+| 投影说明 | 视情况 | 当投影影响解读时必需 |
 
-### CRS Selection Guidelines
 
-- **Use UTM** for local/regional studies requiring accurate measurements
-- **Use WGS 84 (4326)** for global datasets or when interoperability is key
-- **Use equal-area projections** for choropleth maps or area comparisons
-- **Avoid Web Mercator (3857)** for printed maps (extreme area distortion at high latitudes)
-- **Always state the CRS** in your methodology section and figure caption
+---
 
-### CRS Pitfalls
+## 坐标参考系指南
 
-- Mixing CRS between layers causes misalignment
-- Area calculations in geographic CRS (degrees) are meaningless
-- Some projections distort distance, area, or shape -- choose based on your analysis needs
+### 常用 CRS 选择
 
-### CRS Decision Flowchart
+| CRS | EPSG | 类型 | 用途 |
+|-----|------|------|------|
+| WGS 84 | 4326 | 地理 | 全球数据集、GPS 数据、Web 地图 |
+| WGS 84 / Pseudo-Mercator | 3857 | 投影 | Web 制图（Google, OSM, Mapbox） |
+| UTM 带 | 326XX / 327XX | 投影 | 区域研究、精确距离/面积 |
+| NAD83 | 4269 | 地理 | 北美数据集 |
+| ETRS89 | 4258 | 地理 | 欧洲数据集 |
+| 等面积投影 | 各异 | 投影 | 显示面积比较的专题地图 |
+
+### CRS 选择指南
+
+- **使用 UTM** 进行需要精确测量的局部/区域研究
+- **使用 WGS 84 (4326)** 用于全球数据集或需要互操作性时
+- **使用等面积投影** 用于分级设色图或面积比较
+- **避免 Web Mercator (3857)** 用于印刷地图（高纬度地区面积严重失真）
+- **始终在方法论部分和图表说明中标注 CRS**
+
+### CRS 陷阱
+
+- 图层间混用 CRS 导致错位
+- 在地理 CRS（度）下进行面积计算无意义
+- 某些投影会扭曲距离、面积或形状——根据分析需求选择
+
+### CRS 决策流程图
 
 ```
-What is your analysis scope?
-  GLOBAL --> WGS 84 (4326) for storage; Equal Area for display
-  CONTINENTAL --> Continental projection (e.g., LAEA for Europe)
-  NATIONAL/REGIONAL --> UTM zone or national grid
-  LOCAL (< 100 km) --> UTM zone
+你的分析范围是什么？
+  全球 --> WGS 84 (4326) 用于存储；等面积用于显示
+  大陆 --> 大陆投影（如欧洲的 LAEA）
+  全国/区域 --> UTM 带或国家格网
+  局部 (< 100 km) --> UTM 带
 
-Are you measuring areas or distances?
-  YES --> Use a projected CRS (UTM, national grid, equal-area)
-  NO  --> Geographic CRS (4326) is fine for display
+你是否需要测量面积或距离？
+  是 --> 使用投影 CRS（UTM, 国家格网, 等面积）
+  否 --> 地理 CRS (4326) 用于显示即可
 
-Is this for web display?
-  YES --> Data in 4326, display in 3857 (automatic in most libraries)
-  NO  --> Use the most appropriate projected CRS
+是否用于 Web 显示？
+  是 --> 数据使用 4326，显示使用 3857（大多数库自动转换）
+  否 --> 使用最合适的投影 CRS
 ```
 
 ---
 
-## Scale and Generalization Standards
+## 比例尺与综合标准
 
-### Scale Selection
+### 比例尺选择
 
-| Map Type | Typical Scale Range | Resolution |
-|----------|-------------------|------------|
-| Global overview | 1:50,000,000 - 1:10,000,000 | Country-level |
-| Continental | 1:10,000,000 - 1:1,000,000 | Region-level |
-| Regional | 1:1,000,000 - 1:100,000 | City/county-level |
-| Local | 1:100,000 - 1:10,000 | Neighborhood-level |
-| Site-level | 1:10,000 - 1:1,000 | Building/parcel-level |
+| 地图类型 | 典型比例尺范围 | 分辨率 |
+|---------|--------------|--------|
+| 全球概览 | 1:5000万 - 1:1000万 | 国家级 |
+| 大陆 | 1:1000万 - 1:100万 | 区域级 |
+| 区域 | 1:100万 - 1:10万 | 城市/县级 |
+| 局部 | 1:10万 - 1:1万 | 街区级 |
+| 场地 | 1:1万 - 1:1千 | 建筑/地块级 |
 
-### Generalization Principles
+### 综合原则
 
-- **Selection**: Remove less important features at smaller scales
-- **Simplification**: Reduce vertex count while preserving shape character
-- **Aggregation**: Merge small features into larger groups
-- **Displacement**: Shift overlapping features for readability
-- **Typification**: Replace detailed patterns with representative symbols
-
-
----
-
-## Color Standards for Thematic Maps
-
-### Sequential Color Schemes
-
-For data that goes from low to high (e.g., population density, elevation).
-
-- Use a single hue with varying lightness
-- Recommended palettes: ColorBrewer YlOrRd, Blues, Viridis
-
-### Diverging Color Schemes
-
-For data with a meaningful midpoint (e.g., temperature anomaly, change detection).
-
-- Two hues diverging from a neutral midpoint
-- Recommended palettes: ColorBrewer RdBu, BrBG, PiYG
-
-### Qualitative Color Schemes
-
-For categorical data (e.g., land use classes, soil types).
-
-- Distinct hues with similar saturation/lightness
-- Recommended palettes: ColorBrewer Set2, Paired, Tab10
-
-### Color Resources
-
-| Resource | URL | Purpose |
-|----------|-----|---------|
-| ColorBrewer | https://colorbrewer2.org | Cartographic color schemes |
-| Viridis | Built into matplotlib, R | Perceptually uniform sequential |
-| CARTOColors | https://carto.com/carto-colors | Web-optimized map colors |
-| Coolors | https://coolors.co | General color palette generator |
+- **选择**: 在小比例尺下移除不太重要的要素
+- **简化**: 减少顶点数量同时保持形状特征
+- **聚合**: 将小要素合并为更大的组
+- **位移**: 移动重叠要素以提高可读性
+- **典型化**: 用代表性符号替换详细图案
 
 
 ---
 
-## Accessibility Guidelines
+## 专题地图色彩标准
 
-### Colorblind-Safe Palettes
+### 顺序色方案
 
-Approximately 8% of men and 0.5% of women have some form of color vision deficiency. Maps should be readable by colorblind users.
+用于从低到高的数据（如人口密度、海拔）。
 
-**Rules:**
+- 使用单一色调变化明暗
+- 推荐调色板：ColorBrewer YlOrRd, Blues, Viridis
 
-- Avoid red-green combinations as the sole differentiator
-- Use ColorBrewer palettes marked as "colorblind safe"
-- Combine color with pattern, texture, or labels for redundant encoding
-- Test maps with a colorblind simulator (e.g., Coblis, Color Oracle)
+### 发散色方案
 
-### Recommended Colorblind-Safe Palettes
+用于有意义中间点的数据（如温度异常、变化检测）。
 
-| Palette | Type | Source |
-|---------|------|--------|
-| Viridis | Sequential | matplotlib |
-| Cividis | Sequential | matplotlib |
-| Okabe-Ito | Qualitative | Color Universal Design |
-| ColorBrewer (CB-safe) | Various | colorbrewer2.org |
+- 从中性中间点向两个色调发散
+- 推荐调色板：ColorBrewer RdBu, BrBG, PiYG
 
-### Additional Accessibility Considerations
+### 定性色方案
 
-- Ensure sufficient contrast between adjacent colors (WCAG AA minimum)
-- Use labels and annotations, not just color, to convey information
-- Provide alternative text descriptions for maps in digital publications
-- Consider grayscale readability for publications that may be printed in B&W
+用于分类数据（如土地利用类别、土壤类型）。
+
+- 具有相似饱和度/亮度的不同色调
+- 推荐调色板：ColorBrewer Set2, Paired, Tab10
+
+### 颜色资源
+
+| 资源 | 网址 | 用途 |
+|------|------|------|
+| ColorBrewer | https://colorbrewer2.org | 制图配色方案 |
+| Viridis | 内置于 matplotlib, R | 感知均匀顺序色 |
+| CARTOColors | https://carto.com/carto-colors | Web 优化地图颜色 |
+| Coolors | https://coolors.co | 通用调色板生成器 |
 
 
 ---
 
-## Journal-Specific Figure Requirements
+## 无障碍指南
 
-| Journal | Max Width | Resolution | Format | Color Charge |
-|---------|-----------|------------|--------|-------------|
-| Elsevier (RSE, C&G) | 190 mm (2-col) | 300 DPI min | PDF, EPS, TIFF | Free (online), charge (print) |
-| Taylor & Francis (IJGIS) | 170 mm (2-col) | 300 DPI min | EPS, TIFF | Free (online), charge (print) |
-| Springer (Geoinformatica) | 174 mm (2-col) | 300 DPI min | PDF, EPS, TIFF | Free |
-| IEEE (TGRS) | 184 mm (2-col) | 300 DPI min | PDF, EPS, TIFF | First page free, then charge |
-| MDPI (Remote Sensing) | No strict max | 300 DPI min | PDF, PNG, TIFF | Free (open access) |
-| Wiley (Transactions in GIS) | 170 mm (2-col) | 300 DPI min | EPS, TIFF, PDF | Free (online), charge (print) |
-| ISPRS J-PARS | 190 mm (2-col) | 300 DPI min | PDF, EPS, TIFF | Free (online), charge (print) |
-| Nature Geoscience | 180 mm (2-col) | 300 DPI min | PDF, EPS, AI | Free |
+### 色盲安全调色板
 
-### Journal-Specific Figure Notes
+约 8% 的男性和 0.5% 的女性有某种形式的色觉缺陷。地图应对色盲用户可读。
+
+**规则:**
+
+- 避免红绿组合作为唯一区分方式
+- 使用 ColorBrewer 中标记为"色盲安全"的调色板
+- 将颜色与图案、纹理或标签结合进行冗余编码
+- 使用色盲模拟器测试地图（如 Coblis, Color Oracle）
+
+### 推荐色盲安全调色板
+
+| 调色板 | 类型 | 来源 |
+|--------|------|------|
+| Viridis | 顺序色 | matplotlib |
+| Cividis | 顺序色 | matplotlib |
+| Okabe-Ito | 定性色 | Color Universal Design |
+| ColorBrewer (CB-safe) | 各类 | colorbrewer2.org |
+
+### 其他无障碍考虑
+
+- 确保相邻颜色间有足够对比度（WCAG AA 最低要求）
+- 使用标签和标注传达信息，不仅仅依赖颜色
+- 为数字出版物中的地图提供替代文本描述
+- 考虑灰度可读性，以备黑白打印的出版物
+
+
+---
+
+## 期刊特定图表要求
+
+| 期刊 | 最大宽度 | 分辨率 | 格式 | 彩色收费 |
+|------|---------|--------|------|---------|
+| Elsevier (RSE, C&G) | 190 mm（双栏） | 最低 300 DPI | PDF, EPS, TIFF | 在线免费，打印收费 |
+| Taylor & Francis (IJGIS) | 170 mm（双栏） | 最低 300 DPI | EPS, TIFF | 在线免费，打印收费 |
+| Springer (Geoinformatica) | 174 mm（双栏） | 最低 300 DPI | PDF, EPS, TIFF | 免费 |
+| IEEE (TGRS) | 184 mm（双栏） | 最低 300 DPI | PDF, EPS, TIFF | 首页免费，后续收费 |
+| MDPI (Remote Sensing) | 无严格限制 | 最低 300 DPI | PDF, PNG, TIFF | 免费（开放获取） |
+| Wiley (Transactions in GIS) | 170 mm（双栏） | 最低 300 DPI | EPS, TIFF, PDF | 在线免费，打印收费 |
+| ISPRS J-PARS | 190 mm（双栏） | 最低 300 DPI | PDF, EPS, TIFF | 在线免费，打印收费 |
+| Nature Geoscience | 180 mm（双栏） | 最低 300 DPI | PDF, EPS, AI | 免费 |
+
+### 期刊特定图表说明
 
 **IJGIS (Taylor & Francis):**
-- Single column: 84 mm, double column: 170 mm
-- Font in figures: 8-10 pt, sans-serif recommended
-- Figures submitted as separate files, not embedded in manuscript
-- Color figures free online; print color may incur charges
+- 单栏：84 mm，双栏：170 mm
+- 图中字体：8-10 pt，推荐无衬线
+- 图表作为单独文件提交，不嵌入稿件
+- 在线彩色免费；打印彩色可能收费
 
 **Computers & Geosciences (Elsevier):**
-- Single column: 90 mm, 1.5 column: 140 mm, double column: 190 mm
-- Vector formats strongly preferred (PDF, EPS)
-- Avoid thin lines (< 0.5 pt) that may not reproduce well
-- Provide alt-text descriptions for accessibility
+- 单栏：90 mm，1.5 栏：140 mm，双栏：190 mm
+- 强烈推荐矢量格式（PDF, EPS）
+- 避免细线（< 0.5 pt），可能无法良好复制
+- 为无障碍提供替代文本描述
 
 **Remote Sensing of Environment (Elsevier):**
-- Same as C&G format requirements
-- Maps must include complete cartographic elements
-- Supplementary figures can be in lower resolution
+- 格式要求与 C&G 相同
+- 地图必须包含完整的制图元素
+- 补充图表可以较低分辨率
 
 **IEEE TGRS:**
-- Single column: 88 mm, double column: 184 mm
-- Color figures in first page free; additional pages charged per figure
-- Recommend using IEEE color palette for consistency
-- Figures must be readable when printed in grayscale
+- 单栏：88 mm，双栏：184 mm
+- 首页彩色图免费；额外页按图收费
+- 建议使用 IEEE 调色板保持一致性
+- 图表必须在灰度打印时可读
 
 ---
 
-## Standards Organizations
+## 标准组织
 
-| Organization | Full Name | Relevance |
-|-------------|-----------|-----------|
-| ICA | International Cartographic Association | Cartographic standards, map design |
-| OGC | Open Geospatial Consortium | Geospatial data standards, interoperability |
-| ISO TC 211 | ISO Technical Committee 211 | Geographic information standards (ISO 19100 series) |
-| FGDC | Federal Geographic Data Committee (US) | Metadata standards, spatial data infrastructure |
-| INSPIRE | Infrastructure for Spatial Information in the EU | European spatial data standards |
+| 组织 | 全称 | 相关性 |
+|------|------|--------|
+| ICA | 国际制图协会 | 制图标准、地图设计 |
+| OGC | 开放地理空间联盟 | 地理空间数据标准、互操作性 |
+| ISO TC 211 | ISO 第 211 技术委员会 | 地理信息标准（ISO 19100 系列） |
+| FGDC | 联邦地理数据委员会（美国） | 元数据标准、空间数据基础设施 |
+| INSPIRE | 欧盟空间信息基础设施 | 欧洲空间数据标准 |
 
-### Key Standards Documents
+### 关键标准文件
 
-- **ISO 19115**: Geographic information -- Metadata
-- **ISO 19157**: Geographic information -- Data quality
-- **ICA Commission on Map Design**: Best practices for map design
-- **FGDC Content Standard for Digital Geospatial Metadata**: US metadata standard
+- **ISO 19115**: 地理信息——元数据
+- **ISO 19157**: 地理信息——数据质量
+- **ICA 地图设计委员会**: 地图设计最佳实践
+- **FGDC 数字地理空间元数据内容标准**: 美国元数据标准
 
-**Links:**
-- [ISO 19115 (Metadata)](https://www.iso.org/standard/53798.html)
-- [ISO 19157 (Data Quality)](https://www.iso.org/standard/32575.html)
-- [ICA Commission on Map Design](https://mapdesign.icaci.org/)
-- [FGDC Metadata Standard](https://www.fgdc.gov/metadata)
+**链接:**
+- [ISO 19115 (元数据)](https://www.iso.org/standard/53798.html)
+- [ISO 19157 (数据质量)](https://www.iso.org/standard/32575.html)
+- [ICA 地图设计委员会](https://mapdesign.icaci.org/)
+- [FGDC 元数据标准](https://www.fgdc.gov/metadata)

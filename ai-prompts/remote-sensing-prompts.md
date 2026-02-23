@@ -1,32 +1,32 @@
-# Remote Sensing Prompts
+# 遥感提示词
 
-> Prompt templates for satellite image classification, spectral index calculation, change detection, preprocessing, and Google Earth Engine code generation.
+> 用于卫星影像分类、光谱指数计算、变化检测、预处理和 Google Earth Engine 代码生成的提示词模板。
 
-> **Quick Picks**
-> - 🏆 **Most Useful**: [Supervised Classification Workflow](#prompt-1--supervised-classification-workflow) — end-to-end classification with accuracy assessment
-> - 🚀 **Time Saver**: [GEE Time-Series Animation](#prompt-4--gee-time-series-animation) — produce animated GIFs of change over time in minutes
-> - 🆕 **Cutting Edge**: [SAM for Geospatial Segmentation](#prompt-4--segment-anything-model-sam-for-geospatial) — zero-shot feature extraction using foundation models
+> **快速推荐**
+> - :trophy: **最实用**：[监督分类工作流](#提示词-1--监督分类工作流) -- 包含精度评估的端到端分类
+> - :rocket: **最省时**：[GEE 时间序列动画](#提示词-4--gee-时间序列动画) -- 几分钟内生成时变动画 GIF
+> - :new: **最前沿**：[SAM 地理空间分割](#提示词-4--segment-anything-model-sam-用于地理空间) -- 使用基础模型进行零样本要素提取
 
 ---
 
-## Table of Contents
+## 目录
 
-- [Image Classification](#image-classification)
-- [NDVI & Index Calculation](#ndvi--index-calculation)
-- [Change Detection](#change-detection)
-- [Cloud Masking & Preprocessing](#cloud-masking--preprocessing)
+- [影像分类](#影像分类)
+- [NDVI 与指数计算](#ndvi-与指数计算)
+- [变化检测](#变化检测)
+- [云掩膜与预处理](#云掩膜与预处理)
 - [Google Earth Engine](#google-earth-engine)
-- [Foundation Models & Deep Learning](#foundation-models--deep-learning)
+- [基础模型与深度学习](#基础模型与深度学习)
 
 ---
 
-## Image Classification
+## 影像分类
 
-### Prompt 1 — Supervised Classification Workflow
+### 提示词 1 -- 监督分类工作流
 
-**Context:** You have a multispectral satellite image and ground truth training samples, and you want to classify land cover types.
+**上下文：** 你有一幅多光谱卫星影像和地面真实训练样本，想要进行土地覆盖类型分类。
 
-**Template:**
+**模板：**
 
 ```
 I have a [sensor, e.g., Sentinel-2 / Landsat 8] multispectral image covering [study area].
@@ -47,21 +47,21 @@ Write a Python script using Rasterio (1.3+) and Scikit-learn (1.3+) to:
 Include comments explaining each step for a GIS analyst learning ML.
 ```
 
-**Variables to customize:**
-- Sensor and band list
-- Training sample format and class names
-- Classifier (Random Forest, SVM, XGBoost)
-- Train/test split ratio
+**需要自定义的变量：**
+- 传感器和波段列表
+- 训练样本格式和类别名称
+- 分类器（Random Forest、SVM、XGBoost）
+- 训练/测试分割比例
 
-**Expected output format:** Complete Python script with accuracy report and classified GeoTIFF output.
+**预期输出格式：** 完整的 Python 脚本，包含精度报告和分类 GeoTIFF 输出。
 
 ---
 
-### Prompt 2 — Unsupervised Classification (Clustering)
+### 提示词 2 -- 非监督分类（聚类）
 
-**Context:** You do not have training data and want to explore natural spectral clusters in an image.
+**上下文：** 你没有训练数据，想要探索影像中自然的光谱聚类。
 
-**Template:**
+**模板：**
 
 ```
 I have a [sensor] image with bands [list bands]. I want to perform unsupervised classification
@@ -79,21 +79,21 @@ Write a Python script that:
 Suggest how I should manually interpret and label each cluster afterward.
 ```
 
-**Variables to customize:**
-- Sensor and bands
-- Number of clusters or range to test
-- Masking approach
-- Sampling percentage
+**需要自定义的变量：**
+- 传感器和波段
+- 聚类数量或测试范围
+- 掩膜方法
+- 采样百分比
 
-**Expected output format:** Python script plus guidance on cluster interpretation.
+**预期输出格式：** Python 脚本加上聚类解释指导。
 
 ---
 
-### Prompt 3 — Deep Learning Segmentation Setup
+### 提示词 3 -- 深度学习分割设置
 
-**Context:** You want to use a pre-trained deep learning model (e.g., U-Net) for land cover segmentation.
+**上下文：** 你想使用预训练深度学习模型（如 U-Net）进行土地覆盖语义分割。
 
-**Template:**
+**模板：**
 
 ```
 I want to perform semantic segmentation on [sensor] imagery for [task, e.g., building footprint extraction].
@@ -110,23 +110,23 @@ Using TorchGeo (0.5+) and PyTorch (2.0+) (or Raster Vision 0.21+), write a Pytho
 List the hardware requirements and expected processing time.
 ```
 
-**Variables to customize:**
-- Sensor, resolution, study area size
-- Task (buildings, roads, trees, etc.)
-- Model architecture and backbone
-- Tile size and overlap
+**需要自定义的变量：**
+- 传感器、分辨率、研究区域大小
+- 任务（建筑物、道路、树木等）
+- 模型架构和骨干网络
+- 瓦片大小和重叠
 
-**Expected output format:** Python script with environment setup instructions and hardware guidance.
+**预期输出格式：** Python 脚本，包含环境设置说明和硬件指导。
 
 ---
 
-## NDVI & Index Calculation
+## NDVI 与指数计算
 
-### Prompt 1 — Multi-Index Calculation
+### 提示词 1 -- 多指数计算
 
-**Context:** You need to calculate several spectral indices from a single satellite image for environmental monitoring.
+**上下文：** 你需要从单幅卫星影像计算多个光谱指数用于环境监测。
 
-**Template:**
+**模板：**
 
 ```
 I have a [sensor, e.g., Sentinel-2 Level-2A] image. Write a Python script using Rasterio (1.3+) and NumPy (1.24+) to calculate
@@ -148,20 +148,20 @@ Requirements:
 - Create a composite false-color visualization (NIR-Red-Green) as a PNG
 ```
 
-**Variables to customize:**
-- Sensor and band mapping
-- Which indices to calculate
-- Output format preferences
+**需要自定义的变量：**
+- 传感器和波段映射
+- 需要计算的指数
+- 输出格式偏好
 
-**Expected output format:** Python script producing individual index GeoTIFFs and a composite PNG.
+**预期输出格式：** Python 脚本，生成各个指数 GeoTIFF 和一个合成 PNG。
 
 ---
 
-### Prompt 2 — Time Series NDVI Analysis
+### 提示词 2 -- 时间序列 NDVI 分析
 
-**Context:** You have a collection of images over time and want to analyze vegetation phenology.
+**上下文：** 你有一组跨时间的影像，想分析植被物候。
 
-**Template:**
+**模板：**
 
 ```
 I have [N] [sensor] images from [date range] covering [study area].
@@ -178,22 +178,22 @@ Write a Python script to:
 Use xarray (2024.1+) and rioxarray (0.15+) for efficient handling.
 ```
 
-**Variables to customize:**
-- Number of images, date range, sensor
-- Sample point coordinates
-- Threshold for anomaly detection
+**需要自定义的变量：**
+- 影像数量、日期范围、传感器
+- 样本点坐标
+- 异常检测阈值
 
-**Expected output format:** Python script with time series plots and multi-band summary raster.
+**预期输出格式：** Python 脚本，包含时间序列图和多波段汇总栅格。
 
 ---
 
-## Change Detection
+## 变化检测
 
-### Prompt 1 — Bi-Temporal Change Detection
+### 提示词 1 -- 双时相变化检测
 
-**Context:** You have two images from different dates and want to identify areas of change.
+**上下文：** 你有两幅不同日期的影像，想识别变化区域。
 
-**Template:**
+**模板：**
 
 ```
 I have two [sensor] images of [study area]:
@@ -216,21 +216,21 @@ Output:
 - Before/after/change RGB composite visualization
 ```
 
-**Variables to customize:**
-- Sensor and dates
-- Change categories of interest
-- Threshold method (Otsu, manual, statistical)
-- Reference data availability
+**需要自定义的变量：**
+- 传感器和日期
+- 关注的变化类别
+- 阈值方法（Otsu、手动、统计）
+- 参考数据可用性
 
-**Expected output format:** Python script with classified change raster and area statistics.
+**预期输出格式：** Python 脚本，包含分类变化栅格和面积统计。
 
 ---
 
-### Prompt 2 — Multi-Temporal Trend Analysis
+### 提示词 2 -- 多时相趋势分析
 
-**Context:** You want to detect long-term trends over many years (e.g., deforestation, urbanization).
+**上下文：** 你想检测多年的长期趋势（如森林砍伐、城市化）。
 
-**Template:**
+**模板：**
 
 ```
 I have annual [index, e.g., NDVI / NDBI] composites from [start year] to [end year]
@@ -248,22 +248,22 @@ Write a Python script that:
 Handle NoData values and ensure at least [N] valid observations per pixel for reliable trend fitting.
 ```
 
-**Variables to customize:**
-- Index type, date range
-- Significance threshold
-- Minimum valid observation count
+**需要自定义的变量：**
+- 指数类型、日期范围
+- 显著性阈值
+- 最小有效观测次数
 
-**Expected output format:** Python script with trend rasters and visualization.
+**预期输出格式：** Python 脚本，包含趋势栅格和可视化。
 
 ---
 
-## Cloud Masking & Preprocessing
+## 云掩膜与预处理
 
-### Prompt 1 — Sentinel-2 Cloud Masking
+### 提示词 1 -- Sentinel-2 云掩膜
 
-**Context:** You downloaded Sentinel-2 imagery and need to apply cloud and shadow masking before analysis.
+**上下文：** 你下载了 Sentinel-2 影像，需要在分析前应用云和阴影掩膜。
 
-**Template:**
+**模板：**
 
 ```
 I have a Sentinel-2 Level-2A product downloaded from [source, e.g., Copernicus Data Space].
@@ -281,21 +281,21 @@ Write a Python script to:
 If the cloud cover exceeds [threshold]%, warn the user and suggest downloading a different date.
 ```
 
-**Variables to customize:**
-- Product path
-- SCL classes to mask
-- Resampling method
-- Cloud cover threshold
+**需要自定义的变量：**
+- 产品路径
+- 需要掩膜的 SCL 类别
+- 重采样方法
+- 云覆盖阈值
 
-**Expected output format:** Python script producing a cloud-free multi-band stack.
+**预期输出格式：** Python 脚本，生成去云多波段影像栈。
 
 ---
 
-### Prompt 2 — Landsat Collection 2 Preprocessing
+### 提示词 2 -- Landsat Collection 2 预处理
 
-**Context:** You need to preprocess Landsat Collection 2 Level-2 data including scaling, masking, and clipping.
+**上下文：** 你需要预处理 Landsat Collection 2 Level-2 数据，包括缩放、掩膜和裁剪。
 
-**Template:**
+**模板：**
 
 ```
 I have Landsat [8/9] Collection 2 Level-2 Science Products for [study area].
@@ -312,23 +312,23 @@ Write a Python script to:
 Handle the thermal bands separately (scale factor: 0.00341802, add 149.0 for Kelvin).
 ```
 
-**Variables to customize:**
-- Landsat version (8 or 9)
-- Directory path
-- Boundary file
-- Bands of interest
+**需要自定义的变量：**
+- Landsat 版本（8 或 9）
+- 目录路径
+- 边界文件
+- 感兴趣的波段
 
-**Expected output format:** Python script with metadata parsing and scaled/masked output.
+**预期输出格式：** Python 脚本，包含元数据解析和缩放/掩膜输出。
 
 ---
 
 ## Google Earth Engine
 
-### Prompt 1 — NDVI Time Series in GEE
+### 提示词 1 -- GEE NDVI 时间序列
 
-**Context:** You want to generate a monthly NDVI time series for a region using Google Earth Engine's JavaScript API.
+**上下文：** 你想使用 Google Earth Engine 的 JavaScript API 为某区域生成月度 NDVI 时间序列。
 
-**Template:**
+**模板：**
 
 ```
 Write a Google Earth Engine JavaScript script for the Code Editor to:
@@ -370,21 +370,21 @@ Add to the Map: roi boundary (red outline), latest NDVI composite (palette: ['br
 Set Map.centerObject(roi, [zoom level]).
 ```
 
-**Variables to customize:**
-- Study area definition method
-- Sensor and date range
-- Composite period (monthly, seasonal, annual)
-- Export destination (Drive, Asset, Cloud Storage)
+**需要自定义的变量：**
+- 研究区域定义方式
+- 传感器和日期范围
+- 合成周期（月度、季节、年度）
+- 导出目的地（Drive、Asset、Cloud Storage）
 
-**Expected output format:** GEE JavaScript code ready to paste into the Code Editor.
+**预期输出格式：** 可直接粘贴到 Code Editor 的 GEE JavaScript 代码。
 
 ---
 
-### Prompt 2 — Land Cover Classification in GEE
+### 提示词 2 -- GEE 土地覆盖分类
 
-**Context:** You want to classify land cover using GEE's built-in classifiers and training data.
+**上下文：** 你想使用 GEE 内置分类器和训练数据进行土地覆盖分类。
 
-**Template:**
+**模板：**
 
 ```
 Write a Google Earth Engine JavaScript script to:
@@ -403,22 +403,22 @@ Write a Google Earth Engine JavaScript script to:
 Visualize with this palette: [list hex colors per class].
 ```
 
-**Variables to customize:**
-- Sensor, year, study area
-- Training data source and class definitions
-- Classifier and parameters
-- Export resolution
-- Color palette
+**需要自定义的变量：**
+- 传感器、年份、研究区域
+- 训练数据来源和类别定义
+- 分类器和参数
+- 导出分辨率
+- 配色方案
 
-**Expected output format:** GEE JavaScript code with classification, accuracy assessment, and export.
+**预期输出格式：** GEE JavaScript 代码，包含分类、精度评估和导出。
 
 ---
 
-### Prompt 3 — Automated Flood Mapping in GEE
+### 提示词 3 -- GEE 自动洪水制图
 
-**Context:** You need a rapid flood mapping script using SAR data (Sentinel-1) for disaster response.
+**上下文：** 你需要一个使用 SAR 数据（Sentinel-1）的快速洪水制图脚本，用于灾害响应。
 
-**Template:**
+**模板：**
 
 ```
 Write a Google Earth Engine JavaScript script for rapid flood mapping:
@@ -438,21 +438,21 @@ Write a Google Earth Engine JavaScript script for rapid flood mapping:
 Add layers to the Map: pre-event, during-event, flood extent (blue), permanent water (cyan).
 ```
 
-**Variables to customize:**
-- Area of interest
-- Event date
-- dB threshold
-- Permanent water and slope thresholds
+**需要自定义的变量：**
+- 感兴趣区域
+- 事件日期
+- dB 阈值
+- 永久水体和坡度阈值
 
-**Expected output format:** GEE JavaScript code for rapid deployment during flood events.
+**预期输出格式：** 用于洪水事件快速部署的 GEE JavaScript 代码。
 
 ---
 
-### Prompt 4 — GEE Time-Series Animation
+### 提示词 4 -- GEE 时间序列动画
 
-**Context:** You want to create an animated GIF showing how a landscape changes over time (urban growth, deforestation, seasonal vegetation cycles) directly from Google Earth Engine.
+**上下文：** 你想直接从 Google Earth Engine 创建一个动画 GIF，展示景观随时间的变化（城市扩张、森林砍伐、季节性植被变化）。
 
-**Template:**
+**模板：**
 
 ```
 Write a Google Earth Engine JavaScript script that generates a time-series animation (video/GIF):
@@ -490,21 +490,21 @@ Script should:
 Include a helper function to add timestamp text to each frame.
 ```
 
-**Variables to customize:**
-- Study area, time period, sensor
-- Visualization type (true color, false color, index)
-- Frame rate, dimensions, export settings
-- Text annotation content
+**需要自定义的变量：**
+- 研究区域、时间段、传感器
+- 可视化类型（真彩色、假彩色、指数）
+- 帧率、尺寸、导出设置
+- 文字标注内容
 
-**Expected output format:** GEE JavaScript code that produces an inline animation preview and exports video to Google Drive.
+**预期输出格式：** GEE JavaScript 代码，生成内联动画预览并导出视频到 Google Drive。
 
 ---
 
-### Prompt 5 — Sentinel-2 Super-Resolution with Deep Learning
+### 提示词 5 -- Sentinel-2 深度学习超分辨率
 
-**Context:** You want to enhance the spatial resolution of Sentinel-2 20m bands (e.g., Red Edge, SWIR) to 10m using deep learning super-resolution models, or pan-sharpen using the 10m bands.
+**上下文：** 你想使用深度学习超分辨率模型增强 Sentinel-2 20m 波段（如红边、SWIR）到 10m 分辨率，或使用 10m 波段进行全色锐化。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python workflow to perform super-resolution on Sentinel-2 imagery, enhancing 20m bands to 10m.
@@ -541,24 +541,24 @@ For both methods:
 List required packages with versions and estimated processing time per tile.
 ```
 
-**Variables to customize:**
-- Input product path
-- Bands to super-resolve
-- Super-resolution model choice
-- Validation metrics
-- Hardware (GPU/CPU)
+**需要自定义的变量：**
+- 输入产品路径
+- 需要超分辨率的波段
+- 超分辨率模型选择
+- 验证指标
+- 硬件（GPU/CPU）
 
-**Expected output format:** Python script with both approaches, validation metrics, and comparison visualizations.
+**预期输出格式：** Python 脚本，包含两种方法、验证指标和对比可视化。
 
 ---
 
-## Foundation Models & Deep Learning
+## 基础模型与深度学习
 
-### Prompt 4 — Segment Anything Model (SAM) for Geospatial
+### 提示词 4 -- Segment Anything Model (SAM) 用于地理空间
 
-**Context:** You want to use Meta's Segment Anything Model (SAM) or its geospatial variants (Geo-SAM, SAM-Geo) for zero-shot or prompted segmentation of features in satellite/aerial imagery without training a custom model.
+**上下文：** 你想使用 Meta 的 Segment Anything Model (SAM) 或其地理空间变体（Geo-SAM、SAM-Geo）对卫星/航空影像中的要素进行零样本或提示引导分割，无需训练自定义模型。
 
-**Template:**
+**模板：**
 
 ```
 Write a Python workflow to segment [target features, e.g., "building footprints" / "agricultural fields" /
@@ -606,15 +606,15 @@ Include hardware requirements, expected processing time, and memory usage estima
 For very large images (>10,000 x 10,000 px), implement a tiling strategy with overlap.
 ```
 
-**Variables to customize:**
-- Target features and imagery type
-- SAM model variant (vit_h, vit_l, vit_b, or SAM2)
-- Point/box prompt sources
-- Filtering thresholds (area, compactness)
-- Post-processing parameters
+**需要自定义的变量：**
+- 目标要素和影像类型
+- SAM 模型变体（vit_h、vit_l、vit_b 或 SAM2）
+- 点/框提示来源
+- 过滤阈值（面积、紧凑度）
+- 后处理参数
 
-**Expected output format:** Python script with automatic and prompted segmentation, post-processing, and vector export.
+**预期输出格式：** Python 脚本，包含自动和提示引导分割、后处理和矢量导出。
 
 ---
 
-[Back to AI Prompts](README.md) · [Back to Main README](../README.md)
+[返回 AI 提示词](README.md) · [返回主 README](../README.md)

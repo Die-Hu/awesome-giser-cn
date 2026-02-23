@@ -1,46 +1,46 @@
-# Visualization
+# 可视化
 
-> Techniques and tools for effective geospatial visualization -- from static thematic maps to interactive 3D dashboards.
+> 高效地理空间可视化的技术与工具——从静态专题地图到交互式 3D 仪表板。
 
-## Overview
+## 概述
 
-Geospatial visualization transforms raw spatial data into meaningful visual representations. This module covers the full spectrum of approaches: traditional cartographic design, dynamic temporal animations, immersive 3D renderings, and interactive dashboard applications.
+地理空间可视化将原始空间数据转化为有意义的视觉表达。本模块涵盖全方位的方法：传统制图设计、动态时序动画、沉浸式 3D 渲染以及交互式仪表板应用。
 
-## Table of Contents
+## 目录
 
-| Page | Description |
-|------|-------------|
-| [Thematic Maps](thematic-maps.md) | Choropleth, heat maps, flow maps, and classification methods |
-| [Temporal Animation](temporal-animation.md) | Time-series animation tools and techniques |
-| [3D Visualization](3d-visualization.md) | Terrain, buildings, point clouds, and volumetric data |
-| [Dashboards & Interactive Apps](dashboards.md) | Frameworks and no-code tools for geo dashboards |
-| [Cartography & Design](cartography-design.md) | Map design principles, color theory, and styling tools |
+| 页面 | 描述 |
+|------|------|
+| [专题地图](thematic-maps.md) | 分级设色图、热力图、流量图和分类方法 |
+| [时序动画](temporal-animation.md) | 时间序列动画工具和技术 |
+| [3D 可视化](3d-visualization.md) | 地形、建筑、点云和体数据 |
+| [仪表板与交互应用](dashboards.md) | 地理仪表板的框架和无代码工具 |
+| [制图与设计](cartography-design.md) | 地图设计原则、色彩理论和样式工具 |
 
-## Highlight
+## 亮点
 
-This module takes you from **static thematic maps** to **interactive 3D dashboards**:
+本模块将带你从**静态专题地图**走向**交互式 3D 仪表板**：
 
-1. **Thematic Maps** -- Learn classification methods and color schemes for effective data communication.
-2. **Temporal Animation** -- Add the time dimension to reveal patterns and trends.
-3. **3D Visualization** -- Create immersive views of terrain, buildings, and point clouds.
-4. **Dashboards** -- Build interactive applications for data exploration and storytelling.
-5. **Cartography & Design** -- Apply design principles that make maps clear, accessible, and beautiful.
+1. **专题地图** -- 学习分类方法和配色方案，实现有效的数据传达。
+2. **时序动画** -- 添加时间维度，揭示模式和趋势。
+3. **3D 可视化** -- 创建地形、建筑和点云的沉浸式视图。
+4. **仪表板** -- 构建用于数据探索和叙事的交互式应用。
+5. **制图与设计** -- 应用设计原则，使地图清晰、易用且美观。
 
-## Gallery of Approaches
+## 方法概览
 
-| Visualization Type | When To Use | Go-To Tool |
-|--------------------|-------------|------------|
-| Choropleth map | Show rates/ratios across regions | D3.js, QGIS, Kepler.gl |
-| Heat map | Show point density | MapLibre heatmap, deck.gl |
-| Flow map | Show origin-destination movement | Flowmap.blue, deck.gl ArcLayer |
-| 3D terrain | Show topography | CesiumJS, MapLibre 3D |
-| Point cloud | Show LiDAR/photogrammetry | Potree, CesiumJS |
-| Time animation | Show change over time | Kepler.gl, deck.gl TripsLayer |
-| Dashboard | Explore data interactively | Streamlit, Observable Framework |
+| 可视化类型 | 适用场景 | 推荐工具 |
+|-----------|---------|---------|
+| 分级设色图 | 展示区域间的比率/比例 | D3.js, QGIS, Kepler.gl |
+| 热力图 | 展示点密度 | MapLibre heatmap, deck.gl |
+| 流量图 | 展示起点-终点间的移动 | Flowmap.blue, deck.gl ArcLayer |
+| 3D 地形 | 展示地形地貌 | CesiumJS, MapLibre 3D |
+| 点云 | 展示 LiDAR/摄影测量数据 | Potree, CesiumJS |
+| 时间动画 | 展示随时间的变化 | Kepler.gl, deck.gl TripsLayer |
+| 仪表板 | 交互式数据探索 | Streamlit, Observable Framework |
 
-## Cross-References
+## 交叉引用
 
-- **[JS Bindbox](../js-bindbox/)** -- JavaScript libraries that implement these visualization techniques
-- **[Web Dev](../web-dev/)** -- Frameworks for deploying visualization apps to the web
-- **[Data Sources](../data-sources/)** -- Where to find geospatial datasets to visualize
-- **[Data Analysis](../data-analysis/)** -- Processing and analysis pipelines that feed into visualization
+- **[JS 工具箱](../js-bindbox/)** -- 实现这些可视化技术的 JavaScript 库
+- **[Web 开发](../web-dev/)** -- 将可视化应用部署到 Web 的框架
+- **[数据源](../data-sources/)** -- 可视化所需的地理空间数据集来源
+- **[数据分析](../data-analysis/)** -- 为可视化提供数据的处理和分析流程

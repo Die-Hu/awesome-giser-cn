@@ -1,33 +1,33 @@
-# Charting & Map Integration
+# 图表与地图集成
 
-> Libraries and patterns for integrating charts, graphs, and statistical visualizations with geospatial maps.
+> 用于将图表、图形和统计可视化与地理空间地图集成的库和模式。
 
-> **Quick Picks**
-> - **SOTA**: [D3.js](https://d3js.org) + MapLibre -- full control over cartographic + statistical rendering
-> - **Free Best**: [Apache ECharts 5.x](https://echarts.apache.org) -- all-in-one chart + map with linked views
-> - **Fastest Setup**: [Observable Framework](https://observablehq.com/framework) -- markdown-based geo dashboards with live data
+> **快速推荐**
+> - **最先进**: [D3.js](https://d3js.org) + MapLibre -- 完全控制制图 + 统计渲染
+> - **最佳免费**: [Apache ECharts 5.x](https://echarts.apache.org) -- 一体化图表 + 地图，支持联动视图
+> - **最快上手**: [Observable Framework](https://observablehq.com/framework) -- 基于 Markdown 的地理仪表盘，支持实时数据
 
-## D3.js Geo
+## D3.js 地理模块
 
-D3's geographic projection and path rendering system, the foundation for custom cartographic visualizations.
+D3 的地理投影和路径渲染系统，是自定义制图可视化的基础。
 
-- **Website:** [d3js.org](https://d3js.org)
-- **Key Strengths:** Full projection control, data-driven bindings, choropleth/cartogram support
-- **Best For:** Custom choropleth maps, cartograms, publication-quality geo-viz
+- **官网：** [d3js.org](https://d3js.org)
+- **核心优势：** 完全投影控制、数据驱动绑定、分级统计图/变形地图支持
+- **最适合：** 自定义分级统计图、变形地图、出版级地理可视化
 
-### Key Modules
+### 核心模块
 
-- `d3-geo` -- Projections, paths, graticules
-- `d3-geo-projection` -- Extended projection library (100+ projections)
-- `d3-scale-chromatic` -- Color schemes for thematic maps
+- `d3-geo` -- 投影、路径、经纬网
+- `d3-geo-projection` -- 扩展投影库（100+ 种投影）
+- `d3-scale-chromatic` -- 专题地图配色方案
 
-### Install
+### 安装
 
 ```bash
 npm install d3 d3-geo d3-geo-projection d3-scale-chromatic topojson-client
 ```
 
-### Choropleth Example
+### 分级统计图示例
 
 ```javascript
 import * as d3 from 'd3';
@@ -40,7 +40,7 @@ const svg = d3.select('#map').append('svg')
 const projection = d3.geoMercator().fitSize([width, height], geojson);
 const path = d3.geoPath(projection);
 
-// Color scale
+// 颜色比例尺
 const color = d3.scaleQuantize()
   .domain([0, d3.max(geojson.features, d => d.properties.density)])
   .range(d3.schemeBlues[7]);
@@ -56,9 +56,9 @@ svg.selectAll('path')
   .text(d => `${d.properties.name}: ${d.properties.density}`);
 ```
 
-### D3 + Mapbox/MapLibre Integration Pattern
+### D3 + Mapbox/MapLibre 集成模式
 
-Overlay D3 SVG on a MapLibre map so features reproject and zoom with the basemap:
+将 D3 SVG 叠加到 MapLibre 地图上，使要素随底图重投影和缩放：
 
 ```javascript
 import maplibregl from 'maplibre-gl';
@@ -99,7 +99,7 @@ map.on('load', () => {
     .attr('stroke', '#333')
     .attr('opacity', 0.7);
 
-  // Redraw on map movement
+  // 地图移动时重绘
   map.on('viewreset', () => features.attr('d', path));
   map.on('move', () => features.attr('d', path));
 });
@@ -109,39 +109,39 @@ map.on('load', () => {
 
 ## Apache ECharts 5.x
 
-Apache ECharts includes built-in map and geo components for combining charts with geographic visualization.
+Apache ECharts 内置地图和地理组件，可将图表与地理可视化结合。
 
-- **Website:** [echarts.apache.org](https://echarts.apache.org)
-- **Key Strengths:** Rich chart types, map series, tooltip integration, large dataset support
-- **Best For:** Dashboard map-chart combos, scatter/bubble maps, linked views
+- **官网：** [echarts.apache.org](https://echarts.apache.org)
+- **核心优势：** 丰富图表类型、地图系列、提示框集成、大数据集支持
+- **最适合：** 仪表盘中的地图-图表组合、散点/气泡地图、联动视图
 
-### Install
+### 安装
 
 ```bash
 npm install echarts
 ```
 
-### ECharts 5.x Geo Features
+### ECharts 5.x 地理功能
 
-- **GeoJSON registration:** Load custom region boundaries
-- **Visual map:** Continuous and piecewise data mapping to color
-- **Scatter on map:** Plot points with size/color data encoding
-- **Lines series:** Flow/OD lines with animation
-- **Large dataset support:** `dataset` component with `transform` for filtering/sorting
-- **Universal transitions:** Animated transitions between chart types
+- **GeoJSON 注册：** 加载自定义区域边界
+- **视觉映射：** 连续和分段的数据到颜色映射
+- **地图上的散点：** 绘制带有大小/颜色数据编码的点
+- **线系列：** 带动画的流量/OD 线
+- **大数据集支持：** `dataset` 组件 + `transform` 用于过滤/排序
+- **全局过渡：** 图表类型之间的动画过渡
 
-### Map + Chart Linked Example
+### 地图 + 图表联动示例
 
 ```javascript
 import * as echarts from 'echarts';
 
-// Register GeoJSON for your region
+// 注册你的区域 GeoJSON
 echarts.registerMap('china', chinaGeoJSON);
 
 const chart = echarts.init(document.getElementById('dashboard'));
 
 chart.setOption({
-  // Shared dataset
+  // 共享数据集
   dataset: {
     source: [
       ['province', 'gdp', 'population'],
@@ -151,7 +151,7 @@ chart.setOption({
       // ...
     ]
   },
-  // Grid layout: map on left, bar chart on right
+  // 网格布局：左侧地图，右侧柱状图
   grid: { left: '55%', right: '5%', top: '15%', bottom: '10%' },
   xAxis: { type: 'value' },
   yAxis: { type: 'category', inverse: true },
@@ -183,25 +183,25 @@ chart.setOption({
 
 ## Observable Framework
 
-Observable Framework is a markdown-based static site generator for data apps with built-in reactive data loaders.
+Observable Framework 是基于 Markdown 的静态站点生成器，用于数据应用，内置响应式数据加载器。
 
-- **Website:** [observablehq.com/framework](https://observablehq.com/framework)
-- **Key Strengths:** Markdown + JS code blocks, reactive data flow, built-in Plot/D3/MapLibre, deploys as static site
-- **Best For:** Data journalism, geo dashboards, shareable analytical reports
+- **官网：** [observablehq.com/framework](https://observablehq.com/framework)
+- **核心优势：** Markdown + JS 代码块、响应式数据流、内置 Plot/D3/MapLibre、部署为静态站点
+- **最适合：** 数据新闻、地理仪表盘、可分享的分析报告
 
-### Quick Geo Dashboard
+### 快速地理仪表盘
 
-In an Observable Framework project, write Markdown with embedded JS:
+在 Observable Framework 项目中，编写嵌入 JS 的 Markdown：
 
 ````markdown
-# Regional Population Dashboard
+# 区域人口仪表盘
 
 ```js
 const data = await FileAttachment("data/regions.geojson").json();
 ```
 
 ```js
-// Interactive MapLibre map
+// 交互式 MapLibre 地图
 const map = new maplibregl.Map({
   container: display(document.createElement("div")),
   style: "https://demotiles.maplibre.org/style.json",
@@ -210,7 +210,7 @@ const map = new maplibregl.Map({
 ```
 
 ```js
-// Linked histogram using Observable Plot
+// 使用 Observable Plot 的联动直方图
 Plot.plot({
   marks: [
     Plot.rectY(data.features, Plot.binX(
@@ -223,19 +223,19 @@ Plot.plot({
 ```
 ````
 
-> Observable Framework deploys as a static site -- no server required. Data loaders run at build time, so dashboards are fast even with heavy data processing.
+> Observable Framework 部署为静态站点——无需服务器。数据加载器在构建时运行，因此即使数据处理较重，仪表盘也很快。
 
 ---
 
-## Observable Plot + Geo
+## Observable Plot + 地理
 
-Observable Plot provides a concise, high-level API for geo-aware statistical graphics.
+Observable Plot 提供简洁的高级 API，用于支持地理感知的统计图形。
 
-- **Website:** [observablehq.com/plot](https://observablehq.com/plot)
-- **Key Strengths:** Declarative API, geo mark, faceting, automatic scales
-- **Best For:** Exploratory geo-statistical analysis, quick geo plots
+- **官网：** [observablehq.com/plot](https://observablehq.com/plot)
+- **核心优势：** 声明式 API、地理标记、分面、自动比例尺
+- **最适合：** 探索性地理统计分析、快速地理绘图
 
-### Install
+### 安装
 
 ```bash
 npm install @observablehq/plot
@@ -244,7 +244,7 @@ npm install @observablehq/plot
 ```javascript
 import * as Plot from '@observablehq/plot';
 
-// Choropleth in ~5 lines
+// 约 5 行代码实现分级统计图
 const chart = Plot.plot({
   projection: 'albers-usa',
   color: { scheme: 'blues', legend: true },
@@ -261,15 +261,15 @@ document.getElementById('chart').append(chart);
 
 ---
 
-## Plotly.js Maps
+## Plotly.js 地图
 
-Plotly.js includes map trace types for combining geographic and statistical visualizations.
+Plotly.js 包含地图 trace 类型，可将地理和统计可视化结合。
 
-- **Website:** [plotly.com/javascript](https://plotly.com/javascript)
-- **Key Strengths:** Interactive, scattergeo/choropleth traces, Mapbox integration, Python/R interop
-- **Best For:** Interactive dashboards, scientific geo-visualization
+- **官网：** [plotly.com/javascript](https://plotly.com/javascript)
+- **核心优势：** 交互式、scattergeo/choropleth trace、Mapbox 集成、Python/R 互操作
+- **最适合：** 交互式仪表盘、科学地理可视化
 
-### Install
+### 安装
 
 ```bash
 npm install plotly.js-dist
@@ -278,7 +278,7 @@ npm install plotly.js-dist
 ```javascript
 import Plotly from 'plotly.js-dist';
 
-// Choropleth map
+// 分级统计图
 Plotly.newPlot('map', [{
   type: 'choropleth',
   locations: ['CA', 'TX', 'NY'],
@@ -289,7 +289,7 @@ Plotly.newPlot('map', [{
   geo: { scope: 'usa', showlakes: true, lakecolor: '#99c0db' }
 });
 
-// Scattergeo for point data
+// 点数据的 Scattergeo
 Plotly.newPlot('scatter', [{
   type: 'scattergeo',
   lat: [39.9, 31.2, 23.1],
@@ -301,43 +301,43 @@ Plotly.newPlot('scatter', [{
 
 ---
 
-## Integration Patterns: Chart + Map Sync
+## 集成模式：图表 + 地图同步
 
-Patterns for synchronizing chart selections with map views for coordinated multi-view analysis.
+用于同步图表选择和地图视图的模式，实现协调的多视图分析。
 
-### Pattern 1: Click-to-Filter
+### 模式 1：点击过滤
 
-Select a region on the map to filter data in an adjacent chart.
+在地图上选择一个区域，过滤相邻图表中的数据。
 
-### Pattern 2: Brushing & Linking
+### 模式 2：刷选联动
 
-Brush a range on a chart (e.g., histogram) and highlight corresponding features on the map.
+在图表上刷选一个范围（例如直方图），在地图上高亮对应的要素。
 
-### Pattern 3: Tooltip Coordination
+### 模式 3：提示框协调
 
-Hover over a chart element to highlight the geographic feature and vice versa.
+悬停在图表元素上高亮地理要素，反之亦然。
 
-### Pattern 4: Shared State Management
+### 模式 4：共享状态管理
 
-Use a shared state store (e.g., Zustand, Redux) to keep map and chart views in sync.
+使用共享状态存储（例如 Zustand、Redux）保持地图和图表视图同步。
 
-| Pattern | Complexity | Libraries | Use Case |
+| 模式 | 复杂度 | 库 | 使用场景 |
 |---------|-----------|-----------|----------|
-| Click-to-Filter | Low | Any map + chart lib | Region-based dashboards |
-| Brushing & Linking | Medium | D3 + Leaflet/MapLibre | Exploratory analysis |
-| Tooltip Coordination | Low | ECharts or Plotly | Hover-based insight |
-| Shared State | Medium-High | React + MapLibre + D3 | Full dashboard applications |
+| 点击过滤 | 低 | 任意地图 + 图表库 | 基于区域的仪表盘 |
+| 刷选联动 | 中等 | D3 + Leaflet/MapLibre | 探索性分析 |
+| 提示框协调 | 低 | ECharts 或 Plotly | 悬停式洞察 |
+| 共享状态 | 中高 | React + MapLibre + D3 | 完整仪表盘应用 |
 
-### Synchronized Brushing Example (D3 + MapLibre)
+### 同步刷选示例（D3 + MapLibre）
 
 ```javascript
 import * as d3 from 'd3';
 import maplibregl from 'maplibre-gl';
 
-// Shared selection state
+// 共享选择状态
 let selectedIds = new Set();
 
-// --- Histogram with brush ---
+// --- 带刷选的直方图 ---
 const brush = d3.brushX()
   .extent([[0, 0], [chartWidth, chartHeight]])
   .on('brush end', ({ selection }) => {
@@ -355,29 +355,29 @@ const brush = d3.brushX()
 
 svg.append('g').call(brush);
 
-// --- Map responds to brush ---
+// --- 地图响应刷选 ---
 function updateMap() {
   map.setPaintProperty('points-layer', 'circle-opacity', [
     'case',
     ['in', ['get', 'id'], ['literal', [...selectedIds]]],
-    1.0,  // selected
-    0.15  // unselected
+    1.0,  // 选中
+    0.15  // 未选中
   ]);
 }
 
-// --- Bars respond to brush ---
+// --- 柱状图响应刷选 ---
 function updateBars() {
   svg.selectAll('.bar')
     .attr('opacity', d => selectedIds.size === 0 || selectedIds.has(d.id) ? 1 : 0.15);
 }
 ```
 
-## Comparison Table
+## 对比表
 
-| Library | Map Types | Chart Types | Bundle Size | Framework | Best For |
+| 库 | 地图类型 | 图表类型 | 打包体积 | 框架 | 最适合 |
 |---------|-----------|-------------|-------------|-----------|----------|
-| D3.js | Custom (any projection) | Unlimited (custom) | ~30 KB (d3-geo) | Vanilla JS | Full control |
-| ECharts 5.x | Registered GeoJSON maps | 20+ chart types | ~300 KB | Vanilla / Vue / React | All-in-one dashboards |
-| Observable Plot | Built-in projections | Statistical marks | ~80 KB | Observable / vanilla | Quick geo-stat analysis |
-| Plotly.js | Scattergeo, choropleth, Mapbox | 40+ trace types | ~1 MB | Vanilla / React / Python | Interactive dashboards |
-| Observable Framework | MapLibre, D3, Plot | Any JS library | Static site | Markdown + JS | Data journalism |
+| D3.js | 自定义（任意投影） | 无限（自定义） | ~30 KB (d3-geo) | 原生 JS | 完全控制 |
+| ECharts 5.x | 注册 GeoJSON 地图 | 20+ 种图表类型 | ~300 KB | 原生 / Vue / React | 一体化仪表盘 |
+| Observable Plot | 内置投影 | 统计标记 | ~80 KB | Observable / 原生 | 快速地理统计分析 |
+| Plotly.js | Scattergeo、choropleth、Mapbox | 40+ 种 trace 类型 | ~1 MB | 原生 / React / Python | 交互式仪表盘 |
+| Observable Framework | MapLibre、D3、Plot | 任意 JS 库 | 静态站点 | Markdown + JS | 数据新闻 |

@@ -1,84 +1,84 @@
-# Thematic Maps
+# 专题地图
 
-> Techniques for representing spatial data through visual variables -- color, size, shape, and pattern.
+> 通过视觉变量（颜色、大小、形状和图案）表示空间数据的技术。
 
-> **Quick Picks**
-> - **SOTA**: [Kepler.gl](https://kepler.gl) -- drag-and-drop thematic mapping with zero code
-> - **Free Best**: [QGIS](https://qgis.org) -- full classification control, print-quality output
-> - **Fastest Setup**: [Kepler.gl](https://kepler.gl) -- drop a CSV/GeoJSON, get an interactive map in seconds
+> **快速推荐**
+> - **最先进**: [Kepler.gl](https://kepler.gl) -- 拖拽式零代码专题制图
+> - **最佳免费**: [QGIS](https://qgis.org) -- 完整的分类控制，印刷级输出
+> - **最快上手**: [Kepler.gl](https://kepler.gl) -- 放入 CSV/GeoJSON，秒级获得交互式地图
 
-## Choropleth Maps
+## 分级设色图
 
-Maps where areas are shaded in proportion to a statistical variable.
+根据统计变量对区域进行阴影着色的地图。
 
-### Classification Methods
+### 分类方法
 
-| Method | Description | Best For | Watch Out |
-|--------|-------------|----------|-----------|
-| **Equal Interval** | Divides range into equal-width classes | Evenly distributed data | Skewed data creates empty classes |
-| **Quantile** | Each class has equal number of features | Emphasizing rank/distribution | Can split similar values into different classes |
-| **Natural Breaks (Jenks)** | Minimizes within-class variance | Revealing natural groupings | Not comparable across datasets |
-| **Standard Deviation** | Classes based on distance from mean | Showing deviation from average | Assumes roughly normal distribution |
-| **Manual** | User-defined breakpoints | Domain-specific thresholds | Requires domain knowledge |
+| 方法 | 描述 | 最佳适用 | 注意事项 |
+|------|------|---------|---------|
+| **等间距** | 将范围分成等宽的类别 | 均匀分布的数据 | 偏态数据会产生空类别 |
+| **分位数** | 每个类别包含相同数量的要素 | 强调排名/分布 | 可能将相似值分到不同类别 |
+| **自然断点 (Jenks)** | 最小化类内方差 | 揭示自然分组 | 不同数据集间不可比较 |
+| **标准差** | 基于与均值距离的分类 | 展示与平均值的偏差 | 假设近似正态分布 |
+| **手动** | 用户自定义断点 | 特定领域阈值 | 需要领域知识 |
 
-### Classification Method Comparison
+### 分类方法比较
 
-When choosing a classification method, consider your data distribution:
+选择分类方法时，需考虑数据分布：
 
-- **Uniform data** -> Equal Interval works well
-- **Skewed data** (common in population, income) -> Quantile or Natural Breaks
-- **Data with known thresholds** (e.g., air quality index levels) -> Manual breaks
-- **Comparing to a baseline** -> Standard Deviation
+- **均匀数据** -> 等间距效果好
+- **偏态数据**（常见于人口、收入数据）-> 分位数或自然断点
+- **有已知阈值的数据**（如空气质量指数等级）-> 手动断点
+- **与基准对比** -> 标准差
 
-> **Rule of thumb:** Start with Natural Breaks (Jenks) for exploratory analysis. Switch to Quantile if you need equal visual weight per class. Use Manual when your domain has established thresholds.
+> **经验法则:** 探索性分析优先使用自然断点（Jenks）。如需每个类别具有相同的视觉权重，切换到分位数。当领域有既定阈值时使用手动分类。
 
-### Color Schemes
+### 配色方案
 
-- **Sequential:** Light-to-dark for ordered data (e.g., population density)
-- **Diverging:** Two-hue scheme for data with a meaningful midpoint (e.g., temperature anomaly)
-- **Qualitative:** Distinct hues for categorical data (e.g., land use types)
+- **顺序色**: 浅到深，用于有序数据（如人口密度）
+- **发散色**: 双色调方案，用于有意义中间点的数据（如温度异常）
+- **定性色**: 不同色调，用于分类数据（如土地利用类型）
 
-### Color Palette Resources
+### 调色板资源
 
-| Resource | URL | Type | Notes |
-|----------|-----|------|-------|
-| ColorBrewer 2.0 | [colorbrewer2.org](https://colorbrewer2.org) | Sequential, diverging, qualitative | The classic -- includes colorblind-safe flags |
-| CARTOColors | [carto.com/carto-colors](https://carto.com/carto-colors) | Sequential, diverging, qualitative | Modern palettes designed for map visualization |
-| Viridis | [bids.github.io/colormap](https://bids.github.io/colormap/) | Sequential (perceptually uniform) | Colorblind-safe, prints well in grayscale |
-| d3-scale-chromatic | [d3js.org/d3-scale-chromatic](https://d3js.org/d3-scale-chromatic) | All types | JS-ready, includes all ColorBrewer schemes |
-| Chroma.js | [gka.github.io/chroma.js](https://gka.github.io/chroma.js/) | Programmatic | Generate custom scales, interpolate colors |
-| Viz Palette | [projects.susielu.com/viz-palette](https://projects.susielu.com/viz-palette) | Testing tool | Check palette distinctiveness and colorblind safety |
-
----
-
-## Kepler.gl for Quick Thematic Mapping
-
-[Kepler.gl](https://kepler.gl) is an open-source tool by Vis.gl for creating thematic maps without code:
-
-- **Input:** Drop CSV, GeoJSON, or Arrow files directly into the browser
-- **Map types:** Choropleth, point, cluster, hex bin, heat map, arc, line, grid, H3
-- **Classification:** Built-in quantile, equal interval, and custom break support
-- **Export:** Image, HTML (self-contained), JSON config
-- **Sharing:** Save and share map configurations as JSON
-
-**When to use Kepler.gl vs code:**
-- Use Kepler.gl for exploration, stakeholder demos, and quick analysis
-- Graduate to D3/MapLibre/deck.gl when you need custom interactivity, embedded dashboards, or production deployment
+| 资源 | 网址 | 类型 | 备注 |
+|------|------|------|------|
+| ColorBrewer 2.0 | [colorbrewer2.org](https://colorbrewer2.org) | 顺序色、发散色、定性色 | 经典之作——含色盲安全标识 |
+| CARTOColors | [carto.com/carto-colors](https://carto.com/carto-colors) | 顺序色、发散色、定性色 | 专为地图可视化设计的现代调色板 |
+| Viridis | [bids.github.io/colormap](https://bids.github.io/colormap/) | 顺序色（感知均匀） | 色盲安全，灰度打印效果好 |
+| d3-scale-chromatic | [d3js.org/d3-scale-chromatic](https://d3js.org/d3-scale-chromatic) | 所有类型 | JS 即用，包含所有 ColorBrewer 方案 |
+| Chroma.js | [gka.github.io/chroma.js](https://gka.github.io/chroma.js/) | 编程式 | 生成自定义色阶，插值颜色 |
+| Viz Palette | [projects.susielu.com/viz-palette](https://projects.susielu.com/viz-palette) | 测试工具 | 检查调色板区分度和色盲安全性 |
 
 ---
 
-## Point & Cluster Maps
+## Kepler.gl 快速专题制图
 
-Represent discrete locations with symbols, optionally clustered at lower zoom levels.
+[Kepler.gl](https://kepler.gl) 是 Vis.gl 开发的开源工具，用于无代码创建专题地图：
 
-- **Proportional symbols:** Circle size mapped to a variable
-- **Categorical markers:** Icon or color by category
-- **Clustering:** Aggregate dense points (Supercluster, Leaflet.markercluster)
+- **输入:** 直接在浏览器中拖放 CSV、GeoJSON 或 Arrow 文件
+- **地图类型:** 分级设色、点、聚类、六边形分箱、热力图、弧线、线条、网格、H3
+- **分类:** 内置分位数、等间距和自定义断点支持
+- **导出:** 图片、HTML（自包含）、JSON 配置
+- **分享:** 以 JSON 保存和分享地图配置
 
-### Clustering Configuration
+**何时使用 Kepler.gl vs 代码：**
+- 用 Kepler.gl 进行探索、利益相关者演示和快速分析
+- 当需要自定义交互、嵌入式仪表板或生产部署时，转向 D3/MapLibre/deck.gl
+
+---
+
+## 点与聚类地图
+
+用符号表示离散位置，可在较低缩放级别进行聚类。
+
+- **比例符号:** 圆圈大小映射到变量
+- **分类标记:** 按类别设置图标或颜色
+- **聚类:** 聚合密集点（Supercluster, Leaflet.markercluster）
+
+### 聚类配置
 
 ```javascript
-// MapLibre GL JS built-in clustering
+// MapLibre GL JS 内置聚类
 map.addSource('earthquakes', {
   type: 'geojson',
   data: '/data/earthquakes.geojson',
@@ -104,37 +104,37 @@ map.addLayer({
 
 ---
 
-## Heat Maps
+## 热力图
 
-Continuous surface representation of point density or weighted values.
+点密度或加权值的连续曲面表示。
 
-- **Kernel density estimation** for smooth surfaces
-- **Configurable:** radius, intensity, color gradient
-- **Libraries:** Leaflet.heat, MapLibre heatmap layer, deck.gl HeatmapLayer
+- **核密度估计**用于平滑曲面
+- **可配置:** 半径、强度、颜色渐变
+- **库:** Leaflet.heat, MapLibre heatmap 图层, deck.gl HeatmapLayer
 
-### Heat Map Parameter Tuning
+### 热力图参数调优
 
-| Parameter | Effect | Typical Range |
-|-----------|--------|---------------|
-| Radius | Size of influence per point | 10-50 pixels |
-| Intensity | Multiplier for density values | 0.1-5.0 |
-| Weight | Per-point contribution | Property-driven or uniform |
-| Max Zoom | Level at which full intensity applies | 15-18 |
-| Color Ramp | Maps density to color gradient | Blue-Yellow-Red is common |
+| 参数 | 效果 | 典型范围 |
+|------|------|---------|
+| 半径 | 每个点的影响范围大小 | 10-50 像素 |
+| 强度 | 密度值的乘数 | 0.1-5.0 |
+| 权重 | 每个点的贡献 | 属性驱动或均匀 |
+| 最大缩放 | 全强度应用的缩放级别 | 15-18 |
+| 颜色渐变 | 将密度映射到颜色渐变 | 蓝-黄-红是常见选择 |
 
-> **Tip:** Heat maps are best for showing density patterns. Do not use them for data that should be shown as exact values -- use proportional symbols instead.
+> **提示:** 热力图最适合展示密度模式。不要用它来展示需要精确值的数据——请改用比例符号。
 
 ---
 
-## Flow Maps (OD Visualization)
+## 流量图（OD 可视化）
 
-Visualize movement, migration, or trade between origin-destination pairs.
+可视化起点-终点对之间的移动、迁移或贸易。
 
-- **Arc maps:** Curved lines between OD pairs
-- **[Flowmap.blue](https://flowmap.blue):** Dedicated flow visualization tool (see Temporal Animation page)
-- **deck.gl ArcLayer / LineLayer:** GPU-accelerated flow rendering
+- **弧线图:** OD 对之间的曲线
+- **[Flowmap.blue](https://flowmap.blue):** 专用流量可视化工具（见时序动画页面）
+- **deck.gl ArcLayer / LineLayer:** GPU 加速的流量渲染
 
-### Flow Map Data Format
+### 流量图数据格式
 
 ```json
 [
@@ -143,61 +143,60 @@ Visualize movement, migration, or trade between origin-destination pairs.
 ]
 ```
 
-Key styling decisions:
-- **Line width** proportional to flow volume
-- **Color** for direction or category
-- **Opacity** to handle overlapping flows
-- **Curvature** to distinguish direction (clockwise = outgoing convention)
+关键样式决策：
+- **线宽**与流量成正比
+- **颜色**用于方向或类别
+- **透明度**处理重叠流量
+- **弯曲度**区分方向（顺时针 = 流出惯例）
 
 ---
 
-## Bivariate & Multivariate Maps
+## 双变量与多变量地图
 
-Show two or more variables simultaneously on a single map.
+在单个地图上同时展示两个或多个变量。
 
-- **Bivariate choropleth:** 3x3 or 4x4 color grids combining two variables
-- **Dot density:** Multiple colored dots for different categories
-- **Small multiples:** Side-by-side maps for comparison
+- **双变量分级设色:** 3x3 或 4x4 颜色网格组合两个变量
+- **点密度:** 不同颜色的点表示不同类别
+- **小多图:** 并排地图进行比较
 
-### Bivariate Legend Construction
+### 双变量图例构造
 
-A 3x3 bivariate choropleth uses a grid of 9 colors, blending two sequential schemes:
+3x3 双变量分级设色使用 9 种颜色的网格，混合两个顺序色方案：
 
 ```
-           Variable B (low -> high)
-            Low     Med     High
-V   High | #574249 #627F8C #64ACBE
-a   Med  | #985356 #AD9EA5 #B0D5DF
-r   Low  | #C85A5A #E4ACAC #E8E8E8
-A
+           变量 B（低 -> 高）
+            低      中      高
+变   高 | #574249 #627F8C #64ACBE
+量   中 | #985356 #AD9EA5 #B0D5DF
+A   低 | #C85A5A #E4ACAC #E8E8E8
 ```
 
-Steps:
-1. Classify each variable into 3 classes (tertiles/quantiles)
-2. Assign each combination a color from the 3x3 grid
-3. Include the 2D legend on the map -- readers need it to decode
+步骤：
+1. 将每个变量分为 3 个类别（三分位数/分位数）
+2. 为每个组合分配 3x3 网格中的颜色
+3. 在地图上包含 2D 图例——读者需要它来解读
 
-> **Resource:** Joshua Stevens' guide to bivariate choropleth maps is the definitive reference.
-
----
-
-## Tool Recommendations
-
-| Map Type | Recommended Tools |
-|----------|------------------|
-| Choropleth | QGIS, D3.js, Mapbox Studio, Kepler.gl |
-| Point & Cluster | Leaflet + Supercluster, MapLibre, deck.gl |
-| Heat Map | Leaflet.heat, MapLibre, deck.gl HeatmapLayer |
-| Flow Map | Flowmap.blue, deck.gl ArcLayer, D3.js |
-| Bivariate | QGIS (manual), D3.js, Observable Plot |
+> **参考资源:** Joshua Stevens 的双变量分级设色地图指南是权威参考。
 
 ---
 
-## Accessibility Guidelines for Color
+## 工具推荐
 
-- Always test with a colorblind simulator ([Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/), Sim Daltonism)
-- Use ColorBrewer's "colorblind safe" filter when choosing palettes
-- Provide redundant encoding: pattern + color, or size + color
-- For sequential schemes, Viridis family (viridis, plasma, inferno, magma) is perceptually uniform and colorblind-safe
-- Maximum 7 classes for choropleth maps (5 is often better)
-- Include numeric values in tooltips and legends, not just color
+| 地图类型 | 推荐工具 |
+|---------|---------|
+| 分级设色 | QGIS, D3.js, Mapbox Studio, Kepler.gl |
+| 点与聚类 | Leaflet + Supercluster, MapLibre, deck.gl |
+| 热力图 | Leaflet.heat, MapLibre, deck.gl HeatmapLayer |
+| 流量图 | Flowmap.blue, deck.gl ArcLayer, D3.js |
+| 双变量 | QGIS（手动）, D3.js, Observable Plot |
+
+---
+
+## 颜色无障碍指南
+
+- 始终使用色盲模拟器测试（[Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/), Sim Daltonism）
+- 选择调色板时使用 ColorBrewer 的"色盲安全"筛选
+- 提供冗余编码：图案 + 颜色，或大小 + 颜色
+- 对于顺序色方案，Viridis 系列（viridis, plasma, inferno, magma）感知均匀且色盲安全
+- 分级设色图最多 7 个类别（5 个通常更好）
+- 在工具提示和图例中包含数值，而不仅仅是颜色

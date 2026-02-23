@@ -1,31 +1,31 @@
-# Performance Optimization
+# 性能优化
 
-Geospatial applications often deal with large datasets, complex geometries, and real-time rendering demands. This guide covers optimization strategies across the entire stack -- from database queries to browser rendering.
+地理空间应用通常需要处理大数据集、复杂几何和实时渲染需求。本指南涵盖了从数据库查询到浏览器渲染的全栈优化策略。
 
-> **Quick Picks**
-> - **Zero-infra tile serving:** PMTiles on CDN (Cloudflare R2 for free egress)
-> - **Vector tile generation:** Tippecanoe (the standard tool)
-> - **Cloud raster access:** Cloud-Optimized GeoTIFF with HTTP range requests
-> - **Client-side geo processing:** WebAssembly (GEOS via geos-wasm, Proj via proj4js)
-> - **Fastest rendering:** MapLibre GL JS or Deck.gl (WebGL-based)
+> **快速推荐**
+> - **零基础设施瓦片服务:** PMTiles 放在 CDN 上（Cloudflare R2 免费出站流量）
+> - **矢量瓦片生成:** Tippecanoe（标准工具）
+> - **云端栅格访问:** 云优化 GeoTIFF 配合 HTTP range request
+> - **客户端地理处理:** WebAssembly（GEOS 通过 geos-wasm，Proj 通过 proj4js）
+> - **最快渲染:** MapLibre GL JS 或 Deck.gl（基于 WebGL）
 
 ---
 
-## Vector Tile Optimization
+## 矢量瓦片优化
 
-Vector tiles are the most efficient way to deliver large feature datasets to the browser. Proper optimization can reduce tile sizes by 10x or more.
+矢量瓦片是将大型要素数据集传送到浏览器的最高效方式。适当的优化可以将瓦片大小减少 10 倍或更多。
 
 ### Tippecanoe
 
-Mapbox's tippecanoe is the standard tool for generating optimized vector tilesets.
+Mapbox 的 tippecanoe 是生成优化矢量瓦片集的标准工具。
 
-Key strategies:
+关键策略：
 
-- **Simplification**: Reduce vertex count at lower zoom levels (`--simplification`)
-- **Feature dropping**: Remove less important features at lower zooms (`--drop-densest-as-needed`)
-- **Attribute filtering**: Include only needed properties (`--include`)
-- **Zoom range**: Set appropriate min/max zoom per layer (`--minimum-zoom`, `--maximum-zoom`)
-- **Tile size limits**: Cap tile sizes to prevent slow rendering (`--maximum-tile-bytes`)
+- **简化**: 在较低缩放级别减少顶点数量（`--simplification`）
+- **要素丢弃**: 在较低缩放级别移除不太重要的要素（`--drop-densest-as-needed`）
+- **属性过滤**: 仅包含所需属性（`--include`）
+- **缩放范围**: 为每个图层设置合适的最小/最大缩放（`--minimum-zoom`, `--maximum-zoom`）
+- **瓦片大小限制**: 限制瓦片大小以防止渲染缓慢（`--maximum-tile-bytes`）
 
 ```bash
 tippecanoe -o output.pmtiles \
@@ -36,20 +36,20 @@ tippecanoe -o output.pmtiles \
   input.geojson
 ```
 
-### Geometry Simplification
+### 几何简化
 
-| Algorithm | Use Case | Library |
-|-----------|----------|---------|
-| Douglas-Peucker | General simplification | GEOS, Shapely, Turf |
-| Visvalingam-Whyatt | Area-based, better visual quality | Topojson, Mapshaper |
-| Topology-preserving | Shared boundaries (admin areas) | Mapshaper, PostGIS |
+| 算法 | 用途 | 库 |
+|------|------|---|
+| Douglas-Peucker | 通用简化 | GEOS, Shapely, Turf |
+| Visvalingam-Whyatt | 基于面积，更好的视觉质量 | Topojson, Mapshaper |
+| 拓扑保持 | 共享边界（行政区域） | Mapshaper, PostGIS |
 
-### PMTiles: Zero-Infrastructure Tile Serving
+### PMTiles: 零基础设施瓦片服务
 
-[PMTiles](https://protomaps.com/docs/pmtiles) is a single-file tile archive that supports HTTP range requests, eliminating the need for a tile server.
+[PMTiles](https://protomaps.com/docs/pmtiles) 是一种单文件瓦片归档格式，支持 HTTP range request，无需瓦片服务器。
 
 ```javascript
-// MapLibre + PMTiles protocol
+// MapLibre + PMTiles 协议
 import { Protocol } from 'pmtiles';
 import maplibregl from 'maplibre-gl';
 
@@ -69,23 +69,23 @@ const map = new maplibregl.Map({
 });
 ```
 
-**Deployment:** Upload `.pmtiles` file to S3/R2/GCS with CORS headers. No server needed.
+**部署:** 将 `.pmtiles` 文件上传到 S3/R2/GCS 并设置 CORS 头。无需服务器。
 
-### Before/After File Size Examples
+### 文件大小前后对比
 
-| Dataset | GeoJSON | Shapefile | PMTiles (z2-14) | Reduction |
+| 数据集 | GeoJSON | Shapefile | PMTiles (z2-14) | 缩减率 |
 |---|---|---|---|---|
-| US counties (3K features) | 45 MB | 12 MB | 3 MB | 93% |
-| NYC buildings (1M features) | 2.1 GB | 800 MB | 120 MB | 94% |
-| Global admin boundaries | 350 MB | 150 MB | 25 MB | 93% |
+| 美国县界（3K 要素） | 45 MB | 12 MB | 3 MB | 93% |
+| 纽约建筑（100 万要素） | 2.1 GB | 800 MB | 120 MB | 94% |
+| 全球行政边界 | 350 MB | 150 MB | 25 MB | 93% |
 
 ---
 
-## Raster Optimization
+## 栅格优化
 
-### Cloud Optimized GeoTIFF (COG)
+### 云优化 GeoTIFF (COG)
 
-COGs allow efficient range-request access to raster data on cloud storage without downloading entire files.
+COG 允许对云存储上的栅格数据进行高效的 range request 访问，无需下载整个文件。
 
 ```bash
 gdal_translate input.tif output_cog.tif \
@@ -95,25 +95,25 @@ gdal_translate input.tif output_cog.tif \
   -co BLOCKSIZE=512
 ```
 
-### Key Raster Optimization Techniques
+### 关键栅格优化技术
 
-| Technique | Purpose | Tool |
-|-----------|---------|------|
-| Overviews (pyramids) | Fast display at lower zooms | gdaladdo |
-| Compression (ZSTD, LZW, JPEG) | Reduce file size | gdal_translate |
-| Tiling (internal tiles) | Enable partial reads | gdal_translate (-co TILED=YES) |
-| COG conversion | Cloud-native access | gdal_translate (-of COG) |
-| Band reduction | Remove unused bands | gdal_translate (-b) |
-| Bit depth optimization | Reduce precision where possible | gdal_translate (-ot) |
+| 技术 | 目的 | 工具 |
+|------|------|------|
+| 概览（金字塔） | 低缩放级别快速显示 | gdaladdo |
+| 压缩（ZSTD, LZW, JPEG） | 减小文件大小 | gdal_translate |
+| 切片（内部瓦片） | 启用部分读取 | gdal_translate (-co TILED=YES) |
+| COG 转换 | 云原生访问 | gdal_translate (-of COG) |
+| 波段缩减 | 移除未使用的波段 | gdal_translate (-b) |
+| 位深优化 | 在可能的地方降低精度 | gdal_translate (-ot) |
 
-### COG Reading Pattern (Client-Side)
+### COG 读取模式（客户端）
 
-Cloud-Optimized GeoTIFFs enable reading specific regions via HTTP range requests without downloading the entire file.
+云优化 GeoTIFF 允许通过 HTTP range request 读取特定区域，无需下载整个文件。
 
 ```javascript
 import GeoTIFF from 'geotiff';
 
-// Read a specific bounding box from a remote COG
+// 从远程 COG 读取特定范围框
 const tiff = await GeoTIFF.fromUrl('https://s3.example.com/data.tif');
 const image = await tiff.getImage();
 const data = await image.readRasters({
@@ -123,98 +123,98 @@ const data = await image.readRasters({
 });
 ```
 
-### Compression Comparison (1 GB uncompressed GeoTIFF)
+### 压缩比较（1 GB 未压缩 GeoTIFF）
 
-| Compression | File Size | Read Speed | Best For |
+| 压缩方式 | 文件大小 | 读取速度 | 最佳适用 |
 |---|---|---|---|
-| None | 1000 MB | Fastest | Local SSD |
-| LZW | 450 MB | Fast | General purpose |
-| ZSTD | 380 MB | Fast | Modern systems (best ratio + speed) |
-| DEFLATE | 420 MB | Moderate | Maximum compatibility |
-| JPEG (lossy) | 120 MB | Fast | Visual imagery (RGB) |
-| LERC | 350 MB | Fast | Floating-point elevation data |
+| 无压缩 | 1000 MB | 最快 | 本地 SSD |
+| LZW | 450 MB | 快 | 通用 |
+| ZSTD | 380 MB | 快 | 现代系统（最佳比率+速度） |
+| DEFLATE | 420 MB | 中等 | 最大兼容性 |
+| JPEG（有损） | 120 MB | 快 | 视觉影像（RGB） |
+| LERC | 350 MB | 快 | 浮点高程数据 |
 
 ---
 
-## Spatial Indexing Strategies
+## 空间索引策略
 
-Spatial indexes dramatically speed up queries involving location-based filtering, nearest-neighbor searches, and spatial joins.
+空间索引显著加速涉及位置过滤、最近邻搜索和空间连接的查询。
 
-### Index Types
+### 索引类型
 
-| Index Type | Best For | Implementation |
-|-----------|----------|---------------|
-| R-tree (GiST) | General spatial queries, bounding box | PostGIS (default), SQLite |
-| SP-GiST | Point data, quadtree-like partitioning | PostGIS |
-| BRIN | Very large tables with spatial locality | PostGIS |
-| H3 | Hexagonal grid aggregation, analytics | H3 library, DuckDB |
-| S2 | Global spherical indexing, BigQuery | Google S2, BigQuery |
-| Geohash | Simple prefix-based proximity | Redis, Elasticsearch |
+| 索引类型 | 最佳适用 | 实现 |
+|---------|---------|------|
+| R-tree (GiST) | 通用空间查询，范围框 | PostGIS（默认），SQLite |
+| SP-GiST | 点数据，四叉树式分区 | PostGIS |
+| BRIN | 具有空间局部性的超大表 | PostGIS |
+| H3 | 六边形网格聚合，分析 | H3 库，DuckDB |
+| S2 | 全球球面索引，BigQuery | Google S2，BigQuery |
+| Geohash | 简单的前缀式邻近 | Redis，Elasticsearch |
 
-### PostGIS Index Tips
+### PostGIS 索引技巧
 
 ```sql
--- Standard spatial index
+-- 标准空间索引
 CREATE INDEX idx_geom ON my_table USING GIST (geom);
 
--- Partial index for specific feature types
+-- 特定要素类型的部分索引
 CREATE INDEX idx_buildings ON my_table USING GIST (geom)
   WHERE type = 'building';
 
--- BRIN for large time-series spatial data
+-- 大型时空数据的 BRIN 索引
 CREATE INDEX idx_brin ON sensor_data USING BRIN (geom, timestamp);
 ```
 
-### HTTP Range Requests for Spatial Data
+### HTTP Range Request 用于空间数据
 
-Range requests let clients fetch only the bytes they need from large files. Key formats that support range requests:
+Range request 让客户端只获取大文件中需要的字节。支持 range request 的关键格式：
 
-| Format | Type | Range Request Support | Use Case |
+| 格式 | 类型 | Range Request 支持 | 用途 |
 |---|---|---|---|
-| COG (Cloud-Optimized GeoTIFF) | Raster | Native (internal tiles + overviews) | Remote sensing, elevation |
-| PMTiles | Vector/Raster tiles | Native (directory + tile data) | Map tiles from CDN |
-| GeoParquet | Vector | Via Parquet row groups | Large vector datasets |
-| FlatGeobuf | Vector | Via spatial index + HTTP ranges | Streaming vector features |
+| COG（云优化 GeoTIFF） | 栅格 | 原生（内部瓦片 + 概览） | 遥感，高程 |
+| PMTiles | 矢量/栅格瓦片 | 原生（目录 + 瓦片数据） | CDN 地图瓦片 |
+| GeoParquet | 矢量 | 通过 Parquet 行组 | 大型矢量数据集 |
+| FlatGeobuf | 矢量 | 通过空间索引 + HTTP range | 流式矢量要素 |
 
-### WebAssembly for Client-Side Geo Processing
+### WebAssembly 客户端地理处理
 
-WASM enables running spatial operations in the browser at near-native speed.
+WASM 使浏览器中以接近原生速度运行空间操作成为可能。
 
-| Library | Purpose | Size | Performance |
+| 库 | 用途 | 大小 | 性能 |
 |---|---|---|---|
-| [geos-wasm](https://github.com/nicklockwood/geos-wasm) | GEOS operations (buffer, intersect, union) | ~500 KB | Near-native |
-| [proj4js](https://github.com/proj4js/proj4js) | CRS transformations | ~100 KB | Fast |
-| [Turf.js](https://turfjs.org/) | Spatial analysis (JS, not WASM) | Tree-shakeable | Good for simple ops |
-| [loaders.gl](https://loaders.gl/) | Parse spatial formats (Shapefile, GeoPackage) | Modular | Good |
-| [DuckDB-WASM](https://duckdb.org/docs/api/wasm/) | SQL analytics in browser | ~10 MB | Near-native |
+| [geos-wasm](https://github.com/nicklockwood/geos-wasm) | GEOS 操作（缓冲、相交、合并） | ~500 KB | 接近原生 |
+| [proj4js](https://github.com/proj4js/proj4js) | CRS 转换 | ~100 KB | 快 |
+| [Turf.js](https://turfjs.org/) | 空间分析（JS，非 WASM） | 可按需引入 | 简单操作效果好 |
+| [loaders.gl](https://loaders.gl/) | 解析空间格式（Shapefile, GeoPackage） | 模块化 | 良好 |
+| [DuckDB-WASM](https://duckdb.org/docs/api/wasm/) | 浏览器中 SQL 分析 | ~10 MB | 接近原生 |
 
 ---
 
-## Frontend Rendering Optimization
+## 前端渲染优化
 
-### WebGL Rendering
+### WebGL 渲染
 
-WebGL-based renderers (MapLibre, Deck.gl) can handle hundreds of thousands of features compared to SVG/DOM renderers (Leaflet).
+基于 WebGL 的渲染器（MapLibre, Deck.gl）相比 SVG/DOM 渲染器（Leaflet）可以处理数十万要素。
 
-| Technique | Description | Library |
-|-----------|-------------|---------|
-| GPU-based rendering | Offload geometry to GPU | MapLibre, Deck.gl |
-| Instanced rendering | Reuse geometry for repeated features | Deck.gl |
-| Binary data transfer | Skip JSON parsing with binary formats | Deck.gl (binary) |
+| 技术 | 描述 | 库 |
+|------|------|---|
+| GPU 渲染 | 将几何卸载到 GPU | MapLibre, Deck.gl |
+| 实例化渲染 | 重复要素复用几何 | Deck.gl |
+| 二进制数据传输 | 使用二进制格式跳过 JSON 解析 | Deck.gl（binary） |
 
 ### Web Workers
 
-Offload heavy computation to background threads to keep the UI responsive.
+将繁重计算卸载到后台线程以保持 UI 响应。
 
-- Geometry operations (simplification, buffering)
-- Data parsing (CSV, GeoJSON)
-- Spatial queries (point-in-polygon, nearest neighbor)
+- 几何操作（简化、缓冲）
+- 数据解析（CSV, GeoJSON）
+- 空间查询（点在多边形内、最近邻）
 
-### Virtualization
+### 虚拟化
 
-Only render features visible in the current viewport. Most map libraries do this automatically for tiles, but custom layers may need manual viewport culling.
+仅渲染当前视口中可见的要素。大多数地图库对瓦片自动执行此操作，但自定义图层可能需要手动视口裁剪。
 
-### Web Worker Example
+### Web Worker 示例
 
 ```javascript
 // worker.js
@@ -233,24 +233,24 @@ worker.onmessage = (e) => map.getSource('buffer').setData(e.data);
 
 ---
 
-## Caching Strategies
+## 缓存策略
 
-| Strategy | Layer | Tool | Best For |
-|----------|-------|------|----------|
-| Tile cache | Server | GeoWebCache, Varnish, nginx | Raster/vector tile reuse |
-| CDN | Network | CloudFront, Cloudflare, Fastly | Global tile distribution |
-| Service Worker | Browser | Workbox, custom SW | Offline maps, repeat visits |
-| HTTP caching | Browser | Cache-Control headers | Static tiles, infrequent updates |
-| In-memory cache | Server | Redis, Memcached | Feature API responses |
-| Browser storage | Browser | IndexedDB, Cache API | Offline feature storage |
+| 策略 | 层级 | 工具 | 最佳适用 |
+|------|------|------|---------|
+| 瓦片缓存 | 服务器 | GeoWebCache, Varnish, nginx | 栅格/矢量瓦片复用 |
+| CDN | 网络 | CloudFront, Cloudflare, Fastly | 全球瓦片分发 |
+| Service Worker | 浏览器 | Workbox, 自定义 SW | 离线地图，重复访问 |
+| HTTP 缓存 | 浏览器 | Cache-Control 头 | 静态瓦片，不频繁更新 |
+| 内存缓存 | 服务器 | Redis, Memcached | 要素 API 响应 |
+| 浏览器存储 | 浏览器 | IndexedDB, Cache API | 离线要素存储 |
 
-### Cache Invalidation
+### 缓存失效
 
-- Use content-based hashes in tile URLs for cache busting
-- Set appropriate `Cache-Control` / `ETag` headers
-- Consider tile expiry strategies for frequently updated data
+- 在瓦片 URL 中使用基于内容的哈希进行缓存刷新
+- 设置适当的 `Cache-Control` / `ETag` 头
+- 考虑频繁更新数据的瓦片过期策略
 
-### Nginx Tile Cache Configuration
+### Nginx 瓦片缓存配置
 
 ```nginx
 proxy_cache_path /var/cache/tiles levels=1:2 keys_zone=tiles:10m max_size=10g inactive=30d;
@@ -266,75 +266,74 @@ location /tiles/ {
 
 ---
 
-## Database Optimization
+## 数据库优化
 
-### PostGIS Performance
+### PostGIS 性能
 
-#### Indexing
+#### 索引
 
 ```sql
--- Ensure spatial index exists
+-- 确保空间索引存在
 CREATE INDEX IF NOT EXISTS idx_geom ON features USING GIST (geom);
 
--- Analyze table statistics for query planner
+-- 分析表统计信息供查询规划器使用
 ANALYZE features;
 
--- Cluster table by spatial index for locality
+-- 按空间索引聚簇表以提高局部性
 CLUSTER features USING idx_geom;
 ```
 
-#### Query Optimization
+#### 查询优化
 
-- Use `ST_Intersects` with bounding box filters (`&&` operator)
-- Prefer `ST_DWithin` over `ST_Distance < X` (index-friendly)
-- Use `ST_Simplify` in queries serving lower zoom levels
-- Limit returned columns and rows
+- 使用 `ST_Intersects` 配合范围框过滤器（`&&` 操作符）
+- 优先使用 `ST_DWithin` 而非 `ST_Distance < X`（索引友好）
+- 在服务较低缩放级别时在查询中使用 `ST_Simplify`
+- 限制返回的列和行
 
-#### Connection Pooling
+#### 连接池
 
-Use PgBouncer or built-in connection pools (SQLAlchemy, asyncpg) to avoid connection overhead.
+使用 PgBouncer 或内置连接池（SQLAlchemy, asyncpg）避免连接开销。
 
-| Tool | Type | Best For |
-|------|------|----------|
-| PgBouncer | External pooler | High-concurrency apps |
-| pgpool-II | External pooler + load balancer | Read replicas |
-| SQLAlchemy pool | Application-level | Python apps |
-| asyncpg pool | Application-level (async) | FastAPI / async Python |
+| 工具 | 类型 | 最佳适用 |
+|------|------|---------|
+| PgBouncer | 外部连接池 | 高并发应用 |
+| pgpool-II | 外部连接池 + 负载均衡 | 读副本 |
+| SQLAlchemy pool | 应用级 | Python 应用 |
+| asyncpg pool | 应用级（异步） | FastAPI / 异步 Python |
 
-### EXPLAIN ANALYZE Examples
+### EXPLAIN ANALYZE 示例
 
 ```sql
--- Bbox query (uses spatial index efficiently)
+-- 范围框查询（高效使用空间索引）
 EXPLAIN ANALYZE
 SELECT id, name, ST_AsGeoJSON(geom)
 FROM buildings
 WHERE geom && ST_MakeEnvelope(-122.5, 37.7, -122.3, 37.9, 4326);
 
--- Distance query (index-friendly version)
+-- 距离查询（索引友好版本）
 EXPLAIN ANALYZE
 SELECT id, name FROM buildings
 WHERE ST_DWithin(geom, ST_SetSRID(ST_MakePoint(-122.4, 37.8), 4326), 0.01);
--- Use ST_DWithin instead of ST_Distance < X for index usage
+-- 使用 ST_DWithin 替代 ST_Distance < X 以利用索引
 ```
 
 ---
 
-## Benchmarking Tools and Metrics
+## 基准测试工具和指标
 
-| Tool | Measures | Use Case |
-|------|----------|----------|
-| pgbench + custom SQL | Database query throughput | PostGIS query performance |
-| k6 / wrk | HTTP request throughput | Tile server load testing |
-| Lighthouse | Frontend performance score | Overall web performance |
-| Chrome DevTools (Performance) | Rendering frame rate, JS execution | Map rendering performance |
-| tippecanoe --stats | Tile size statistics | Vector tile optimization |
-| gdalinfo | Raster file structure | COG verification |
+| 工具 | 测量 | 用途 |
+|------|------|------|
+| pgbench + 自定义 SQL | 数据库查询吞吐量 | PostGIS 查询性能 |
+| k6 / wrk | HTTP 请求吞吐量 | 瓦片服务器负载测试 |
+| Lighthouse | 前端性能分数 | 整体 Web 性能 |
+| Chrome DevTools（Performance） | 渲染帧率，JS 执行 | 地图渲染性能 |
+| tippecanoe --stats | 瓦片大小统计 | 矢量瓦片优化 |
+| gdalinfo | 栅格文件结构 | COG 验证 |
 
-### Key Metrics to Track
+### 关键监控指标
 
-- **Tile response time**: < 200ms for cached, < 1s for generated
-- **Time to first tile**: How quickly the initial map loads
-- **Frame rate**: Target 60fps during map interactions
-- **Feature query time**: < 500ms for typical spatial queries
-- **Tile size**: < 500KB per vector tile, < 256KB ideal
-
+- **瓦片响应时间**: 缓存 < 200ms，生成 < 1s
+- **首个瓦片时间**: 初始地图加载速度
+- **帧率**: 地图交互时目标 60fps
+- **要素查询时间**: 典型空间查询 < 500ms
+- **瓦片大小**: 矢量瓦片 < 500KB，理想 < 256KB

@@ -1,145 +1,145 @@
 # 🌍 Awesome GISer
 
-**The most comprehensive GIS encyclopedia on GitHub**
+**GitHub 上最全面的 GIS 百科全书**
 
-> *Data → Analysis → Visualization → Publishing — with AI at every step*
+> *数据 → 分析 → 可视化 → 发布 — 每一步都有 AI 助力*
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Last Updated](https://img.shields.io/badge/Last_Updated-2025-blue.svg)](#sota-highlights-2025)
+[![Last Updated](https://img.shields.io/badge/Last_Updated-2025-blue.svg)](#2025-年度前沿亮点)
 
-A curated knowledge base covering the **full GISer workflow**: from raw data acquisition, through spatial analysis and visualization, all the way to web publishing and academic output. Whether you are a student, developer, or researcher, this repository is your one-stop reference.
+一个精心整理的知识库，涵盖**完整的 GISer 工作流程**：从原始数据获取、空间分析与可视化，一直到 Web 发布和学术产出。无论你是学生、开发者还是研究人员，这个仓库都是你的一站式参考。
 
-### What makes this different?
+### 有什么不同？
 
-- **AI Prompts for GIS** — Ready-to-use prompts for data wrangling, remote sensing interpretation, cartographic styling, and spatial development.
-- **SOTA vs Budget comparisons** — Every tool section highlights both the state-of-the-art option and a practical free/low-cost alternative so you can make informed decisions.
-- **Full pipeline coverage** — Eight interconnected modules that mirror how real GIS work flows: Data → Analysis → Visualization → Publishing.
-- **Agent-friendly design** — Every module can be orchestrated by AI coding assistants like Claude Code or Cursor for automated GIS workflows.
-
----
-
-## Table of Contents
-
-| # | Module | Directory | Description |
-|---|--------|-----------|-------------|
-| 1 | 📡 **Data Sources** | [`data-sources/`](data-sources/) | Free satellite imagery, vector datasets, elevation models, administrative boundaries, and climate data |
-| 2 | 🛠️ **Tools** | [`tools/`](tools/) | Desktop GIS, CLI utilities, spatial databases, and cloud platforms |
-| 3 | 🗺️ **JS Bindbox** | [`js-bindbox/`](js-bindbox/) | 2D/3D mapping libraries, spatial analysis in the browser, and tile servers |
-| 4 | 🤖 **AI Prompts** | [`ai-prompts/`](ai-prompts/) | GIS-specific prompts for data analysis, remote sensing, styling, and development |
-| 5 | 🎨 **Visualization** | [`visualization/`](visualization/) | Thematic maps, animations, 3D visualization, dashboards, and cartographic design |
-| 6 | 📊 **Data Analysis** | [`data-analysis/`](data-analysis/) | Python/R spatial stacks, spatial statistics, and machine learning for GIS |
-| 7 | 🌐 **Web Dev** | [`web-dev/`](web-dev/) | Full-stack GIS web architecture, frontend/backend frameworks, and performance tuning |
-| 8 | 📚 **Academic** | [`academic/`](academic/) | Journals, writing templates, cartography standards, and submission guides |
+- **GIS 专用 AI 提示词** — 即用型提示词，用于数据整理、遥感影像解译、地图制图样式设计和空间开发。
+- **前沿 vs 经济方案对比** — 每个工具章节都会列出最先进的方案和实用的免费/低成本替代方案，帮助你做出明智选择。
+- **全流程覆盖** — 八个互相关联的模块，映射真实的 GIS 工作流程：数据 → 分析 → 可视化 → 发布。
+- **AI 友好设计** — 每个模块都可以被 Claude Code 或 Cursor 等 AI 编程助手编排调用，实现自动化 GIS 工作流。
 
 ---
 
-## Agent-Powered GIS Pipeline
+## 目录
 
-This is what sets Awesome GISer apart: the entire repo is structured as an **agent-orchestratable pipeline**.
+| # | 模块 | 目录 | 描述 |
+|---|------|------|------|
+| 1 | 📡 **数据源** | [`data-sources/`](data-sources/) | 免费卫星影像、矢量数据集、高程模型、行政区划和气候数据 |
+| 2 | 🛠️ **工具** | [`tools/`](tools/) | 桌面 GIS、命令行工具、空间数据库和云平台 |
+| 3 | 🗺️ **JS 百宝箱** | [`js-bindbox/`](js-bindbox/) | 2D/3D 地图库、浏览器端空间分析和瓦片服务 |
+| 4 | 🤖 **AI 提示词** | [`ai-prompts/`](ai-prompts/) | GIS 专用提示词，用于数据分析、遥感、样式设计和开发 |
+| 5 | 🎨 **可视化** | [`visualization/`](visualization/) | 专题地图、动画、3D 可视化、仪表盘和制图设计 |
+| 6 | 📊 **数据分析** | [`data-analysis/`](data-analysis/) | Python/R 空间技术栈、空间统计和 GIS 机器学习 |
+| 7 | 🌐 **Web 开发** | [`web-dev/`](web-dev/) | 全栈 GIS Web 架构、前后端框架和性能调优 |
+| 8 | 📚 **学术** | [`academic/`](academic/) | 期刊、写作模板、制图标准和投稿指南 |
+
+---
+
+## AI 驱动的 GIS 流水线
+
+这是 Awesome GISer 的独特之处：整个仓库被构建为一个**可由 AI 编排的流水线**。
 
 ```
 ┌─────────────┐    ┌──────────────┐    ┌────────────────┐    ┌──────────────┐
-│  📡 Data     │───▶│  📊 Analysis  │───▶│  🎨 Visualize  │───▶│  📚 Publish   │
-│  Acquisition │    │  & Processing │    │  & Web Dev     │    │  & Share     │
+│  📡 数据     │───▶│  📊 分析      │───▶│  🎨 可视化     │───▶│  📚 发布      │
+│  获取        │    │  与处理       │    │  与 Web 开发    │    │  与分享       │
 └─────────────┘    └──────────────┘    └────────────────┘    └──────────────┘
        │                  │                    │                     │
-   🤖 AI Prompts     🤖 AI Prompts       🤖 AI Prompts        🤖 AI Prompts
-   assist at          assist at            assist at             assist at
-   every step         every step           every step            every step
+   🤖 AI 提示词       🤖 AI 提示词        🤖 AI 提示词         🤖 AI 提示词
+   在每一步            在每一步             在每一步              在每一步
+   提供辅助            提供辅助             提供辅助              提供辅助
 ```
 
-Each module in this repo is designed to be **agent-friendly**. You can use Claude Code, Cursor, or any AI coding assistant to orchestrate multi-step GIS workflows by referencing the prompts and resources in this collection.
+本仓库的每个模块都设计为 **AI 友好** 的。你可以使用 Claude Code、Cursor 或任何 AI 编程助手，通过引用本合集中的提示词和资源来编排多步骤的 GIS 工作流。
 
-### Example: Agent Team Workflow
+### 示例：Agent 团队工作流
 
 ```
-# Use Claude Code to build a land cover change analysis
+# 使用 Claude Code 构建土地覆盖变化分析
 #
-# Agent Team Setup:
-# ├── data-agent     → Uses data-sources/ to find Sentinel-2 imagery
-# ├── analysis-agent → Uses data-analysis/ + ai-prompts/ to run classification
-# ├── viz-agent      → Uses visualization/ + js-bindbox/ to create web map
-# └── report-agent   → Uses academic/ + ai-prompts/ to write findings
+# Agent 团队设置：
+# ├── data-agent     → 使用 data-sources/ 查找 Sentinel-2 影像
+# ├── analysis-agent → 使用 data-analysis/ + ai-prompts/ 运行分类
+# ├── viz-agent      → 使用 visualization/ + js-bindbox/ 创建 Web 地图
+# └── report-agent   → 使用 academic/ + ai-prompts/ 撰写研究报告
 ```
 
-Point your AI assistant at this repo and describe your GIS task. The assistant can navigate the modules, pull relevant prompts, reference tool comparisons, and chain together a complete workflow — from data discovery to published output.
+将你的 AI 助手指向这个仓库并描述你的 GIS 任务。助手可以浏览各模块、提取相关提示词、参考工具对比，并串联起一个完整的工作流 — 从数据发现到成果发布。
 
 ---
 
-## SOTA Highlights 2025
+## 2025 年度前沿亮点
 
-Cutting-edge tools and standards featured across the modules:
+各模块中收录的前沿工具和标准：
 
-| Category | Highlights |
-|----------|-----------|
-| **Vector Data** | GeoParquet & Overture Maps — columnar geospatial data at planetary scale |
-| **Tile Hosting** | PMTiles — serverless, single-file vector tile hosting with no backend |
-| **Local Analytics** | DuckDB Spatial — blazing-fast SQL analytics on geospatial data, right on your laptop |
-| **AI for Geospatial** | Segment Anything Model (SAM) — zero-shot segmentation for remote sensing imagery |
-| **LLM Automation** | Claude / GPT for GIS — natural-language spatial queries, code generation, and analysis |
-| **Web Mapping** | MapLibre + deck.gl — open-source, GPU-accelerated 2D/3D map rendering |
-| **Cloud-Native** | Cloud-Optimized GeoTIFF (COG) + STAC — streaming raster access without full downloads |
-
----
-
-## Quick Start
-
-Pick a path that matches your role and jump right in:
-
-### "I'm a **Student**"
-
-Start by exploring where to find free data, learn the academic landscape, then dive into analysis:
-
-1. [Data Sources](data-sources/) — Find free satellite imagery and open datasets for your coursework.
-2. [Academic](academic/) — Discover key journals, citation tools, and writing templates.
-3. [Data Analysis](data-analysis/) — Learn Python and R spatial stacks for your thesis work.
-
-### "I'm a **Developer**"
-
-Focus on the libraries, web frameworks, and tooling that power modern GIS applications:
-
-1. [JS Bindbox](js-bindbox/) — Compare mapping libraries (Mapbox GL, Leaflet, Cesium, deck.gl, etc.).
-2. [Web Dev](web-dev/) — Architect full-stack GIS apps with best practices for tiling, caching, and APIs.
-3. [Tools](tools/) — Set up spatial databases, CLI pipelines, and cloud processing.
-
-### "I'm a **Researcher**"
-
-Leverage AI to accelerate your research, run advanced spatial analysis, and publish effectively:
-
-1. [AI Prompts](ai-prompts/) — Use curated prompts to speed up data cleaning, interpretation, and writing.
-2. [Data Analysis](data-analysis/) — Apply spatial statistics and ML models to your research questions.
-3. [Academic](academic/) — Navigate journal selection, figure standards, and peer review.
+| 类别 | 亮点 |
+|------|------|
+| **矢量数据** | GeoParquet 和 Overture Maps — 行星级规模的列式地理空间数据 |
+| **瓦片托管** | PMTiles — 无服务器、单文件矢量瓦片托管，无需后端 |
+| **本地分析** | DuckDB Spatial — 在笔记本电脑上进行极速 SQL 地理空间数据分析 |
+| **地理空间 AI** | Segment Anything Model (SAM) — 遥感影像零样本分割 |
+| **LLM 自动化** | Claude / GPT for GIS — 自然语言空间查询、代码生成和分析 |
+| **Web 地图** | MapLibre + deck.gl — 开源、GPU 加速的 2D/3D 地图渲染 |
+| **云原生** | Cloud-Optimized GeoTIFF (COG) + STAC — 流式栅格访问，无需完整下载 |
 
 ---
 
-## How to Use This Repo with AI Assistants
+## 快速开始
 
-This repository is designed to serve as a **context library** for AI-assisted GIS work. Here is how to get the most out of it:
+选择与你角色匹配的路径，直接开始：
 
-- **Copy any prompt from `ai-prompts/` into ChatGPT or Claude** — Each prompt is self-contained and ready to use. Paste it in, fill in the bracketed variables, and get results immediately.
+### "我是**学生**"
 
-- **Reference tool comparisons when asking AI to architect a solution** — When you ask "What is the best way to serve vector tiles?", point the AI at `tools/` and `js-bindbox/` so it can give you an answer grounded in the curated options here.
+从探索免费数据开始，了解学术全貌，然后深入分析：
 
-- **Use workflow templates as starting points for AI-assisted development** — The modules are structured as pipeline stages. Tell your AI assistant which stage you are at, and it can pull the right resources.
+1. [数据源](data-sources/) — 为你的课程作业查找免费卫星影像和开放数据集。
+2. [学术](academic/) — 发现重要期刊、引用工具和写作模板。
+3. [数据分析](data-analysis/) — 学习用于毕业论文的 Python 和 R 空间技术栈。
 
-- **Point your Claude Code or Cursor at this repo as context for GIS projects** — Add this repository to your project context so your AI assistant understands the full landscape of data sources, tools, and best practices available to you.
+### "我是**开发者**"
+
+专注于驱动现代 GIS 应用的库、Web 框架和工具链：
+
+1. [JS 百宝箱](js-bindbox/) — 对比地图库（Mapbox GL、Leaflet、Cesium、deck.gl 等）。
+2. [Web 开发](web-dev/) — 用瓦片、缓存和 API 的最佳实践构建全栈 GIS 应用。
+3. [工具](tools/) — 搭建空间数据库、命令行流水线和云端处理环境。
+
+### "我是**研究人员**"
+
+利用 AI 加速你的研究，运行高级空间分析，高效发表成果：
+
+1. [AI 提示词](ai-prompts/) — 使用精选提示词加速数据清洗、解译和写作。
+2. [数据分析](data-analysis/) — 将空间统计和机器学习模型应用于你的研究问题。
+3. [学术](academic/) — 导航期刊选择、图表标准和同行评审。
+
+---
+
+## 如何配合 AI 助手使用本仓库
+
+本仓库被设计为 AI 辅助 GIS 工作的**上下文库**。以下是充分利用它的方法：
+
+- **将 `ai-prompts/` 中的任何提示词复制到 ChatGPT 或 Claude 中** — 每个提示词都是独立完整的，可以直接使用。粘贴后填入方括号中的变量，即可获得结果。
+
+- **在让 AI 设计解决方案时引用工具对比** — 当你问"提供矢量瓦片的最佳方式是什么？"时，将 AI 指向 `tools/` 和 `js-bindbox/`，这样它可以基于这里整理的选项给出有依据的答案。
+
+- **使用工作流模板作为 AI 辅助开发的起点** — 各模块按流水线阶段组织。告诉你的 AI 助手你处于哪个阶段，它就能提取正确的资源。
+
+- **将本仓库作为 GIS 项目的上下文提供给 Claude Code 或 Cursor** — 将此仓库添加到你的项目上下文中，让你的 AI 助手了解可用的数据源、工具和最佳实践的完整图景。
 
 ```bash
-# Example: open this repo as context in Claude Code
+# 示例：在 Claude Code 中将此仓库作为上下文打开
 cd /path/to/awesome-giser
-claude "Help me build a flood risk dashboard using free elevation data and MapLibre"
+claude "帮我用免费高程数据和 MapLibre 构建一个洪水风险仪表盘"
 ```
 
 ---
 
-## Contributing
+## 贡献
 
-We welcome contributions of all kinds — new resource entries, corrections, translations, and entire new sections. Please read our [Contributing Guide](CONTRIBUTING.md) before submitting a pull request.
+我们欢迎各种形式的贡献 — 新的资源条目、勘误、翻译和全新章节。请在提交拉取请求之前阅读我们的[贡献指南](CONTRIBUTING.md)。
 
-## License
+## 许可证
 
-This work is licensed under a [Creative Commons Attribution 4.0 International License](LICENSE).
+本作品采用[知识共享署名 4.0 国际许可协议](LICENSE)进行许可。
 
-You are free to share and adapt the material for any purpose, even commercially, as long as you give appropriate credit.
+你可以自由分享和改编本材料用于任何目的，包括商业用途，只要你注明出处。

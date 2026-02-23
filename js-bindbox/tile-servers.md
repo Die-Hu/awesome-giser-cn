@@ -1,48 +1,48 @@
-# Tile Servers & Services
+# 瓦片服务器与服务
 
-> Self-hosted and cloud-based solutions for serving map tiles (vector and raster) to web mapping clients.
+> 用于向 Web 地图客户端提供地图瓦片（矢量和栅格）的自托管和云端解决方案。
 
-> **Quick Picks**
-> - **SOTA**: [PMTiles](https://github.com/protomaps/PMTiles) -- serverless tile serving from a single file on any CDN/S3
-> - **Free Best**: [Martin](https://github.com/maplibre/martin) -- blazing-fast Rust tile server, directly from PostGIS
-> - **Fastest Setup**: PMTiles -- upload one file to S3/CloudFlare R2, done
+> **快速推荐**
+> - **最先进**: [PMTiles](https://github.com/protomaps/PMTiles) -- 从单个文件在任意 CDN/S3 上实现无服务器瓦片服务
+> - **最佳免费**: [Martin](https://github.com/maplibre/martin) -- 极速 Rust 瓦片服务器，直接从 PostGIS 读取
+> - **最快上手**: PMTiles -- 上传一个文件到 S3/CloudFlare R2，即可使用
 
 ---
 
-## PMTiles (Protomaps) -- The Serverless Revolution
+## PMTiles (Protomaps) -- 无服务器革命
 
-**PMTiles** is a single-file archive format for tiled data that eliminates the need for a tile server entirely. Tiles are served via HTTP range requests from any static hosting (S3, CloudFlare R2, GitHub Pages, any CDN).
+**PMTiles** 是一种单文件归档格式，用于瓦片数据，完全不需要瓦片服务器。瓦片通过 HTTP 范围请求从任何静态托管（S3、CloudFlare R2、GitHub Pages、任意 CDN）提供。
 
-- **Spec:** [github.com/protomaps/PMTiles](https://github.com/protomaps/PMTiles)
-- **Key Advantage:** Zero infrastructure -- no tile server, no database, no Docker containers
-- **Supports:** Vector tiles (MVT) and raster tiles (PNG/JPEG/WebP)
-- **Ecosystem:** CLI tools, MapLibre plugin, Leaflet plugin, QGIS support
+- **规范：** [github.com/protomaps/PMTiles](https://github.com/protomaps/PMTiles)
+- **核心优势：** 零基础设施——无需瓦片服务器、无需数据库、无需 Docker 容器
+- **支持：** 矢量瓦片（MVT）和栅格瓦片（PNG/JPEG/WebP）
+- **生态系统：** CLI 工具、MapLibre 插件、Leaflet 插件、QGIS 支持
 
-### Why PMTiles Matters
+### PMTiles 为何重要
 
-| Traditional Tiles | PMTiles |
+| 传统瓦片 | PMTiles |
 |-------------------|---------|
-| Tile server (Martin, TileServer GL, etc.) | No server needed |
-| Database (PostGIS) or directory of files | Single `.pmtiles` file |
-| Scaling = more servers | Scaling = CDN handles it |
-| Ops burden: Docker, monitoring, patching | Upload file, done |
-| Cost: server + bandwidth | Cost: storage + bandwidth only |
+| 需要瓦片服务器（Martin、TileServer GL 等） | 无需服务器 |
+| 需要数据库（PostGIS）或文件目录 | 单个 `.pmtiles` 文件 |
+| 扩展 = 更多服务器 | 扩展 = CDN 自动处理 |
+| 运维负担：Docker、监控、补丁 | 上传文件即完成 |
+| 成本：服务器 + 带宽 | 成本：仅存储 + 带宽 |
 
-### Generate PMTiles
+### 生成 PMTiles
 
 ```bash
-# Install tippecanoe (vector tile builder)
+# 安装 tippecanoe（矢量瓦片构建工具）
 brew install tippecanoe  # macOS
-# or build from source: github.com/felt/tippecanoe
+# 或从源码构建：github.com/felt/tippecanoe
 
-# Convert GeoJSON to PMTiles
+# 将 GeoJSON 转换为 PMTiles
 tippecanoe -o output.pmtiles -z14 -Z0 --drop-densest-as-needed input.geojson
 
-# Convert MBTiles to PMTiles
+# 将 MBTiles 转换为 PMTiles
 pmtiles convert input.mbtiles output.pmtiles
 ```
 
-### Use PMTiles with MapLibre
+### 在 MapLibre 中使用 PMTiles
 
 ```bash
 npm install pmtiles maplibre-gl
@@ -52,7 +52,7 @@ npm install pmtiles maplibre-gl
 import maplibregl from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 
-// Register the PMTiles protocol
+// 注册 PMTiles 协议
 const protocol = new Protocol();
 maplibregl.addProtocol('pmtiles', protocol.tile);
 
@@ -79,22 +79,22 @@ const map = new maplibregl.Map({
 
 ---
 
-## Self-Hosted Tile Servers
+## 自托管瓦片服务器
 
 ### Martin (MapLibre)
 
-- **Source:** [github.com/maplibre/martin](https://github.com/maplibre/martin)
-- **Language:** Rust
-- **Key Features:** PostGIS sources, MBTiles, PMTiles, sprites, fonts, health checks
-- **Best For:** High-performance PostGIS vector tile serving
+- **源码：** [github.com/maplibre/martin](https://github.com/maplibre/martin)
+- **语言：** Rust
+- **核心功能：** PostGIS 数据源、MBTiles、PMTiles、精灵图、字体、健康检查
+- **最适合：** 高性能 PostGIS 矢量瓦片服务
 
 ```bash
-# Docker quickstart
+# Docker 快速启动
 docker run -p 3000:3000 \
   -e DATABASE_URL=postgresql://user:pass@host/db \
   ghcr.io/maplibre/martin
 
-# Or with a config file
+# 或使用配置文件
 martin --config config.yaml
 ```
 
@@ -119,37 +119,37 @@ fonts:
 
 ### TileServer GL
 
-- **Source:** [github.com/maptiler/tileserver-gl](https://github.com/maptiler/tileserver-gl)
-- **Language:** Node.js
-- **Key Features:** MBTiles serving, style rendering, raster from vector, WMTS
-- **Best For:** Serving pre-generated MBTiles with raster fallback
+- **源码：** [github.com/maptiler/tileserver-gl](https://github.com/maptiler/tileserver-gl)
+- **语言：** Node.js
+- **核心功能：** MBTiles 服务、样式渲染、矢量转栅格、WMTS
+- **最适合：** 服务预生成的 MBTiles 并提供栅格回退
 
 ```bash
-# Docker quickstart
+# Docker 快速启动
 docker run -it -v $(pwd)/data:/data -p 8080:8080 \
   maptiler/tileserver-gl --mbtiles /data/tiles.mbtiles
 ```
 
 ### pg_tileserv
 
-- **Source:** [github.com/CrunchyData/pg_tileserv](https://github.com/CrunchyData/pg_tileserv)
-- **Language:** Go
-- **Key Features:** Direct PostGIS to MVT, function-based tiles, auto-discovery
-- **Best For:** Quick PostGIS vector tile serving without preprocessing
+- **源码：** [github.com/CrunchyData/pg_tileserv](https://github.com/CrunchyData/pg_tileserv)
+- **语言：** Go
+- **核心功能：** PostGIS 直出 MVT、基于函数的瓦片、自动发现
+- **最适合：** 无需预处理的快速 PostGIS 矢量瓦片服务
 
 ```bash
 export DATABASE_URL=postgresql://user:pass@localhost/geodata
 pg_tileserv
-# Auto-discovers all PostGIS tables and serves as vector tiles
-# Browse: http://localhost:7800
+# 自动发现所有 PostGIS 表并作为矢量瓦片服务
+# 浏览：http://localhost:7800
 ```
 
 ### t-rex
 
-- **Source:** [github.com/t-rex-tileserver/t-rex](https://github.com/t-rex-tileserver/t-rex)
-- **Language:** Rust
-- **Key Features:** PostGIS/GDAL sources, built-in cache, TOML config
-- **Best For:** Tile generation and caching from PostGIS/GDAL sources
+- **源码：** [github.com/t-rex-tileserver/t-rex](https://github.com/t-rex-tileserver/t-rex)
+- **语言：** Rust
+- **核心功能：** PostGIS/GDAL 数据源、内置缓存、TOML 配置
+- **最适合：** 从 PostGIS/GDAL 源生成和缓存瓦片
 
 ```toml
 # t-rex config.toml
@@ -172,125 +172,125 @@ geometry_type = "POLYGON"
 
 ---
 
-## Tile Format Reference
+## 瓦片格式参考
 
 ### MVT (Mapbox Vector Tiles)
 
-The de facto standard for encoding vector tile data in Protocol Buffer format.
+矢量瓦片数据编码的事实标准，使用 Protocol Buffer 格式。
 
-- **Encoding:** Protocol Buffers (.pbf)
-- **Usage:** Served per tile via `/{z}/{x}/{y}.pbf` endpoints
-- **Spec:** [github.com/mapbox/vector-tile-spec](https://github.com/mapbox/vector-tile-spec)
+- **编码：** Protocol Buffers (.pbf)
+- **使用方式：** 通过 `/{z}/{x}/{y}.pbf` 端点按瓦片服务
+- **规范：** [github.com/mapbox/vector-tile-spec](https://github.com/mapbox/vector-tile-spec)
 
 ### MBTiles
 
-SQLite-based container format for storing tilesets as a single file.
+基于 SQLite 的容器格式，将瓦片集存储为单个文件。
 
-- **Format:** SQLite database with tiles stored as blobs
-- **Metadata:** Zoom range, bounds, format (pbf/png/jpg), attribution
-- **Usage:** Used by TileServer GL, Martin, QGIS, Mapbox, tippecanoe output
+- **格式：** SQLite 数据库，瓦片以 blob 存储
+- **元数据：** 缩放范围、边界、格式（pbf/png/jpg）、署名
+- **使用方式：** 被 TileServer GL、Martin、QGIS、Mapbox、tippecanoe 输出使用
 
 ```bash
-# Inspect an MBTiles file
+# 检查 MBTiles 文件
 sqlite3 tiles.mbtiles "SELECT name, value FROM metadata;"
-# Extract a single tile
+# 提取单个瓦片
 sqlite3 tiles.mbtiles "SELECT tile_data FROM tiles WHERE zoom_level=10 AND tile_column=512 AND tile_row=512;"
 ```
 
 ### PMTiles
 
-Single-file archive with internal directory for serverless HTTP range request access.
+单文件归档，内置目录，通过无服务器 HTTP 范围请求访问。
 
-- **Format:** Custom binary format with clustered tile directory
-- **Advantage:** No server needed -- works from any HTTP host supporting range requests
-- **Versions:** v3 (current) with optional compression (gzip, brotli, zstd)
+- **格式：** 自定义二进制格式，带有聚簇瓦片目录
+- **优势：** 无需服务器——在任何支持范围请求的 HTTP 主机上运行
+- **版本：** v3（当前版本），可选压缩（gzip、brotli、zstd）
 
-### Format Comparison
+### 格式对比
 
-| Format | Server Required | Single File | Dynamic Sources | Compression | Best For |
+| 格式 | 需要服务器 | 单文件 | 动态源 | 压缩 | 最适合 |
 |--------|----------------|-------------|-----------------|-------------|----------|
-| `/{z}/{x}/{y}.pbf` | Yes (any HTTP) | No (directory) | No | Per-tile gzip | Traditional hosting |
-| MBTiles | Yes (tile server) | Yes | No | Per-tile (in blob) | Offline, sharing, archiving |
-| PMTiles | No (CDN/S3) | Yes | No | gzip/brotli/zstd | Serverless, static hosting |
-| PostGIS -> MVT | Yes (Martin, pg_tileserv) | No | Yes (live query) | Per-tile gzip | Dynamic/live data |
+| `/{z}/{x}/{y}.pbf` | 是（任意 HTTP） | 否（目录） | 否 | 逐瓦片 gzip | 传统托管 |
+| MBTiles | 是（瓦片服务器） | 是 | 否 | 逐瓦片（在 blob 中） | 离线、共享、归档 |
+| PMTiles | 否（CDN/S3） | 是 | 否 | gzip/brotli/zstd | 无服务器、静态托管 |
+| PostGIS -> MVT | 是（Martin、pg_tileserv） | 否 | 是（实时查询） | 逐瓦片 gzip | 动态/实时数据 |
 
 ---
 
-## Cloud Tile Services
+## 云端瓦片服务
 
 ### Mapbox
 
-- **Website:** [mapbox.com](https://www.mapbox.com)
-- **Tiles:** Vector and raster, satellite, terrain, traffic
-- **Free Tier:** 200,000 tile requests/month for web
-- **Pricing:** Usage-based beyond free tier
+- **官网：** [mapbox.com](https://www.mapbox.com)
+- **瓦片：** 矢量和栅格、卫星、地形、交通
+- **免费额度：** Web 端每月 200,000 瓦片请求
+- **定价：** 超出免费额度按用量计费
 
 ### MapTiler
 
-- **Website:** [maptiler.com](https://www.maptiler.com)
-- **Tiles:** Vector, raster, hillshade, satellite, OpenStreetMap-based
-- **Free Tier:** 100,000 tile requests/month
-- **Pricing:** Plans from free to enterprise; also offers self-hosted MapTiler Server
+- **官网：** [maptiler.com](https://www.maptiler.com)
+- **瓦片：** 矢量、栅格、山体阴影、卫星、基于 OpenStreetMap
+- **免费额度：** 每月 100,000 瓦片请求
+- **定价：** 从免费到企业级；另提供自托管的 MapTiler Server
 
 ### Stadia Maps
 
-- **Website:** [stadiamaps.com](https://stadiamaps.com)
-- **Tiles:** Vector and raster, Stamen styles (Toner, Watercolor, Terrain)
-- **Free Tier:** 200,000 credits/month for non-commercial
-- **Pricing:** Usage-based for commercial
+- **官网：** [stadiamaps.com](https://stadiamaps.com)
+- **瓦片：** 矢量和栅格、Stamen 样式（Toner、Watercolor、Terrain）
+- **免费额度：** 非商业用途每月 200,000 积分
+- **定价：** 商业用途按用量计费
 
-### Cloud Pricing Quick Comparison
+### 云服务快速定价对比
 
-| Provider | Free Tier | Vector Tiles | Satellite | Geocoding | Routing |
+| 提供商 | 免费额度 | 矢量瓦片 | 卫星 | 地理编码 | 路径规划 |
 |----------|-----------|-------------|-----------|-----------|---------|
-| Mapbox | 200k req/mo | Yes | Yes | Yes | Yes |
-| MapTiler | 100k req/mo | Yes | Yes | Yes | No |
-| Stadia Maps | 200k credits/mo | Yes | No | Yes (Pelias) | No |
-| Protomaps (DIY) | Unlimited (self-host) | Yes | No | No | No |
+| Mapbox | 20 万次请求/月 | 是 | 是 | 是 | 是 |
+| MapTiler | 10 万次请求/月 | 是 | 是 | 是 | 否 |
+| Stadia Maps | 20 万积分/月 | 是 | 否 | 是 (Pelias) | 否 |
+| Protomaps (自建) | 无限（自托管） | 是 | 否 | 否 | 否 |
 
 ---
 
-## PMTiles vs Traditional Tile Servers
+## PMTiles vs 传统瓦片服务器
 
-| Aspect | PMTiles on CDN | Martin/pg_tileserv | TileServer GL |
+| 方面 | CDN 上的 PMTiles | Martin/pg_tileserv | TileServer GL |
 |--------|---------------|-------------------|---------------|
-| **Setup** | Upload file to S3/R2 | Docker + PostGIS | Docker + MBTiles |
-| **Dynamic data** | No (rebuild file) | Yes (live queries) | No (static MBTiles) |
-| **Scalability** | CDN-level (infinite) | Horizontal scaling needed | Horizontal scaling needed |
-| **Cost at scale** | Storage + CDN bandwidth | Compute + DB + bandwidth | Compute + bandwidth |
-| **Latency** | CDN edge, ~10-50ms | Server location dependent | Server location dependent |
-| **Best when** | Data changes rarely | Data changes often | Need raster fallback |
+| **部署** | 上传文件到 S3/R2 | Docker + PostGIS | Docker + MBTiles |
+| **动态数据** | 否（需重建文件） | 是（实时查询） | 否（静态 MBTiles） |
+| **可扩展性** | CDN 级别（无限） | 需要水平扩展 | 需要水平扩展 |
+| **大规模成本** | 存储 + CDN 带宽 | 计算 + 数据库 + 带宽 | 计算 + 带宽 |
+| **延迟** | CDN 边缘，约 10-50ms | 取决于服务器位置 | 取决于服务器位置 |
+| **最适合场景** | 数据不常变化 | 数据频繁变化 | 需要栅格回退 |
 
-> **Bottom line:** If your data does not change frequently, PMTiles on a CDN is the simplest, cheapest, and most scalable approach. If you need live queries from PostGIS, Martin is the SOTA self-hosted server.
+> **结论：** 如果你的数据不经常变化，CDN 上的 PMTiles 是最简单、最经济且最具扩展性的方案。如果需要从 PostGIS 实时查询，Martin 是最先进的自托管服务器。
 
 ---
 
-## Comparison Table
+## 对比表
 
-| Server | Vector | Raster | Source | Protocol | Best For |
+| 服务器 | 矢量 | 栅格 | 数据源 | 协议 | 最适合 |
 |--------|--------|--------|--------|----------|----------|
-| PMTiles | Yes | Yes | Static file | HTTP Range | Serverless / static hosting |
-| Martin | Yes | No | PostGIS, MBTiles, PMTiles | HTTP | High-perf PostGIS serving |
-| TileServer GL | Yes | Yes (rendered) | MBTiles | HTTP, WMTS | MBTiles with raster fallback |
-| pg_tileserv | Yes | No | PostGIS | HTTP | Zero-config PostGIS tiles |
-| t-rex | Yes | No | PostGIS, GDAL | HTTP | Tile generation + caching |
-| Mapbox | Yes | Yes | Cloud | HTTP | Full-stack cloud mapping |
-| MapTiler | Yes | Yes | Cloud | HTTP | Cloud tiles, self-host option |
-| Stadia Maps | Yes | Yes | Cloud | HTTP | Free non-commercial tiles |
+| PMTiles | 是 | 是 | 静态文件 | HTTP Range | 无服务器 / 静态托管 |
+| Martin | 是 | 否 | PostGIS、MBTiles、PMTiles | HTTP | 高性能 PostGIS 服务 |
+| TileServer GL | 是 | 是（渲染） | MBTiles | HTTP、WMTS | MBTiles + 栅格回退 |
+| pg_tileserv | 是 | 否 | PostGIS | HTTP | 零配置 PostGIS 瓦片 |
+| t-rex | 是 | 否 | PostGIS、GDAL | HTTP | 瓦片生成 + 缓存 |
+| Mapbox | 是 | 是 | 云端 | HTTP | 全栈云地图 |
+| MapTiler | 是 | 是 | 云端 | HTTP | 云瓦片，可自托管 |
+| Stadia Maps | 是 | 是 | 云端 | HTTP | 免费非商业瓦片 |
 
-## Deployment Quick Reference
+## 部署快速参考
 
 ```bash
-# PMTiles: Upload and serve (zero ops)
+# PMTiles：上传并服务（零运维）
 aws s3 cp output.pmtiles s3://my-bucket/tiles/
-# Use directly: pmtiles://https://my-bucket.s3.amazonaws.com/tiles/output.pmtiles
+# 直接使用：pmtiles://https://my-bucket.s3.amazonaws.com/tiles/output.pmtiles
 
-# Martin: Docker Compose
-docker compose up -d  # with PostGIS + Martin in docker-compose.yml
+# Martin：Docker Compose
+docker compose up -d  # 在 docker-compose.yml 中配置 PostGIS + Martin
 
-# TileServer GL: One-liner
+# TileServer GL：一行命令
 docker run -v ./tiles:/data -p 8080:8080 maptiler/tileserver-gl
 
-# pg_tileserv: Binary
+# pg_tileserv：二进制程序
 DATABASE_URL=postgres://... pg_tileserv --port 7800
 ```

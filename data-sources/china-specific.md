@@ -1,150 +1,150 @@
-# China-Specific Data
+# 中国专题数据
 
-Geospatial data sources specific to China, including government portals, coordinate system guidance, POI data, map APIs, remote sensing platforms, and academic data repositories.
+中国特有的地理空间数据源，包括政府门户、坐标系指南、POI 数据、地图 API、遥感平台和学术数据仓库。
 
-> **Quick Picks**
-> - **SOTA**: [PIE-Engine](https://engine.piesat.cn) -- China's answer to Google Earth Engine, with domestic satellite data and Python/JS APIs
-> - **Free Best**: [Tianditu (天地图)](https://www.tianditu.gov.cn) -- free official basemap and geocoding API, legal for use in China
-> - **Fastest Setup**: [Amap (高德) JS API](https://lbs.amap.com) -- generous free tier, rich POI data, easy web map integration
+> **快速推荐**
+> - **前沿方案**: [PIE-Engine](https://engine.piesat.cn) -- 中国版 Google Earth Engine，集成国产卫星数据，支持 Python/JS API
+> - **最佳免费**: [天地图](https://www.tianditu.gov.cn) -- 免费官方底图和地理编码 API，在中国合法使用
+> - **最快上手**: [高德地图 JS API](https://lbs.amap.com) -- 免费额度慷慨，POI 数据丰富，Web 地图集成简单
 
-> **Important**: China uses non-standard coordinate systems (GCJ-02, BD-09) that apply offsets to WGS-84 coordinates. Always verify and convert coordinates when working with Chinese geospatial data. See the [Coordinate Systems](#coordinate-systems-gcj-02-bd-09) section below.
+> **重要提示**: 中国使用非标准坐标系（GCJ-02、BD-09），对 WGS-84 坐标施加偏移。处理中国地理空间数据时务必验证并转换坐标。详见下方[坐标系](#坐标系gcj-02bd-09)章节。
 
-## Government Portals
+## 政府门户
 
-Official Chinese government data sources for geospatial information.
+中国官方政府地理空间信息数据源。
 
-| Dataset | Provider | Content | Format | URL | Label |
-|---------|----------|---------|--------|-----|-------|
-| National Geomatics Center of China (NGCC / 国家基础地理信息中心) | MNR | Basemaps, boundaries, place names, 1:1M vector data | SHP, DWG, various | [ngcc.cn](https://www.ngcc.cn), [webmap.cn](https://www.webmap.cn) | Free (registration) |
-| Tianditu (天地图) | NGCC/MNR | Official basemap tiles, geocoding, routing, POI search | Web API (REST/WMTS) | [tianditu.gov.cn](https://www.tianditu.gov.cn) | Free (API key required) / SOTA (China legal) |
-| National Earth System Science Data Center (国家地球系统科学数据中心) | CAS | Earth science datasets, climate, ecology, soil | NetCDF, GeoTIFF, SHP, CSV | [geodata.cn](http://www.geodata.cn) | Free (registration) |
-| China Meteorological Data Service (中国气象数据网) | CMA | Weather stations, climate records, satellite products | CSV, GRIB, HDF | [data.cma.cn](http://data.cma.cn) | Free (registration, quotas) |
-| National Catalogue Service for Geographic Information | NGCC | 1:250K-1:1M topographic maps, imagery | SHP, TIFF, various | [webmap.cn](https://www.webmap.cn) | Free (registration) |
-| Ministry of Natural Resources Open Data (自然资源部) | MNR | Land use surveys, ocean data, geological surveys | SHP, PDF, various | [mnr.gov.cn](https://www.mnr.gov.cn) | Free / Restricted |
-| National Bureau of Statistics (国家统计局) | NBS | Census, economic statistics, geocodable admin units | CSV, XLS, API | [stats.gov.cn](https://www.stats.gov.cn), [data.stats.gov.cn](https://data.stats.gov.cn) | Free |
-| National Platform for Common Geospatial Information Services | MNR | Integrated geospatial services platform | Web Services | [tianditu.gov.cn](https://www.tianditu.gov.cn) | Free |
-| China Geological Survey Data (中国地质调查局) | CGS | Geological maps, mineral resources, hydrogeology | SHP, GeoTIFF | [geocloud.cgs.gov.cn](https://geocloud.cgs.gov.cn) | Free (registration) |
+| 数据集 | 提供方 | 内容 | 格式 | URL | 标签 |
+|--------|--------|------|------|-----|------|
+| 国家基础地理信息中心（NGCC） | 自然资源部 | 底图、边界、地名、1:100 万矢量数据 | SHP、DWG、多种 | [ngcc.cn](https://www.ngcc.cn)、[webmap.cn](https://www.webmap.cn) | 免费（需注册） |
+| 天地图 | NGCC/自然资源部 | 官方底图瓦片、地理编码、路径规划、POI 搜索 | Web API (REST/WMTS) | [tianditu.gov.cn](https://www.tianditu.gov.cn) | 免费（需 API Key） / 前沿（中国合规） |
+| 国家地球系统科学数据中心 | 中科院 | 地球科学数据集、气候、生态、土壤 | NetCDF、GeoTIFF、SHP、CSV | [geodata.cn](http://www.geodata.cn) | 免费（需注册） |
+| 中国气象数据网 | 中国气象局 | 气象站数据、气候记录、卫星产品 | CSV、GRIB、HDF | [data.cma.cn](http://data.cma.cn) | 免费（需注册，有配额） |
+| 国家地理信息目录服务 | NGCC | 1:25 万-1:100 万地形图、影像 | SHP、TIFF、多种 | [webmap.cn](https://www.webmap.cn) | 免费（需注册） |
+| 自然资源部开放数据 | 自然资源部 | 土地利用调查、海洋数据、地质调查 | SHP、PDF、多种 | [mnr.gov.cn](https://www.mnr.gov.cn) | 免费 / 受限 |
+| 国家统计局 | 统计局 | 人口普查、经济统计、可地理编码的行政单元 | CSV、XLS、API | [stats.gov.cn](https://www.stats.gov.cn)、[data.stats.gov.cn](https://data.stats.gov.cn) | 免费 |
+| 国家地理信息公共服务平台 | 自然资源部 | 综合地理信息服务平台 | Web 服务 | [tianditu.gov.cn](https://www.tianditu.gov.cn) | 免费 |
+| 中国地质调查局数据 | 地质调查局 | 地质图、矿产资源、水文地质 | SHP、GeoTIFF | [geocloud.cgs.gov.cn](https://geocloud.cgs.gov.cn) | 免费（需注册） |
 
-## Tianditu (天地图) API
+## 天地图 API
 
-Tianditu is China's official web mapping service operated by NGCC. It provides legally compliant basemaps and GIS services for applications within China.
+天地图是由国家基础地理信息中心运营的中国官方 Web 地图服务。为中国境内应用提供合规的底图和 GIS 服务。
 
-| Service | Endpoint | Description | Rate Limit | Label |
-|---------|----------|-------------|------------|-------|
-| Map Tiles (WMTS) | `https://t{0-7}.tianditu.gov.cn/{layer}/wmts` | Basemap tiles (vector, imagery, terrain, annotation) | 10,000 req/day (free) | Free / SOTA |
-| Geocoding API | `https://api.tianditu.gov.cn/geocoder` | Address to coordinates (China only) | 10,000 req/day | Free |
-| Reverse Geocoding | `https://api.tianditu.gov.cn/geocoder` | Coordinates to address | 10,000 req/day | Free |
-| POI Search | `https://api.tianditu.gov.cn/search` | POI keyword and radius search | 10,000 req/day | Free |
-| Routing | `https://api.tianditu.gov.cn/drive` | Driving, walking, transit directions | 10,000 req/day | Free |
-| Administrative Division Query | `https://api.tianditu.gov.cn/administrative` | Query admin boundaries by code/name | 10,000 req/day | Free |
+| 服务 | 端点 | 描述 | 频率限制 | 标签 |
+|------|------|------|----------|------|
+| 地图瓦片 (WMTS) | `https://t{0-7}.tianditu.gov.cn/{layer}/wmts` | 底图瓦片（矢量、影像、地形、注记） | 10,000 次/天（免费） | 免费 / 前沿 |
+| 地理编码 API | `https://api.tianditu.gov.cn/geocoder` | 地址转坐标（仅限中国） | 10,000 次/天 | 免费 |
+| 逆地理编码 | `https://api.tianditu.gov.cn/geocoder` | 坐标转地址 | 10,000 次/天 | 免费 |
+| POI 搜索 | `https://api.tianditu.gov.cn/search` | POI 关键词和半径搜索 | 10,000 次/天 | 免费 |
+| 路径规划 | `https://api.tianditu.gov.cn/drive` | 驾车、步行、公交导航 | 10,000 次/天 | 免费 |
+| 行政区划查询 | `https://api.tianditu.gov.cn/administrative` | 按编码/名称查询行政边界 | 10,000 次/天 | 免费 |
 
-> **Usage tip**: Tianditu uses CGCS2000 (practically identical to WGS-84). It is the only major Chinese map service that does NOT use GCJ-02 encryption, making it easier to integrate with international data.
+> **使用技巧**: 天地图使用 CGCS2000 坐标系（与 WGS-84 实际相同）。它是唯一**不使用** GCJ-02 加密的主要中国地图服务，因此更容易与国际数据集成。
 
-## Coordinate Systems (GCJ-02, BD-09)
+## 坐标系（GCJ-02、BD-09）
 
-China mandates encrypted coordinate systems for domestic mapping services. Understanding these is critical for accurate geospatial work.
+中国对国内地图服务强制使用加密坐标系。了解这些对准确的地理空间工作至关重要。
 
-| System | Used By | Offset from WGS-84 | Notes |
-|--------|---------|-------------------|-------|
-| WGS-84 | GPS raw, international data, Tianditu | None (reference) | Standard global CRS |
-| GCJ-02 (火星坐标/Mars Coordinates) | Amap (Gaode), Tencent Maps, Google Maps CN, Apple Maps CN | ~100-700m | Government-mandated encryption for all domestic maps |
-| BD-09 | Baidu Maps only | Additional offset on top of GCJ-02 | Baidu proprietary double encryption |
-| CGCS2000 (中国大地坐标系) | Official surveying, Tianditu | ~0m (practically WGS-84) | China Geodetic Coordinate System 2000, national standard |
+| 坐标系 | 使用方 | 与 WGS-84 的偏移 | 备注 |
+|--------|--------|------------------|------|
+| WGS-84 | GPS 原始数据、国际数据、天地图 | 无（参考基准） | 全球标准 CRS |
+| GCJ-02（火星坐标） | 高德地图、腾讯地图、Google Maps 中国版、Apple Maps 中国版 | ~100-700m | 政府强制要求的所有国内地图加密 |
+| BD-09 | 仅百度地图 | 在 GCJ-02 基础上额外偏移 | 百度专有的二次加密 |
+| CGCS2000（中国大地坐标系） | 官方测绘、天地图 | ~0m（与 WGS-84 实际相同） | 中国大地坐标系 2000，国家标准 |
 
-### Conversion Libraries
+### 坐标转换库
 
-Tools for converting between WGS-84, GCJ-02, and BD-09 coordinate systems.
+用于 WGS-84、GCJ-02 和 BD-09 坐标系之间转换的工具。
 
-| Library | Language | Conversions | Stars | URL | Label |
-|---------|----------|-------------|-------|-----|-------|
-| eviltransform | Python, Go, JS, C, Java, Rust, Dart, PHP | WGS-84 <-> GCJ-02 <-> BD-09 | 5k+ | [github.com/googollee/eviltransform](https://github.com/googollee/eviltransform) | SOTA / Multi-language |
-| coordtransform | JavaScript, Python | WGS-84 <-> GCJ-02 <-> BD-09 | 4k+ | [github.com/wandergis/coordtransform](https://github.com/wandergis/coordtransform) | Practical / Popular |
-| gcoord | JavaScript/TypeScript | WGS-84, GCJ-02, BD-09, EPSG:3857, Mapbar | 1k+ | [github.com/hujiulong/gcoord](https://github.com/hujiulong/gcoord) | SOTA (JS) -- integrates with Leaflet/MapLibre |
-| coord-convert (Python) | Python | WGS-84 <-> GCJ-02 <-> BD-09 (batch) | -- | [pypi.org/project/coord-convert](https://pypi.org/project/coord-convert/) | Practical / pip install |
-| prcoords | Multiple (JS, Python, C#, Rust) | WGS-84 <-> GCJ-02 <-> BD-09 (precise) | 500+ | [github.com/caoccao/prcoords](https://github.com/Artoria2e5/PRCoords) | Practical / High precision |
-| QGIS ChinaGeocodingTools Plugin | QGIS Python Plugin | Batch geocoding + coord conversion | -- | QGIS Plugin Repository | Practical |
+| 库名 | 语言 | 转换方向 | Stars | URL | 标签 |
+|------|------|----------|-------|-----|------|
+| eviltransform | Python、Go、JS、C、Java、Rust、Dart、PHP | WGS-84 <-> GCJ-02 <-> BD-09 | 5k+ | [github.com/googollee/eviltransform](https://github.com/googollee/eviltransform) | 前沿 / 多语言 |
+| coordtransform | JavaScript、Python | WGS-84 <-> GCJ-02 <-> BD-09 | 4k+ | [github.com/wandergis/coordtransform](https://github.com/wandergis/coordtransform) | 实用 / 流行 |
+| gcoord | JavaScript/TypeScript | WGS-84、GCJ-02、BD-09、EPSG:3857、Mapbar | 1k+ | [github.com/hujiulong/gcoord](https://github.com/hujiulong/gcoord) | 前沿 (JS) -- 可集成 Leaflet/MapLibre |
+| coord-convert (Python) | Python | WGS-84 <-> GCJ-02 <-> BD-09（批量） | -- | [pypi.org/project/coord-convert](https://pypi.org/project/coord-convert/) | 实用 / pip install |
+| prcoords | 多语言（JS、Python、C#、Rust） | WGS-84 <-> GCJ-02 <-> BD-09（高精度） | 500+ | [github.com/caoccao/prcoords](https://github.com/Artoria2e5/PRCoords) | 实用 / 高精度 |
+| QGIS ChinaGeocodingTools 插件 | QGIS Python 插件 | 批量地理编码 + 坐标转换 | -- | QGIS 插件仓库 | 实用 |
 
-> **Legal Note**: Converting from GCJ-02 back to WGS-84 operates in a legal gray area in China. The encryption algorithm is not officially published, and available conversions are reverse-engineered approximations with ~1m accuracy.
+> **法律提示**: 从 GCJ-02 反向转换回 WGS-84 在中国处于法律灰色地带。加密算法未正式公开，现有的转换都是逆向工程的近似值，精度约为 ~1m。
 
-## Map APIs (POI Data & Services)
+## 地图 API（POI 数据与服务）
 
-Commercial map APIs with generous free tiers, providing POI data, geocoding, routing, and basemaps for China.
+具有慷慨免费额度的商业地图 API，为中国提供 POI 数据、地理编码、路径规划和底图。
 
-| API | Provider | Free Tier | Coord System | Key Features | URL | Label |
-|-----|----------|-----------|--------------|-------------|-----|-------|
-| Amap (高德地图) JS/REST API | Alibaba | 5,000 req/day (basic), 300K/day (enterprise) | GCJ-02 | POI search, geocoding, routing, real-time traffic, web map SDK | [lbs.amap.com](https://lbs.amap.com) | SOTA / Practical |
-| Baidu Map JS/REST API | Baidu | 5,000-30,000 req/day | BD-09 | POI, geocoding, routing, heatmap, indoor maps | [lbsyun.baidu.com](https://lbsyun.baidu.com) | Practical |
-| Tencent Map (腾讯地图) API | Tencent | 10,000 req/day | GCJ-02 | POI, geocoding, routing, WeChat Mini Program integration | [lbs.qq.com](https://lbs.qq.com) | Practical |
-| Tianditu API | NGCC/MNR | 10,000 req/day | CGCS2000 (WGS-84 compatible) | Official basemap, geocoding, POI -- legal for government projects | [lbs.tianditu.gov.cn](https://lbs.tianditu.gov.cn) | Free / Official |
-| SuperMap iServer REST API | SuperMap | Developer license (free trial) | Multiple CRS supported | Enterprise GIS server, spatial analysis, 3D, tile services | [supermap.com](https://www.supermap.com/en-us/a/product/iServer.html) | Commercial / SOTA (enterprise) |
+| API | 提供商 | 免费额度 | 坐标系 | 核心特性 | URL | 标签 |
+|-----|--------|----------|--------|----------|-----|------|
+| 高德地图 JS/REST API | 阿里巴巴 | 5,000 次/天（基础），30 万/天（企业） | GCJ-02 | POI 搜索、地理编码、路径规划、实时路况、Web 地图 SDK | [lbs.amap.com](https://lbs.amap.com) | 前沿 / 实用 |
+| 百度地图 JS/REST API | 百度 | 5,000-30,000 次/天 | BD-09 | POI、地理编码、路径规划、热力图、室内地图 | [lbsyun.baidu.com](https://lbsyun.baidu.com) | 实用 |
+| 腾讯地图 API | 腾讯 | 10,000 次/天 | GCJ-02 | POI、地理编码、路径规划、微信小程序集成 | [lbs.qq.com](https://lbs.qq.com) | 实用 |
+| 天地图 API | NGCC/自然资源部 | 10,000 次/天 | CGCS2000（兼容 WGS-84） | 官方底图、地理编码、POI -- 政府项目合规 | [lbs.tianditu.gov.cn](https://lbs.tianditu.gov.cn) | 免费 / 官方 |
+| SuperMap iServer REST API | 超图 | 开发者许可证（免费试用） | 支持多种 CRS | 企业 GIS 服务器、空间分析、3D、瓦片服务 | [supermap.com](https://www.supermap.com/en-us/a/product/iServer.html) | 商业 / 前沿（企业级） |
 
-> **POI Data tip**: Amap and Baidu provide the most comprehensive POI data for mainland China. Use the batch POI scraping tools with caution and always check their Terms of Service. For official/government projects, use Tianditu.
+> **POI 数据技巧**: 高德和百度提供最全面的中国大陆 POI 数据。使用批量 POI 抓取工具时请谨慎，务必查看其服务条款。政府/官方项目请使用天地图。
 
-## Remote Sensing Platforms
+## 遥感平台
 
-Chinese satellite programs and remote sensing data access platforms.
+中国卫星项目和遥感数据访问平台。
 
-| Platform / Satellite | Provider | Resolution | Data Type | Access | Label |
-|---------------------|----------|-----------|-----------|--------|-------|
-| GaoFen-1 (GF-1) | CNSA/CRESDA | 2m (Pan), 8m (MS), 16m (WFV) | Optical | [cresda.com](http://www.cresda.com), [CNSA Data Center](http://www.cnsa.gov.cn) | Free (registration) |
-| GaoFen-2 (GF-2) | CNSA/CRESDA | 0.8m (Pan), 3.2m (MS) | Optical | [cresda.com](http://www.cresda.com) | Free (registration) |
-| GaoFen-3 (GF-3) | CNSA/CRESDA | 1-500m (SAR, multi-mode) | C-band SAR | [cresda.com](http://www.cresda.com) | Free (registration) |
-| GaoFen-7 (GF-7) | CNSA/CRESDA | 0.65m (Pan), 2.6m (MS), stereo | Optical stereo + laser altimeter | [cresda.com](http://www.cresda.com) | Free (registration) |
-| ZiYuan-3 (ZY-3) | CNSA/CRESDA | 2.1m (Pan), 5.8m (MS), stereo | Optical stereo mapping | [cresda.com](http://www.cresda.com) | Free (registration) |
-| HuanJing-2 (HJ-2A/2B) | CNSA/CRESDA | 16m (MS), 48m (hyperspectral) | Optical, Hyperspectral, Infrared | [cresda.com](http://www.cresda.com) | Free (registration) |
-| Luojia-1 (珞珈一号) | Wuhan University | 130m | Nighttime light (high sensitivity) | [59.175.109.173:8888](http://59.175.109.173:8888) | Free / Academic |
-| PIE-Engine (航天宏图) | PIESAT (航天宏图) | N/A (platform) | Multi-source (domestic + international) | [engine.piesat.cn](https://engine.piesat.cn) | Free tier / SOTA |
-| AIEarth (阿里云 AI Earth) | Alibaba Cloud | N/A (platform) | Multi-source analysis + AI models | [engine-aiearth.aliyun.com](https://engine-aiearth.aliyun.com) | Free tier |
-| RSCloudS (遥感云) | Various | N/A (platform) | Cloud-based RS processing | Multiple providers | Commercial |
+| 平台 / 卫星 | 提供方 | 分辨率 | 数据类型 | 访问方式 | 标签 |
+|-------------|--------|--------|----------|----------|------|
+| 高分一号 (GF-1) | 国家航天局/中国资源卫星应用中心 | 2m（全色）、8m（多光谱）、16m（宽幅） | 光学 | [cresda.com](http://www.cresda.com)、[CNSA 数据中心](http://www.cnsa.gov.cn) | 免费（需注册） |
+| 高分二号 (GF-2) | 国家航天局/中国资源卫星应用中心 | 0.8m（全色）、3.2m（多光谱） | 光学 | [cresda.com](http://www.cresda.com) | 免费（需注册） |
+| 高分三号 (GF-3) | 国家航天局/中国资源卫星应用中心 | 1-500m（SAR，多模式） | C 波段 SAR | [cresda.com](http://www.cresda.com) | 免费（需注册） |
+| 高分七号 (GF-7) | 国家航天局/中国资源卫星应用中心 | 0.65m（全色）、2.6m（多光谱）、立体 | 光学立体 + 激光测高 | [cresda.com](http://www.cresda.com) | 免费（需注册） |
+| 资源三号 (ZY-3) | 国家航天局/中国资源卫星应用中心 | 2.1m（全色）、5.8m（多光谱）、立体 | 光学立体测图 | [cresda.com](http://www.cresda.com) | 免费（需注册） |
+| 环境二号 (HJ-2A/2B) | 国家航天局/中国资源卫星应用中心 | 16m（多光谱）、48m（高光谱） | 光学、高光谱、红外 | [cresda.com](http://www.cresda.com) | 免费（需注册） |
+| 珞珈一号 | 武汉大学 | 130m | 夜间灯光（高灵敏度） | [59.175.109.173:8888](http://59.175.109.173:8888) | 免费 / 学术 |
+| PIE-Engine（航天宏图） | 航天宏图 | N/A（平台） | 多源数据（国产 + 国际） | [engine.piesat.cn](https://engine.piesat.cn) | 免费层级 / 前沿 |
+| AIEarth（阿里云 AI Earth） | 阿里云 | N/A（平台） | 多源分析 + AI 模型 | [engine-aiearth.aliyun.com](https://engine-aiearth.aliyun.com) | 免费层级 |
+| 遥感云（RSCloudS） | 多家 | N/A（平台） | 云端遥感处理 | 多个提供商 | 商业 |
 
-### PIE-Engine Details
+### PIE-Engine 详情
 
-PIE-Engine is China's leading cloud-based remote sensing platform, offering capabilities similar to Google Earth Engine with domestic satellite data integration.
+PIE-Engine 是中国领先的云端遥感平台，提供类似 Google Earth Engine 的功能，并集成国产卫星数据。
 
-| Feature | Description |
-|---------|-------------|
-| Data Catalog | 100+ datasets including GaoFen, Sentinel, Landsat, MODIS, ERA5 |
-| Languages | Python SDK (`piesat`), JavaScript API |
-| Processing | Server-side parallel computation, GPU acceleration |
-| AI Models | Built-in deep learning models for land cover, change detection, object extraction |
-| Free Tier | 100 GB storage, moderate compute quota |
+| 特性 | 描述 |
+|------|------|
+| 数据目录 | 100+ 数据集，包括高分系列、Sentinel、Landsat、MODIS、ERA5 |
+| 编程语言 | Python SDK (`piesat`)、JavaScript API |
+| 处理能力 | 服务端并行计算、GPU 加速 |
+| AI 模型 | 内置深度学习模型，用于土地覆盖、变化检测、目标提取 |
+| 免费额度 | 100 GB 存储，适度计算配额 |
 | URL | [engine.piesat.cn](https://engine.piesat.cn) |
 
 ### SuperMap iServer
 
-SuperMap is China's leading enterprise GIS platform, widely used in government and infrastructure projects.
+超图是中国领先的企业级 GIS 平台，广泛应用于政府和基础设施项目。
 
-| Feature | Description |
-|---------|-------------|
-| Core | Full GIS server: map services, spatial analysis, 3D GIS, big data GIS |
-| APIs | REST, OGC (WMS/WFS/WMTS), JavaScript, Python |
-| 3D | SuperMap iClient3D for Cesium, WebGL-based 3D visualization |
-| Formats | SHP, GeoJSON, UDBX (native), PostGIS, Oracle Spatial, HDFS |
-| License | Commercial (developer license available for testing) |
+| 特性 | 描述 |
+|------|------|
+| 核心功能 | 全功能 GIS 服务器：地图服务、空间分析、三维 GIS、大数据 GIS |
+| API | REST、OGC (WMS/WFS/WMTS)、JavaScript、Python |
+| 三维 | SuperMap iClient3D for Cesium，基于 WebGL 的三维可视化 |
+| 格式 | SHP、GeoJSON、UDBX（原生）、PostGIS、Oracle Spatial、HDFS |
+| 许可证 | 商业（提供开发者测试许可证） |
 | URL | [supermap.com](https://www.supermap.com) |
 
-## Academic Data Sources
+## 学术数据源
 
-Chinese academic institutions providing geospatial research data.
+中国学术机构提供的地理空间研究数据。
 
-| Dataset | Institution | Content | Format | Access | Label |
-|---------|------------|---------|--------|--------|-------|
-| Resource & Environment Science Data Center (资源环境科学与数据中心) | CAS IGSNRR | Land use (1980-2020), population grids, GDP grids, soil types | GeoTIFF, SHP | [resdc.cn](https://www.resdc.cn) | Free (registration) / SOTA (China LULC) |
-| National Tibetan Plateau Data Center (TPDC) | CAS | Tibetan Plateau climate, cryosphere, hydrology, ecology | NetCDF, GeoTIFF, CSV | [data.tpdc.ac.cn](https://data.tpdc.ac.cn) | Free (registration) |
-| OpenStreetMap China Extract | Geofabrik | OSM vector data for China | PBF, SHP | [download.geofabrik.de](https://download.geofabrik.de/asia/china.html) | Free |
-| WorldPop China | WorldPop / University of Southampton | Population grids at 100m/1km | GeoTIFF | [worldpop.org](https://www.worldpop.org) | Free |
-| CLCD (China Land Cover Dataset) | Wuhan University (Prof. Yang/Huang) | 30m annual land cover for China, 1985-2023 | GeoTIFF | [GEE](https://developers.google.com/earth-engine/datasets), [Zenodo](https://zenodo.org) | Free / SOTA (China land cover) |
-| China City Statistical Yearbooks (中国城市统计年鉴) | NBS / Municipal govts | Urban demographics, economy, infrastructure (geocodable) | PDF, XLS | University libraries, [stats.gov.cn](https://www.stats.gov.cn) | Free / Restricted |
-| CHAP (China High-resolution Air Pollutants) | Tsinghua/PKU | PM2.5, NO2, O3, SO2 at 1-10km, daily | NetCDF, GeoTIFF | [weijing-rs.github.io/product](https://weijing-rs.github.io/product.html) | Free / Academic |
-| ChinaGEOSS Data Sharing Network | NASG/CAS | Multi-domain Earth observation data | Various | [chinageoss.cn](http://www.chinageoss.cn) | Free (registration) |
-| 1km Monthly Climate Data for China (1901-present) | CAS/National Meteorological Info Center | Temperature, precipitation, solar radiation | NetCDF | [data.tpdc.ac.cn](https://data.tpdc.ac.cn) | Free |
-| Global Urban Boundaries (GUB) | Tsinghua University | Urban extent delineation for Chinese cities | SHP, GeoTIFF | [data.ess.tsinghua.edu.cn](http://data.ess.tsinghua.edu.cn) | Free / Academic |
+| 数据集 | 机构 | 内容 | 格式 | 访问方式 | 标签 |
+|--------|------|------|------|----------|------|
+| 资源环境科学与数据中心 | 中科院地理科学与资源研究所 | 土地利用（1980-2020）、人口网格、GDP 网格、土壤类型 | GeoTIFF、SHP | [resdc.cn](https://www.resdc.cn) | 免费（需注册） / 前沿（中国土地利用） |
+| 国家青藏高原科学数据中心 (TPDC) | 中科院 | 青藏高原气候、冰冻圈、水文、生态 | NetCDF、GeoTIFF、CSV | [data.tpdc.ac.cn](https://data.tpdc.ac.cn) | 免费（需注册） |
+| OpenStreetMap 中国提取 | Geofabrik | 中国 OSM 矢量数据 | PBF、SHP | [download.geofabrik.de](https://download.geofabrik.de/asia/china.html) | 免费 |
+| WorldPop 中国 | WorldPop / 南安普顿大学 | 100m/1km 人口网格 | GeoTIFF | [worldpop.org](https://www.worldpop.org) | 免费 |
+| CLCD（中国土地覆盖数据集） | 武汉大学（杨/黄教授） | 中国 30m 年度土地覆盖，1985-2023 | GeoTIFF | [GEE](https://developers.google.com/earth-engine/datasets)、[Zenodo](https://zenodo.org) | 免费 / 前沿（中国土地覆盖） |
+| 中国城市统计年鉴 | 统计局 / 各市政府 | 城市人口、经济、基础设施（可地理编码） | PDF、XLS | 大学图书馆、[stats.gov.cn](https://www.stats.gov.cn) | 免费 / 受限 |
+| CHAP（中国高分辨率大气污染物） | 清华/北大 | PM2.5、NO2、O3、SO2，1-10km，逐日 | NetCDF、GeoTIFF | [weijing-rs.github.io/product](https://weijing-rs.github.io/product.html) | 免费 / 学术 |
+| ChinaGEOSS 数据共享网络 | NASG/中科院 | 多领域地球观测数据 | 多种 | [chinageoss.cn](http://www.chinageoss.cn) | 免费（需注册） |
+| 中国 1km 月度气候数据（1901 至今） | 中科院/国家气象信息中心 | 气温、降水、太阳辐射 | NetCDF | [data.tpdc.ac.cn](https://data.tpdc.ac.cn) | 免费 |
+| 全球城市边界 (GUB) | 清华大学 | 中国城市范围界定 | SHP、GeoTIFF | [data.ess.tsinghua.edu.cn](http://data.ess.tsinghua.edu.cn) | 免费 / 学术 |
 
-## Data Access Tips for China
+## 中国数据访问技巧
 
-- **VPN/Network**: Some international data sources (GEE, AWS S3, Google Cloud) may be slow or inaccessible from within mainland China. PIE-Engine and AIEarth provide domestic alternatives.
-- **Registration**: Most Chinese government data portals require real-name registration with a Chinese mobile phone number.
-- **Language**: Government portals are primarily in Chinese. Use browser translation or look for English interface toggles.
-- **Tianditu for compliance**: If building applications for use in China, Tianditu basemaps ensure legal compliance with China's mapping regulations.
-- **Coordinate pipeline**: Always establish a clear coordinate conversion pipeline early in your project. Test conversions on known points before batch processing.
-- **Academic access**: Many Chinese academic datasets require institutional affiliation. International researchers can often gain access through collaboration agreements.
+- **VPN/网络**: 部分国际数据源（GEE、AWS S3、Google Cloud）在中国大陆可能访问缓慢或不可用。PIE-Engine 和 AIEarth 提供国内替代方案。
+- **注册**: 大多数中国政府数据门户需要使用中国手机号进行实名注册。
+- **语言**: 政府门户主要为中文界面。可使用浏览器翻译或查找英文界面切换。
+- **天地图合规性**: 如果为中国境内使用构建应用，天地图底图可确保符合中国地图法规。
+- **坐标转换流程**: 在项目初期务必建立清晰的坐标转换流程。在批量处理前先用已知点测试转换精度。
+- **学术数据访问**: 许多中国学术数据集需要机构身份。国际研究人员通常可以通过合作协议获得访问权限。
