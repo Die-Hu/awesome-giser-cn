@@ -127,3 +127,4 @@ Overture Maps Foundation（Linux 基金会）通过整合 OSM、Microsoft、Meta
 | Meta High Resolution Settlement Layer | 全球（30m） | GeoTIFF、CSV | CC BY 4.0 | [data.humdata.org](https://data.humdata.org/organization/facebook) | 免费 / 前沿 |
 | GPW v4（全球人口网格） | 全球（~1km） | GeoTIFF、NetCDF | CC BY 4.0 | [SEDAC](https://sedac.ciesin.columbia.edu/data/collection/gpw-v4) | 免费 |
 | GHS-POP（全球人类聚落） | 全球（100m-1km） | GeoTIFF | CC BY 4.0 | [ghsl.jrc.ec.europa.eu](https://ghsl.jrc.ec.europa.eu) | 免费 |
+| 日本茶叶产区地理数据集（Japan Tea-Growing Regions Geo Data） | 日本（19个主产县） | GeoJSON (RFC 7946)、CSV、JSON、PNG/PDF | CC BY 4.0 / 日本 PDL 1.0 | [github.com/carrabre/japan-tea-regions-geo-data](https://github.com/carrabre/japan-tea-regions-geo-data) | 免费 |
